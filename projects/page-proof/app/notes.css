@@ -1,0 +1,196 @@
+/* Original page controls and reader-selected passages. */
+#find-page {
+  font-weight: 650;
+  color: var(--green);
+  white-space: nowrap;
+  flex-shrink: 0;
+  gap: 5px;
+}
+#find-page svg {
+  width: 15px;
+  height: 15px;
+}
+.viewer-bottom {
+  flex-wrap: wrap;
+  row-gap: 1px;
+}
+#clips {
+  margin: 20px 0 4px;
+  border-top: 1px solid var(--thin);
+  padding-top: 15px;
+}
+#clips .row,
+.ask-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+#clips h3 {
+  font-size: 15px;
+  margin: 0;
+}
+#clips small {
+  color: var(--muted);
+  font-size: 12px;
+}
+#clips section {
+  margin: 10px 0 0;
+  border: 1px solid #cee0d8;
+  background: #f6faf6;
+  border-radius: 10px;
+  padding: 9px 14px 12px;
+}
+#clips .link,
+.ask-title button {
+  font-size: 13px;
+  font-weight: 630;
+  padding: 5px 0;
+}
+#clips .link[data-drop-clip] {
+  color: var(--slate);
+}
+#clips p {
+  font:
+    16px/1.55 Georgia,
+    'Microsoft YaHei UI',
+    serif;
+  white-space: pre-line;
+  margin: 5px 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  max-height: 250px;
+  overflow: auto;
+}
+.undone {
+  font-size: 13px;
+  color: var(--slate);
+  margin-top: 8px;
+  padding: 4px 0;
+}
+.ask-title {
+  margin: 14px 0 7px;
+}
+.ask-title .field {
+  margin: 0;
+}
+.clip-query {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+#phrase {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #aec9bc;
+  background: #fbfcfa;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.3;
+  border-radius: 9px;
+}
+.clip-query button {
+  border: 1px solid #d6e1d9;
+  width: 40px;
+  height: 42px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+#clip-status {
+  font-size: 13px;
+  margin: 10px 1px;
+  color: var(--slate);
+}
+#clip-quote {
+  border: 1px solid #d4e1d6;
+  background: #f8faf6;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font:
+    17px/1.59 Georgia,
+    'Microsoft YaHei UI',
+    serif;
+  color: var(--ink);
+  max-height: 32dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#clip-quote mark {
+  background: #fce3a3;
+  color: inherit;
+  border-radius: 3px;
+}
+.range-tools {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.range-tools button {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 7px 12px;
+  min-height: 37px;
+  color: var(--green);
+  background: #eef5f1;
+  border-radius: 7px;
+}
+.range-tools button:hover {
+  background: #dfede5;
+}
+.range-tools button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+@media (max-width: 700px) {
+  #find-page {
+    font-size: 12px;
+    min-height: 36px;
+    padding-inline: 6px;
+  }
+  #find-page svg {
+    display: none;
+  }
+  .viewer-bottom #legend {
+    min-height: 20px;
+    flex: 1 0 100%;
+    justify-content: center;
+  }
+  .viewer-bottom .end {
+    display: none;
+  }
+  .viewer-bottom {
+    justify-content: space-evenly;
+    padding-block: 4px;
+    min-height: 65px;
+  }
+  .ask-title .field,
+  .ask-title button {
+    font-size: 12px;
+  }
+  .range-tools button {
+    font-size: 12px;
+    flex: 1;
+    padding: 6px;
+    white-space: nowrap;
+    min-height: 40px;
+  }
+  #clip-quote {
+    font-size: 16px;
+    padding: 11px;
+  }
+  #dialog-content .choices {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+  }
+  #dialog-content .choices button {
+    grid-column: span 2;
+  }
+  #dialog-content .choices button:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}

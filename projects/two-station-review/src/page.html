@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data: blob:;connect-src 'none';form-action 'none';base-uri 'none'">
+<title>双台回看 · 32 秒观测复查</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div class="frame bar">
+<div class="logo"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#102c39"/><path d="M6 24h6l4-7 6 14 6-21 4 14h6" fill="none" stroke="#7ce6cf" stroke-width="2.4" stroke-linejoin="round"/><circle cx="28" cy="10" r="2.5" fill="#ffba79"/></svg>双台回看<span>32 秒复查</span></div>
+<nav><button class="plain" id="info">怎么读</button><button class="primary" id="open"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3V6Zm9 11v-6m-3 3 3-3 3 3"/></svg>打开文件</button></nav>
+</div></header>
+<main class="frame">
+<div class="intro"><div><h1>这两处波动，有什么不同？</h1><p id="lead">从 32 秒里找出值得重看的瞬间。选一个时间点，再平移第二台的波形。</p></div>
+<div class="source"><label for="source">当前输入</label><select id="source"><option value="mix">模拟 · 两台波动与单台突发</option><option value="quiet">对照 · 只有独立噪声</option><option value="pair">模拟 · 只有双台波动</option><option value="single">模拟 · 只有单台突发</option></select></div></div>
+<div class="workspace" id="workspace">
+<section class="chart" aria-label="时频图和局部波形">
+<div class="topline"><h2>两地的时频图</h2><div class="seg"><button id="tight" aria-pressed="true">中间 8 秒</button><button id="full" aria-pressed="false">全部 32 秒</button></div></div>
+<canvas id="map" tabindex="0" role="slider" aria-valuemin="0.125" aria-valuemax="31.875" aria-label="选取时刻，左右键移动，按住 Shift 每次移动一秒"></canvas>
+<div class="legend"><span class="dot h">H1 汉福德</span><span class="dot l">L1 利文斯顿</span><span class="scale">弱<i></i>强</span></div>
+<div class="divider"></div>
+<div class="topline detail"><h2>局部波形 <span>约 160 毫秒</span></h2><span id="readout"></span></div>
+<canvas id="trace" aria-label="白化后的 H1 和平移后的 L1 波形"></canvas>
+<div class="adjust"><label for="delay">平移 L1 <output id="delayMs"></output></label><input type="range" min="-40" max="40" step="1" id="delay" value="0" aria-label="L1 平移采样点"><button id="reset">归零</button><button id="align">对齐</button></div>
+<p class="hint" id="hint"></p>
+</section>
+<aside>
+<section class="rank">
+<h2>先看哪一段？</h2><p class="sub">在第 12 至 20 秒里各找一个峰</p>
+<button class="choice" id="both" aria-pressed="true"><span><i></i>两台最相似<strong id="tp"></strong></span><small id="bothText"></small></button>
+<button class="choice warm" id="one" aria-pressed="false"><span><i></i>单台更突出<strong id="tw"></strong></span><small id="oneText"></small></button>
+<button id="modelPeak" class="choice model" hidden><span><i></i>模型峰<strong id="tm"></strong></span><small id="modelText"></small></button>
+<p class="reason" id="why"></p>
+</section>
+<section class="save">
+<div class="topline"><h2>留下复查记录</h2><span class="muted">本机保存</span></div>
+<div class="timebox"><label for="second">中心时刻</label><input class="field" id="second" type="number" inputmode="decimal" min="0.125" max="31.875" step="any" value="16"><span>秒</span><button id="seek">转到</button></div>
+<p id="clock"></p>
+<label for="note" class="sr">复查备注</label><textarea rows="2" id="note" maxlength="800" placeholder="写下疑点，如「核对 L1 原始通道」"></textarea>
+<div class="exports"><button class="primary" id="json">导出记录</button><button class="outline" id="clip">截取 CSV</button></div>
+<p id="saved" role="status">记录含备注和数值。CSV 保留原始的 0.25 秒。</p>
+</section>
+</aside></div>
+<section class="modelbox" id="modelbox" hidden>
+<div><h2>Aframe 对时差有多敏感？</h2><p id="explainModel"></p></div>
+<div><canvas id="curve" aria-label="选定单窗的模型分数随 L1 额外时移变化"></canvas><p id="curveLabel"></p></div>
+</section>
+<footer><span id="meta"></span><span>峰值只指示回看位置。需另查时间同步、仪器状态和质量记录。</span></footer>
+</main>
+<div id="busy" role="status">正在计算两台的时频图…</div>
+<dialog id="load" aria-labelledby="loadTitle"><div class="topline"><h2 id="loadTitle">打开本机材料</h2><button class="close" aria-label="关闭">×</button></div>
+<p>选取同一时刻开始的两列数据。CSV 要有表头 <code>H1,L1</code>，其后正好 32 秒。也可打开带 Aframe 曲线的 JSON。</p>
+<label class="stack">数据文件<input type="file" id="data" accept=".csv,.json,text/csv,application/json"></label>
+<div id="csvSettings">
+<label class="stack">原始采样率（Hz）<select id="hz"><option>1024</option><option selected>2048</option><option>4096</option><option>8192</option><option>16384</option></select></label>
+<label class="stack">起始 GPS 秒（可选）<input type="number" step="any" id="gps" min="0" placeholder="留空使用相对秒"></label>
+</div>
+<p id="error" role="alert"></p><button class="primary" id="analyze">计算两个回看点</button>
+<p>想先看格式？<button id="example" class="link">下载 2048 Hz 模拟 CSV</button></p>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle"><div class="topline"><h2 id="helpTitle">用一段波形复查两个问题</h2><button class="close" aria-label="关闭">×</button></div>
+<p><b>两地有相似的变化吗？</b> 横轴是秒，纵轴是频率。较亮的区域表示该频段的波动更突出。选择「两台最相似」，试试归零和对齐。波形朝向相反也可能有关联。相关系数越接近 −1 或 +1，形状越相似。</p>
+<p><b>有没有只在一地突出的部分？</b> 选择「单台更突出」。看同一时刻、同一频率附近另一台有没有响应。切到「全部 32 秒」，还可以点选图上其他时刻。方向键每次移动约 16 毫秒，按住 Shift 则移动一秒。</p>
+<p><b>纯噪声也有最高点。</b> 将输入换成「对照」，两个候选依旧存在。两项排名只搜索中央 8 秒，不能据此计算误报率或剔除信号。记录只含数值和备注，重看需要保留输入文件。</p>
+<p><b>需要神经网络曲线？</b> 用文件夹中的 <code>model/README.md</code> 处理 96 秒双台 CSV，再打开生成的 JSON。它包含最后 32 秒波形。网页读取其中的模型分数，重新计算时频图与两种基础排名。</p>
+</dialog>
+<noscript>请在启用 JavaScript 的浏览器中打开本页。</noscript>
+<script>/*JS*/</script>
+</body></html>

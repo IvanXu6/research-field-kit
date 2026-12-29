@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' file: 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>表头勾选 · 采集实际表单</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;background:#f6f6f1;color:#1c2944;margin:0}main{width:min(100% - 36px,720px);margin:7vh auto}h1{font-size:clamp(27px,4vw,40px);line-height:1.24}small{color:#56637a;font-weight:600}label,button,a{display:inline-flex;align-items:center;gap:8px;min-height:44px}label,button{cursor:pointer}button{background:#2649c9;color:white;border:none;font:600 15px system-ui;padding:12px 18px;border-radius:10px}button:disabled{background:#8490b6}input{max-width:100%;accent-color:#2649c9}input[type=checkbox]{width:19px;height:19px}form{background:white;border:1px solid #e0e2e0;padding:16px 22px;border-radius:14px;display:grid;margin:20px 0}form label{border-bottom:1px solid #efefef}form label:first-child{font-weight:650}a{color:#2649c9;margin:0 10px}pre{font:14px/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#e7ecef;padding:16px;border-radius:10px}[hidden]{display:none}
+</style>
+<main><small>这一勾　/　浏览器适配器</small><h1>表头打勾后，表单交给了谁？</h1>
+<p>打开“全选范围”验收包里的 request.json。每条用例都重建表格、点一次表头，读取浏览器生成的表单。提交前，第一行移到了末尾。</p>
+<input id="file" type="file" accept=".json" aria-label="选择 request.json">
+<form id="grid" hidden></form>
+<p><label><input type="checkbox" id="bad">用旧行号找人，重现一次错位</label></p>
+<button type="button" id="run" disabled>重放并读取表单</button><a hidden id="save" download="actual.json">下载 actual.json</a>
+<pre id="result" role="status">等待打开用例。全程只在本机处理。</pre>
+</main>
+<script src="../src/adapter.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), form=$('grid');
+let request=null, url=null;
+function reset() {
+  if(url)URL.revokeObjectURL(url);
+  $('save').hidden=true;
+  $('result').textContent='可重放全部用例。';
+}
+function mount(view) {
+  const matching=view.rows.filter(r=>r.match);
+  const offset=(view.page-1)*view.pageSize;
+  form.replaceChildren();form.hidden=false;
+  function box(text) {
+    const label=document.createElement('label'), input=document.createElement('input');
+    input.type='checkbox';label.append(input,document.createTextNode(text));form.append(label);return input;
+  }
+  const header=box('选择本页 · 第 '+view.page+' 页');
+  for (const row of matching.slice(offset,offset+view.pageSize)) {
+    const input=box(row.id+(row.locked?'　不可选':''));
+    input.disabled=row.locked;input.name='recipient';input.value=row.id;
+    input.dataset.pos=String(view.rows.indexOf(row));
+  }
+  header.onchange=()=>{for(const box of form.querySelectorAll('[name=recipient]:enabled'))box.checked=header.checked};
+  return header;
+}
+function exercise({initial,action}) {
+  if(action!=='selectHeader'||initial.checked.length)throw Error('这个表单只演示空选起步的全选范围。');
+  const header=mount(initial);
+  header.click();
+  const ids=[...form.querySelectorAll('[name=recipient]:checked')].map(el=>el.value);
+  if ($('bad').checked)for(const el of form.querySelectorAll('[name=recipient]'))el.value=el.dataset.pos;
+  const data=new FormData(form);
+  const after=initial.rows.slice(1).concat(initial.rows[0]);
+  const submitted=data.getAll('recipient').map(v=>$('bad').checked?after[Number(v)].id:v);
+  return {ids,submitted};
+}
+$('bad').onchange=reset;
+$('file').onchange=async e=>{
+  reset();request=null;$('run').disabled=true;form.hidden=true;
+  try {
+    const f=e.target.files[0];if(!f||f.size>524288)throw Error('请选择 512 KB 内的 request.json。');
+    const tmp=JSON.parse(await f.text());
+    if(tmp.schema!=='onecheck/1'||tmp.topic!=='scope'||!tmp.cases?.length)throw Error('请用全选范围的 request.json。');
+    mount(tmp.cases[0].initial);request=tmp;$('run').disabled=false;
+  }catch(e){$('result').textContent=e.message}
+};
+$('run').onclick=async()=>{
+  reset();
+  try{
+    const data=await OneCheck.collect(request,exercise);
+    mount(request.cases[0].initial).click();
+    const text=JSON.stringify(data,null,2);
+    $('result').textContent=text;
+    url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+    $('save').href=url;$('save').hidden=false;
+  }catch(e){$('result').textContent=e.message}
+};
+</script></html>

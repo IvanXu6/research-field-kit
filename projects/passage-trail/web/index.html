@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: blob: 'wasm-unsafe-eval'; style-src 'self' file:; img-src file: data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f9f8f2">
+<title>后来呢 · 研究手记</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23134844'/%3E%3Cpath d='M9 9h14v19H9zm6 4h14v19H15z' fill='%23fcfae9' stroke='%23134844' stroke-width='1.4'/%3E%3Ccircle cx='28' cy='12' r='5' fill='%23ec8147'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/edition.js"></script><script defer src="assets/book.js"></script><script defer src="assets/vec.js"></script>
+<script defer src="rank.js"></script><script defer src="assets/optional.js"></script><script defer src="assets/encoder.js"></script><script defer src="notebook.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 36 36"><path d="M4 5h18l1 25L4 28Z" fill="#c3d7c9"/><path d="M11 10h19v23H11Z" fill="#fffdf5"/><path d="M15 18h11m-11 5h8m-8 5h5"/><circle cx="28" cy="8" r="5" fill="#dd7436" stroke="#fffdf5" stroke-width="1.6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="load" viewBox="0 0 24 24"><path d="M13 3H5v18h14V9l-6-6v6h6M8 14h7m-3-3v6"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m3-13h6m-6 4h4"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M5 17 3 21l5-1L20 8l-4-4L5 15zm8-10 4 4M12 20h9"/></symbol>
+<symbol id="fork" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.3"/><circle cx="19" cy="6" r="2.3"/><circle cx="6" cy="19" r="2.3"/><path d="M5 7.5C5 14 19 10 19 8.5M5 7.5v9"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M10 2h4m-2 4v7l4 2"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="mark" viewBox="0 0 24 24"><path d="M6 4q0-1 2-1h8q2 0 2 1v17l-6-4-6 4Z"/></symbol>
+<symbol id="fold" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M6 10h12v10H6zm2 0V7a4 4 0 1 1 8 0v3m-4 4v2"/></symbol>
+</defs></svg>
+<a class="skip" href="#query">跳到查找</a>
+<header class="top"><div class="wrap">
+<button class="brand" id="start"><svg><use href="#logo"/></svg>后来呢</button>
+<nav aria-label="资料与笔记">
+<button id="import"><svg><use href="#load"/></svg>导入<span>文稿</span></button>
+<button id="mine"><svg><use href="#note"/></svg>摘录本<b id="badge">0</b></button>
+</nav></div></header>
+<main class="wrap">
+<section id="hero" aria-labelledby="slogan">
+ <div class="hero-main">
+ <div class="intro"><div class="eyebrow" id="stats"></div>
+ <h1 id="slogan">那件事，后来呢？</h1><p id="lead"></p></div>
+ <div id="library" hidden></div>
+ <div class="finder">
+ <form id="finder" role="search" novalidate>
+ <svg aria-hidden="true"><use href="#search"/></svg>
+ <input id="query" type="search" name="q" maxlength="600" aria-label="用一句话或论文链接查找" autocomplete="off" spellcheck="false">
+ <button type="button" id="clear" class="cross" title="清空搜索" aria-label="清空搜索" hidden><svg><use href="#x"/></svg></button>
+ <button id="go" type="submit">查找<svg><use href="#right"/></svg></button>
+ </form>
+ <div class="ways"><div role="group" aria-label="查找方式" id="modes">
+ <button data-mode="word" aria-pressed="true">字词</button><button data-mode="meaning" aria-pressed="false">AI 语义</button><button data-mode="mix" aria-pressed="false">综合</button></div>
+ <span id="hint">适合人名、数字和术语</span></div>
+ </div>
+ </div>
+ <img src="pages.svg" width="410" height="318" alt="" class="art">
+</section>
+<section id="picks" aria-labelledby="pickheading"><div class="lineHead"><h2 id="pickheading">接着读</h2><span>三条手选线索</span></div><div id="stories"></div></section>
+<section id="work" aria-label="查到的线索" hidden>
+ <div id="tools"></div><div id="notice" role="status"></div>
+ <div class="reading"><section id="rail" aria-label="候选段落"></section><article id="reader" tabindex="-1" aria-label="阅读原文"></article></div>
+</section>
+<noscript>请在浏览器中允许本地 JavaScript 后打开这个页面。</noscript>
+</main>
+<footer class="wrap"><div class="privacy"><svg><use href="#lock"/></svg>查找与摘录都在本机完成</div><div id="links"><button id="about">使用与许可</button></div></footer>
+<dialog id="notes" aria-labelledby="nt"><section class="dialog-content">
+<div class="dhead"><h2 id="nt">我的摘录本</h2><button class="cross" data-close aria-label="关闭摘录本"><svg><use href="#x"/></svg></button></div>
+<label>我在考虑什么<input id="topic" maxlength="360" placeholder="例如，该不该继续做这个选题？"></label>
+<div id="pins"></div>
+<label>眼下的决定<select id="choice"><option>还没决定</option><option>继续做</option><option>等新证据</option><option>先放下</option></select></label>
+<label>我为什么这样想<textarea id="why" rows="3" maxlength="4000" placeholder="哪句话改变了你的想法？"></textarea></label>
+<label>什么情况值得再看<textarea id="trigger" rows="2" maxlength="2000" placeholder="例如，找到了有终稿和独立复核的案例"></textarea></label>
+<p class="quiet" id="memory"></p><div class="dactions"><button class="plain danger" id="reset">清空</button><button class="plain" id="copy">复制</button><button id="savePins" class="plain" title="导出 JSON，便于下次核实原文">留作复核</button><button class="primary" id="export">导出 Markdown</button></div>
+<div id="confirm" hidden>清空这一本的笔记和摘录？原文会保留。<div class="dactions"><button class="plain" id="cancelReset">取消</button><button class="primary" id="doReset">确认清空</button></div></div>
+</section></dialog>
+<dialog id="importer" aria-labelledby="it"><section class="dialog-content">
+<div class="dhead"><h2 id="it">带上自己的文稿</h2><button class="cross" data-close aria-label="关闭导入"><svg><use href="#x"/></svg></button></div>
+<p>选择一组笔记或初稿，就能查相近段落、对照旧资料。文件名里的日期可用来找后续，例如 2025-03-08 周记.md。</p>
+<label id="drop"><svg><use href="#load"/></svg><b>点此选择，或把文件拖到这里</b><small>UTF-8 文本或 Markdown，每次最多 20 份，共 1 MB</small><input type="file" id="files" accept=".md,.txt,.markdown" multiple></label>
+<p id="importStatus" role="status" class="quiet">文稿只留在当前页面。重新导入会替换上一批，请先导出需要的摘录。</p>
+<div class="dactions"><button class="plain" id="forget" hidden>移除这批文稿</button><button id="importGo" class="primary" disabled>读入文稿</button></div></section></dialog>
+<dialog id="info" aria-labelledby="at"><section class="dialog-content">
+<div class="dhead"><h2 id="at">怎么用</h2><button class="cross" data-close aria-label="关闭说明"><svg><use href="#x"/></svg></button></div>
+<p>输入关键词，按字词查找。搜到一段重要的原话，点「摘录」。打开摘录本，选「留作复核」，会得到一份 JSON 文件。文稿更新后，用 passage-trail verify 复查行号、上下文和数字。</p>
+<p>先读原文。若要知道后来怎样了，点「查后续」。相同论文标识会单独列出。语义相近只提示阅读方向，决定写在摘录本里。</p>
+<p>只导入文稿的本地副本。点出处链接才会打开外部网站。日期来自文件名，行号从第一行算起。</p>
+<p>摘录本使用这台设备的本地浏览器存储。文稿只在本次打开时可用，导入的摘录须导出才可留存。更换路径或浏览器前，请先导出。</p>
+<h3>模型与许可</h3>
+<p id="modelStatus">语义搜索为可选组件。按项目说明运行 python tools/prepare_semantic.py 后刷新网页。安装时需要网络，查找时在本地运行。</p>
+<p><a href="licenses/README.md">查看可选模型和运行库的来源与许可</a></p>
+</section></dialog>
+<div id="toast" role="status"></div>
+</body></html>

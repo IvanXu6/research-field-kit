@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接棒 · 该把哪一例写进测试？</title>
+<link rel="stylesheet" href="style.css"><script defer src="examples/demo.js"></script><script defer src="compare.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><a href="audit.html" class="back">多版本与模型复核</a><strong><svg viewBox="0 0 30 30" width="29" height="29" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 23 15 12"/><path d="M15 18 26 7" stroke="#da663d"/></svg>接棒</strong><a href="audit.html#answers">核对提示</a></header>
+<main>
+<section class="lead"><h1 id="title">等到第几分钟，才看得出区别？</h1>
+<p id="intro">约好满 20 分钟就转人工。两个版本都测过第 5 和第 120 分钟，结果全对。要是只能再测一次，你会挑哪一分钟？</p></section>
+<div class="tabs" aria-label="对比场景"><button data-k="swapped" aria-pressed="true">改成 90 分钟</button><button data-k="late_one">晚一分钟</button><button data-k="repacked">只改日期</button><button id="custom">用我的数据</button></div>
+<section class="bench">
+<div class="scrub"><div class="line"><label for="range" id="qlabel">工单已等待</label><output id="selected" for="range">35 分钟</output></div>
+<div class="tracks"><label id="old">原版</label><canvas id="t1" height="64" width="1000" aria-hidden="true"></canvas>
+<label id="new">新版</label><canvas id="t2" height="64" width="1000" aria-hidden="true"></canvas>
+<div class="axis"><input aria-labelledby="qlabel" type="range" id="range" min="0" max="120" value="35"><div class="line" aria-hidden="true"><span id="minMark">0</span><span id="maxMark">120</span></div></div></div>
+<div class="line legend" id="legend"><span><i></i>机器人处理</span><span><i></i>转给人工</span></div>
+<div class="line pair"><span>原版<strong id="bValue"></strong></span><span>新版<strong id="aValue"></strong></span></div>
+<p id="summary" role="status"></p>
+<button id="first" class="primary">找第一处分歧 →</button>
+</div><aside>
+<h2>下次要保留哪个结果？</h2>
+<p id="advice">按你和负责人的约定选。一个例子只能约束这个输入。</p>
+<div id="pick"><button id="b" aria-pressed="true">原版</button><button id="a">新版</button></div>
+<pre id="code"></pre>
+<div class="tools"><button id="save">保存测试</button><button id="copy">复制</button><span role="status" id="notice"></span></div>
+<small id="hint">把测试放在 examples 目录运行。</small>
+</aside></section>
+<details class="explain" open><summary>实跑后，为什么我会选 20？</summary>
+<p>35 分钟时，20 和 90 两版已经分开。把程序里的「大于等于 20」换成「大于 20」，35 分钟就看不出问题了，恰好等了 20 分钟的人却得再多等一分钟。</p>
+<p>打开<a href="audit.html">多版本比较</a>，可以用第 20 和 21 分钟区分三个实际行为。文件重打包的版本与原版在这一批输入上完全一样。<a href="examples/variants.csv" download>查看 121 份输入</a></p><p>这是虚构的路由规则。程序返回「转给人工」只表示分流决定，是否有人真的接起还要看服务记录。如果约定改成 90 分钟，单测第 20 分钟仍不足以证明新边界正确，还应分别看第 89 和第 90 分钟。</p></details>
+<section id="cases"><h2>带上自己的结果</h2><p>选「用我的数据」比较两版，再按原约定选择你要保留的结果。一次想比较更多版本，可以<a href="audit.html">自动挑出能区分它们的最小输入集</a>。判断模型是首选答案变了，还是只改变是否回答，试试<a href="audit.html#answers">核对提示</a>。</p></section></main>
+<dialog id="load"><form method="dialog"><div class="line"><h2>对照两版实际输出</h2><button value="close" aria-label="关闭">×</button></div></form>
+<p>文件留在本页。按你希望检查的顺序，每行放一个输入和两次输出。第一行须为 input,before,after。这里按文字逐字比较。</p>
+<label for="file">选取 UTF-8 CSV</label> <input type="file" id="file" accept=".csv,text/csv"><textarea aria-label="两版输出 CSV" id="csv" rows="7" spellcheck="false">input,before,after
+961,961,961
+1919,"1,919",1919
+12045,"12,045","1,204"</textarea><div class="line"><button class="primary" id="apply">对照这份数据</button><a href="examples/swapped.csv" download>下载样例</a></div><p id="error" role="alert"></p></dialog>
+</body></html>

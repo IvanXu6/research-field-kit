@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>隔空画 · 两张照片里的同一处</title>
+<link rel="stylesheet" href="app/lens.css">
+</head>
+<body>
+<header><div class="shell top">
+  <div class="brand">
+    <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#134c47"/><path d="M8 12L20 9V26L8 29ZM20 14L32 11V28L20 31Z" stroke="white" stroke-width="1.65" stroke-linejoin="round" fill="none"/><circle cx="14" cy="18" r="2.25" fill="#ffc95b"/><circle cx="26" cy="22" r="2.25" fill="#ffc95b"/></svg>
+    <strong>隔空画</strong>
+    <span>平面标注</span>
+  </div>
+  <div class="tools">
+    <span id="mode">手动对齐</span><button class="text" id="guide">怎么用</button>
+  </div>
+</div></header>
+<main class="shell">
+  <section class="intro">
+    <div><h1 id="title">让同一个标记出现在两张照片上</h1>
+    <p id="hint" role="status">选两张拍到同一平面的照片，例如同一块指示牌的正面和侧面。</p></div>
+    <div class="controls"><button id="adjust" disabled>手选四点</button><button id="restore" hidden>恢复自动</button><button id="show" aria-pressed="false" disabled>显示对应点</button></div>
+  </section>
+  <section class="panels" aria-label="两张照片">
+    <article>
+      <div class="bar"><h2><b>A</b><span id="labelA">在这里标注</span></h2><button id="loadA">选择原图</button></div>
+      <div class="stage" id="stageA">
+        <button class="empty" id="emptyA"><svg viewBox="0 0 56 46"><rect x="4" y="4" width="48" height="38" rx="6"/><path d="m8 35 13-14 8 9 6-6 13 13"/><circle cx="38" cy="15" r="4"/></svg>打开第一张图</button>
+        <div class="surface" id="surfaceA" hidden><img id="a" alt="原图" draggable="false"><canvas id="left" tabindex="0" aria-label="原图标注区，方向键移动，回车落点"></canvas></div>
+      </div>
+      <div class="foot"><span id="sizeA">正面的图更容易选点</span><output id="posA"></output></div>
+    </article>
+    <article>
+      <div class="bar"><h2><b>B</b><span id="labelB">在这里核对</span></h2><button id="loadB">选择另一张</button></div>
+      <div class="stage" id="stageB">
+        <button class="empty" id="emptyB"><svg viewBox="0 0 56 46"><path d="M13 5 51 11 44 42 3 34Z"/><path d="m10 29 11-10 6 8 7-4 8 12"/><circle cx="38" cy="18" r="3"/></svg>打开另一角度的图</button>
+        <div class="surface" id="surfaceB" hidden><img id="b" alt="目标图" draggable="false"><canvas id="right" tabindex="0" aria-label="第二张照片，手工对齐时在此选对应点"></canvas></div>
+      </div>
+      <div class="foot"><span id="sizeB">只处理所选文件</span><output id="posB"></output></div>
+    </article>
+  </section>
+  <div class="bottom">
+    <div class="controls"><button id="undo" disabled>撤销</button><button id="reset" disabled>清空</button><span id="count"></span></div>
+    <div class="controls"><button id="save" disabled>导出坐标</button><button class="primary" id="png" disabled>保存标注图 ↓</button></div>
+  </div>
+  <div id="message" role="status" aria-live="polite"></div>
+  <details id="details"><summary id="summary">怎样选四对点？</summary><div class="more">
+    <p id="diagnostic"></p>
+    <p>只在同一平面上使用。优先选相距较远的四处角点。蓝色小点是相互吻合的细节，虚线圈外的位置更难保证。请特别核对楼层号、文字和版本。</p>
+  </div></details>
+</main>
+<dialog id="help">
+  <h2>定位同一处</h2>
+  <p>练习时，依次选择 examples 目录下的 a.png 和 b.png。也可用自己的两张静态 JPEG、PNG 或 WebP。浏览器手选模式每张最多 28 MiB、2400 万像素。</p>
+  <p>从左上角开始，在 A 上点一下，再在 B 上点同一个角。顺时针重复，四对点对齐后，在 A 上点击或拖动。按撤销可以回退，点「手选四点」能修正自动定位。</p>
+  <p>用 Tab 聚焦照片后，方向键移动，按住 Shift 加速，回车落点。Ctrl 或 ⌘ 加 Z 撤销。导出的坐标记录绑定两张输入图。标注图会保留 B 的整张画面。</p>
+  <p>要让程序自动找位置，请在项目文件夹按 README 运行 pair 命令。自动生成的 HTML 含两张照片，分享前先核对内容。</p>
+  <form method="dialog"><button class="primary">继续</button></form>
+</dialog>
+<input id="fileA" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<input id="fileB" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<script id="bundle" type="application/json">null</script>
+<script src="app/lens.js"></script>
+</body></html>

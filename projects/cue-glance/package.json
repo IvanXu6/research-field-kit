@@ -1,0 +1,12 @@
+{
+  "name": "cue-glance",
+  "version": "0.1.0",
+  "description": "Choose off-camera replies in a two-person interview",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test-glance.mjs"
+  }
+}

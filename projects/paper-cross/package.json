@@ -1,0 +1,17 @@
+{
+  "name": "paper-cross",
+  "description": "Draft two slotted card profiles as a single true-scale A4 SVG.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "main": "./src/kit.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "paper-cross": "./bin/draft.cjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node tests/run.cjs"
+  }
+}

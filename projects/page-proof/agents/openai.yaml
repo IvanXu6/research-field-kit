@@ -1,0 +1,4 @@
+interface:
+  display_name: "查原页"
+  short_description: "在本机核对 PDF 页码、表格读数与遗漏条件，带回原文和页图"
+  default_prompt: "用 $page-proof 对照这份 PDF 核实我的结论，找出页码、行列和适用条件，导出原文和标记页。"

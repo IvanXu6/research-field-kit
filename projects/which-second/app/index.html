@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="local-key" content="SERVER_KEY">
+<title>哪一秒 · 录屏回看</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/ui.css">
+</head>
+<body>
+<header class="mast">
+ <div class="brand"><img width="35" height="35" alt="" src="/icon.svg"><b>哪一秒</b><span>录屏回看</span></div>
+ <div class="group top-actions">
+  <span id="privacy"><i></i>只在本机处理</span>
+  <button id="load" class="secondary" data-icon="plus">导入录屏</button>
+  <input id="file" hidden type="file" accept=".mp4,.mov,.mkv,.webm,.avi,video/*">
+  <button id="save" class="primary" data-icon="download">导出片段</button>
+  <button class="icon" id="info" data-icon="help" aria-label="使用说明" title="使用说明"></button>
+  <button class="icon" id="leave" data-icon="power" aria-label="退出并清理本次会话" title="退出并清理本次会话"></button>
+ </div>
+</header>
+<main>
+ <section class="theater" aria-label="原片">
+  <div class="headerrow">
+   <div class="group filename"><span class="ico" data-icon="film"></span><strong id="filename">准备打开录像</strong><span id="exampleTag" class="tag" hidden>示例</span></div>
+   <div class="group viewtools">
+    <button class="quiet small" id="demo" data-icon="undo" hidden>回到示例</button>
+    <button class="quiet small" id="inspect" data-icon="target" title="点画面中的文字，查看它在其他时间的读数" aria-pressed="false">核对同一位置</button>
+   </div>
+  </div>
+  <div id="picture" class="picture">
+   <div id="surface">
+    <video id="video" muted playsinline disablepictureinpicture preload="auto" aria-label="无声录屏" tabindex="0"></video>
+    <div id="overlay" aria-hidden="true"></div>
+    <div id="targets" hidden></div>
+    <span id="lens" hidden></span>
+   </div>
+   <span class="loading" id="boot">正在打开录像…</span>
+  </div>
+  <div class="controls">
+   <div class="group">
+    <button id="play" class="icon play" data-icon="play" aria-label="播放原片" title="播放或暂停 · 空格"></button>
+    <button id="prev" class="icon" data-icon="prev" aria-label="上一帧" title="后退一帧 · ←"></button>
+    <button id="next" class="icon" data-icon="next" aria-label="下一帧" title="前进一帧 · →"></button>
+    <div class="timer"><time id="now">00:00.0</time><span> / </span><time id="length">00:00.0</time></div>
+   </div>
+   <div class="group">
+    <button id="outline" class="quiet small" data-icon="box" aria-pressed="true">标记</button>
+    <button class="quiet small" id="speed" title="切换播放速度">1×</button>
+    <button class="icon" id="full" data-icon="full" aria-label="全屏" title="全屏"></button>
+   </div>
+  </div>
+ </section>
+ <aside id="rail">
+  <section id="find">
+   <div class="railtitle"><h1>想找哪一步？</h1><button id="options" class="icon" data-icon="sliders" title="查找设置" aria-label="查找设置"></button></div>
+   <form id="form">
+    <div id="prompt">
+     <textarea id="q" rows="2" maxlength="280" spellcheck="false" aria-label="描述你想找的画面" placeholder="例如，保存后再打开，刚才的值还在吗？"></textarea>
+     <button type="submit" id="ask" class="square" aria-label="查找" title="查找 · 回车" data-icon="search"></button>
+    </div>
+    <div id="samples" class="chips"></div>
+    <div id="config" hidden>
+     <label>查找内容<select id="mode"><option value="auto">自动判断</option><option value="find">画面文字</option><option value="change">多处变化</option><option value="return">保存后重开</option><option value="undo">恢复原值</option><option value="save">保存提示</option><option value="error">错误提示</option><option value="open">切换页面</option><option value="remove">内容消失</option></select></label>
+     <label>匹配依据<select id="method"><option value="hybrid">文字和语义</option><option value="rules">只用文字和时间规则</option></select></label>
+    </div>
+   </form>
+   <div id="result">
+    <div id="matches" aria-label="候选时间"></div>
+    <div id="observation" aria-live="polite">
+     <div id="flag"></div>
+     <h2 id="title"></h2>
+     <div id="reason"></div>
+    </div>
+    <div id="steps" aria-label="点击核对不同时间的画面"></div>
+    <div id="extra"></div>
+   </div>
+   <div id="blank" hidden><div class="empty-mark" data-icon="film"></div><h2 id="blankTitle">录像已打开</h2><p id="blankText"></p><button id="browse" class="secondary" data-icon="target">点选画面文字</button></div>
+  </section>
+  <section id="checking" hidden>
+   <div class="railtitle"><h1>同一位置</h1><button class="quiet small" id="back" data-icon="back">返回查找</button></div>
+   <p id="instruction">点选画面中的数字或文字，逐次核对。页面换过或排版移动时，同一位置可能显示别的字段。</p>
+   <button id="align" class="secondary" data-icon="target" hidden>按这个位置重新对照</button>
+   <div id="tracking"></div>
+   <div id="picked" hidden><span id="pickedCount"></span><button class="quiet small" id="unpick" data-icon="undo">撤销上一步</button></div>
+  </section>
+ </aside>
+ <section id="editor" aria-label="时间线与选段">
+  <div class="editor-head">
+   <div class="group edit-left">
+    <button id="preview" class="secondary" data-icon="preview">播放选段</button>
+    <span id="duration" class="muted"></span>
+   </div>
+   <div class="group edits">
+    <button id="setStart" class="quiet small" title="用当前时间设为起点 · I">设起点</button>
+    <input id="start" aria-label="起点，分秒或秒" spellcheck="false" value="00:00.0">
+    <span class="line"></span>
+    <input id="end" aria-label="终点，分秒或秒" spellcheck="false" value="00:00.0">
+    <button id="setEnd" class="quiet small" title="用当前时间设为终点 · O">设终点</button>
+    <button id="restore" data-icon="undo" class="icon" aria-label="恢复建议选段" title="恢复建议选段"></button>
+   </div>
+  </div>
+  <div id="ruler" aria-hidden="true"></div>
+  <div id="strip" role="slider" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" tabindex="0" aria-label="原片时间线">
+   <div id="tiles"></div><div id="dashes"></div>
+   <div id="selection"><span role="slider" tabindex="0" class="handle left" id="in" aria-label="调整起点" aria-valuemin="0"></span><span role="slider" tabindex="0" class="handle right" id="out" aria-label="调整终点" aria-valuemin="0"></span></div>
+   <div id="needle"></div>
+   <div id="tip" hidden></div>
+  </div>
+  <div id="statusbar"><span id="stats"></span><span id="kept"></span></div>
+ </section>
+</main>
+<div id="drop" hidden><div data-icon="plus">松开，导入一段本机录屏</div></div>
+<dialog id="modal">
+ <div class="railtitle"><h2 id="modalTitle"></h2><button data-icon="close" id="dismiss" aria-label="关闭" class="icon"></button></div>
+ <div id="modalBody"></div>
+ <div id="buttons"></div>
+</dialog>
+<dialog id="busy">
+ <h2 id="action">读取画面</h2><progress max="100"></progress><div class="group"><span id="percent" class="muted"></span><button id="cancel" class="secondary">停止</button></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+
+<script src="/main.js"></script>
+<script src="/review.js"></script>
+<script src="/export.js"></script>
+<script src="/init.js"></script>
+</body></html>

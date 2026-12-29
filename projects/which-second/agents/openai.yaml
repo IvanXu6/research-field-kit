@@ -1,0 +1,4 @@
+interface:
+  display_name: "哪一秒"
+  short_description: "在录屏里找回操作时间，核对前后画面并导出无声片段"
+  default_prompt: "用 $which-second 找出我录屏里保存后重新打开的画面，核对值，导出带上下文的片段。"

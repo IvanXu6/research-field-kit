@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'wasm-unsafe-eval' blob:; worker-src blob:; img-src 'self' file: data: blob:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>对号 · 核对图层与相似位置</title>
+<link rel="stylesheet" href="desk.css">
+<script defer src="assets/optional.js"></script>
+<script defer src="vision.js"></script>
+<script defer src="layers.js"></script>
+<script defer src="assets/cases.js"></script>
+<script defer src="desk.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 32 32"><path d="M3 13V4h10M19 4h10v9m0 6v9H19M13 28H3v-9" stroke-width="2.9"/><path d="m9.5 16 4.2 4.4L23 11" stroke-width="3.6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 15V4m-5 5 5-5 5 5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M4 17v3h16v-3M12 4v11m-5-5 5 5 5-5"/></symbol>
+  <symbol id="angle" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="local" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM7 21h10M12 17v4m-4-11 3 3 5-5"/></symbol>
+</svg>
+<header>
+ <div class="bar frame">
+ <div class="brand"><svg><use href="#mark"/></svg>对号</div>
+ <nav aria-label="选择工作">
+   <a href="#match" id="goMatch"><svg><use href="#zoom"/></svg>按图查找</a>
+   <a href="#layers" id="goLayers"><svg><use href="#layers"/></svg>核对图层</a>
+ </nav>
+ <div class="meta"><span><svg><use href="#local"/></svg>只在本机处理</span><button class="bare" id="help">怎么用</button></div>
+ </div>
+</header>
+<main class="frame">
+ <section class="head">
+  <div><h1 id="heading">找出图中相似的一处</h1><p id="lead">选一个参照，比较同一张照片上的几个位置。</p></div>
+  <div class="ops"><button id="upload" class="primary"><svg><use href="#up"/></svg><span>用我的图片</span></button><button id="save"><svg><use href="#down"/></svg>导出记录</button></div>
+ </section>
+ <div class="filters"><span>试用样例</span><div id="cases"></div><span class="fileLabel" id="fileLabel"></span></div>
+ <p role="alert" id="error" hidden></p>
+ <section id="bench" aria-label="工作区" aria-busy="true">
+  <div id="left" class="side"></div>
+  <div id="center">
+    <div class="stage" id="stage">
+       <div class="imageStack" id="stack"><canvas id="photo"></canvas><canvas id="paint"></canvas><div id="rects"></div></div>
+       <button class="full" id="expand" title="放大到原图" aria-label="放大到原图"><svg><use href="#zoom"/></svg></button>
+    </div>
+    <div class="under" id="under"></div>
+  </div>
+  <div id="right" class="side" aria-live="polite"></div>
+ </section>
+ <section class="tail">
+   <p id="insight"></p><button class="bare" id="sources">样例与依据<svg><use href="#angle"/></svg></button>
+ </section>
+</main>
+<dialog id="modal" aria-labelledby="dlgTitle"><div class="dlgHead"><h2 id="dlgTitle"></h2><button id="exit" aria-label="关闭" class="bare"><svg><use href="#cross"/></svg></button></div><div id="dlg"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用本地 JavaScript 运行。</noscript>
+</body></html>

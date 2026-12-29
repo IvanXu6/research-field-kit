@@ -1,0 +1,18 @@
+{
+  "name": "paircheck",
+  "version": "1.0.2",
+  "description": "Inspect sample positions in two photos, flag possible swaps and record rechecks locally.",
+  "license": "MIT",
+  "main": "lib/jobs.cjs",
+  "bin": {
+    "paircheck": "bin/paircheck.cjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node tests/accept.cjs",
+    "fixtures": "node scripts/examples.cjs",
+    "test:ui": "node tests/browser.mjs"
+  }
+}

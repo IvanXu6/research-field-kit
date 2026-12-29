@@ -1,0 +1,6 @@
+# Direct dependencies for the full profile
+pypdfium2==4.30.0
+pillow==11.3.0
+onnxruntime==1.23.2
+tokenizers==0.22.2
+numpy==2.2.5

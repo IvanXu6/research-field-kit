@@ -1,0 +1,117 @@
+/* A pair of equally sized, synchronized monitors. */
+dialog.rehearsing{width:min(94vw,710px);max-height:min(95dvh,960px);background:#212125}
+.rehearsing .dialog-head{padding:13px 18px 7px 25px;background:#212125}
+.rehearsing #body{padding:0 25px 17px}
+.rehearsal{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.rehearsal[aria-busy=true]{cursor:progress;opacity:.75}
+.rehearsal .proposal,.rehearsal .switch-film,.rehearsal .track,
+.rehearsal .now-saying,.rehearsal .optional{display:flex;align-items:center;gap:8px}
+.proposal{color:var(--amber);font-weight:600;overflow-wrap:anywhere}
+.proposal small{display:block;color:var(--mint);padding-top:3px}
+.proposal .quiet,.rehearsal .local-action{min-height:36px;font-size:14px}
+.rehearsal .movies{min-width:0;flex:1;background:#16161a}
+.rehearsal .movies button.grow{min-width:0;padding-inline:10px}
+.rehearsal .movies button[aria-pressed=true]{color:var(--ink);background:#3a3a40}
+.rehearsal .srt-swap{font-size:13px;padding:0 2px}
+.rehearsal .where{min-width:0}
+.rehearsal .track{min-height:34px;color:var(--dust);font-size:13px;line-height:1.5;gap:3px}
+.track .square{min-height:34px;height:34px;width:34px;color:var(--ink);background:#303036}
+.track .fraction{font:13px var(--mono);padding:0 7px;color:var(--ink)}
+.rehearsal .now-saying{min-height:55px;gap:10px}
+.now-saying .motive{font-size:13px;color:var(--mint);display:block}
+.now-saying strong{font-size:19px;line-height:1.5;display:block;overflow-wrap:anywhere;margin-left:-.45em}
+.rehearsal-play{font-size:14px;white-space:nowrap;gap:7px;padding:0 13px}
+.rehearsal-play svg{width:15px}
+.rehearsal .samples,.rehearsal .accepts,.rehearsal .teach-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rehearsal .proposal-frame{position:relative;background:#111116;border-radius:13px;overflow:hidden;margin:0}
+.proposal-frame canvas,.subtitle-only{aspect-ratio:16/9;width:100%;background:#18181a}
+.proposal-frame figcaption{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;min-height:41px;color:var(--dust);font-size:14px;gap:4px}
+.rehearsing #body .proposal-frame b[data-changed=true]{color:var(--amber)}
+.rehearsal .offer{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.rehearsal .clue{font-size:14px}
+.rehearsal .optional{font-size:13px;color:var(--dust);flex-wrap:wrap;gap:0 8px}
+.rehearsal .optional .quiet{min-height:37px;padding:0;color:var(--mint);font-size:13px}
+.rehearsal .optional .teach-also{margin-left:auto;color:var(--amber)}
+.rehearsal .teach-picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 6px}
+.rehearsal .accepts{border-top:1px solid var(--line);padding-top:11px}
+.rehearsal .accept{text-align:center;min-width:0}
+.rehearsal .accept small{display:block;color:var(--dust);font-size:13px;margin-bottom:7px}
+.rehearsal .accept .action{min-height:44px;font-size:15px}
+.rehearsing #body .scope-line{text-align:center;font-size:13px;line-height:1.55;margin-bottom:-5px}
+.rehearsal .notes{color:var(--dust);font-size:13px}
+.rehearsal .notes summary{cursor:pointer;min-height:30px;padding:5px 0;text-align:center}
+.rehearsal .notes p{margin:8px 0}
+.rehearsal .subtitle-only{display:flex;align-items:stretch;justify-content:space-evenly;padding:7% 9%;gap:12px}
+.subtitle-only span{flex:1;border-radius:16px;background:#2c2d34;color:#aaa;font-size:17px;display:grid;place-items:center;overflow:hidden;text-align:center}
+.subtitle-only[data-camera=L] [data-side=L],.subtitle-only[data-camera=R] [data-side=R],.subtitle-only[data-camera=W] span{background:#ffcf84;color:#282217;font-weight:700}
+@media(max-height:820px) and (min-width:671px){
+  dialog.rehearsing{width:min(94vw,650px)}
+  .rehearsing .dialog-head{padding-top:9px;padding-bottom:2px}
+  .rehearsing #body{padding-bottom:8px}
+  .rehearsal{gap:7px}
+  .rehearsal .now-saying{min-height:50px}
+  .rehearsal .accepts{padding-top:7px}
+  .rehearsal .proposal-frame figcaption{min-height:36px;padding-block:6px}
+  .rehearsal .track{min-height:30px}
+  .rehearsal .accept .action{min-height:42px}
+}
+@media(max-width:670px){
+  .rehearsing .dialog-head{padding:10px 12px 4px 15px}
+  .rehearsing #body{padding:0 15px 12px}
+  .rehearsal{gap:10px}
+  .rehearsal .movies button.grow{padding-inline:5px}
+  .rehearsal .srt-swap{font-size:12px}
+  .rehearsal .track{font-size:12px;min-height:38px}
+  .track .fraction{padding-inline:3px;font-size:12px}
+  .rehearsal .now-saying{min-height:52px}
+  .rehearsal .now-saying strong{font-size:16px}
+  .rehearsal .motive{font-size:12px}
+  .rehearsal .samples,.rehearsal .accepts{gap:9px}
+  .proposal-frame figcaption{display:grid;gap:1px;padding:6px 9px;font-size:12px}
+  .proposal-frame figcaption b{font-size:14px}
+  .rehearsal .accept small{font-size:12px}
+  .rehearsal .clue{font-size:13px}
+  .rehearsal .rehearsal-play{font-size:13px;padding:0 10px;gap:4px}
+  .rehearsal .optional{font-size:12px}
+  .rehearsal .optional .quiet{min-height:41px}
+  .rehearsing #body .scope-line{font-size:12px}
+  .rehearsal .local-action{min-height:40px}
+}
+@media(max-width:368px){
+  .rehearsal .proposal-frame figcaption span{font-size:11px}
+  .rehearsing #body{padding-inline:12px}
+  .rehearsal .accept small{font-size:11px}
+  .rehearsal .movies button{font-size:12px}
+}
+
+.keep-list{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-top:4px;max-height:96px;overflow:auto}
+.keep-list .quiet{background:#344340;color:var(--mint);font-size:12px;padding:0 8px;min-height:32px}
+.keep-list .quiet svg{width:14px}
+.rehearsal .optional .protect{margin-right:auto;padding:0 7px;background:#32413f;min-height:34px;color:#b0eddf}
+.rehearsal .optional .protect:hover{background:#3d504d}
+.rehearsal .optional .protect .ico{width:15px}
+.rehearsal .optional:has(.protect){margin-top:4px}
+@media(max-width:445px){
+  .rehearsal .optional:has(.protect){gap:0 5px}
+  .rehearsal .optional .quiet{min-height:38px;font-size:12px;gap:3px}
+  .rehearsal .optional .jump-cue .ico{display:none}
+}
+
+@media(max-height:645px) and (max-width:670px){
+  dialog.rehearsing{max-height:98dvh}
+  .rehearsing .dialog-head{padding-top:5px;padding-bottom:1px}
+  .rehearsal{gap:5px}
+  .rehearsal .now-saying{min-height:43px}
+  .rehearsal .accepts{padding-top:6px}
+  .rehearsal .proposal-frame figcaption{min-height:32px;padding:4px 6px;display:flex}
+  .rehearsal .proposal-frame figcaption b{font-size:12px}
+  .rehearsal .track{min-height:34px}
+  .rehearsal .optional{gap:0 5px}
+  .rehearsal .accept small{margin-bottom:5px}
+  .rehearsal .accept .action{min-height:41px}
+  .rehearsal .movies button.grow{font-size:11px}
+  .rehearsal .local-action{font-size:12px;padding:0 8px}
+  .rehearsal .optional .quiet{white-space:nowrap;font-size:11px}
+  .rehearsal .optional .protect .ico{display:none}
+  .rehearsal .scope-line{margin-top:4px}
+}

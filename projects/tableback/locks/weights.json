@@ -1,0 +1,42 @@
+{
+  "repository": "Torvexlabs/lynxtsr",
+  "revision": "9a985514171f39415ec3fbc7f21082254da95d97",
+  "files": {
+    "eyes_splitter.onnx": {
+      "sha256": "49fce9ac7aed286352c6590e5e3fd954039b309ada764f92d6a0c49566402198",
+      "size": 43789130
+    },
+    "head.onnx": {
+      "sha256": "f1e88cd6255c7083ce0a49fbd0210949686a0be921984e21e5507d9b114103bb",
+      "size": 4194299
+    },
+    "ocr_det_fp32.onnx": {
+      "sha256": "5004390879d3d761c7187d2112256b9923f79bdfd7cf52a6192d253099e69f99",
+      "size": 9850123
+    },
+    "ocr_small_body_fp32.onnx": {
+      "sha256": "639c504b7bd91004a0ffeb4b823c8955f9e5ef62f966d8ef0f2d816ae2a9ac62",
+      "size": 12118966
+    },
+    "ocr_small_head_fp32.onnx": {
+      "sha256": "94cb7ff2d76680c0fa13f0c2b08f41addfd3760162905ccdbd65c596ebbb6363",
+      "size": 9056060
+    },
+    "ocr_small_letters.txt": {
+      "sha256": "f7aa897ca828a4c7c9e2739c30f9161a33306d532f020bcdb91dcfb664a5507e",
+      "size": 74946
+    },
+    "ocr_tiny_body_fp32.onnx": {
+      "sha256": "4098651fb150d629072efd67182afa0f85ebbcf85fd9b78c30c471921481c10f",
+      "size": 2196689
+    },
+    "ocr_tiny_head_fp32.onnx": {
+      "sha256": "f75e4e88979d7066fce6f6adda641d503f6cf466b581d09426d7272d0c7867cd",
+      "size": 2237962
+    },
+    "ocr_tiny_letters.txt": {
+      "sha256": "34d139222b6e8d84830f57476e39f01e76be3baffde3e9df75a079e251140598",
+      "size": 27155
+    }
+  }
+}

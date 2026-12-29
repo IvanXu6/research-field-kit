@@ -1,0 +1,60 @@
+{
+  "format": "paircheck/input-1",
+  "name": "点位不齐",
+  "reference": "cloth-a.png",
+  "rounds": [
+    {
+      "label": "首拍",
+      "synthetic": true,
+      "mode": "flat",
+      "target": "cloth-b.png",
+      "layout": {
+        "type": "free",
+        "reference": {
+          "points": [
+            [
+              0.1,
+              0.2
+            ],
+            [
+              0.4,
+              0.2
+            ],
+            [
+              0.6,
+              0.2
+            ],
+            [
+              0.9,
+              0.2
+            ]
+          ]
+        },
+        "target": {
+          "points": [
+            [
+              0.1,
+              0.2
+            ],
+            [
+              0.4,
+              0.2
+            ],
+            [
+              0.6,
+              0.2
+            ],
+            [
+              0.9,
+              0.2
+            ],
+            [
+              0.9,
+              0.9
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

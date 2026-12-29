@@ -1,0 +1,1867 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; connect-src 'none'; img-src data: blob:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>这一勾 · 让名单替你说清需求</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#162438;--paper:#fafaf7;--sub:#596779;--line:#dcdfdf;--blue:#234bcf;--wash:#edf2ff;--honey:#ffa841;--radius:18px;font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-size:15px;color:var(--ink);background:var(--paper);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,pre{margin:0}
+button,input,textarea,select{color:inherit;font:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:7px;cursor:pointer;font-weight:600;border:0;background:none;padding:0;line-height:1.5;min-height:38px;border-radius:10px;transition:color .16s,background .16s,box-shadow .16s,transform .13s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #678bfe;outline-offset:3px}
+button:active{transform:translateY(1px)}
+::selection{background:#ccdaff}
+svg{display:block;pointer-events:none}
+.i{width:18px;height:18px;min-width:18px;flex:none}
+button>.i:last-child{transition:transform .17s}
+.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+button:disabled{opacity:.65}
+h1,h2{text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(29px,3vw,40px);font-weight:730;line-height:1.32;letter-spacing:-.035em}
+h1:focus,.verdict:focus{outline:0}
+h2{font-size:20px;line-height:1.42;letter-spacing:-.025em}
+strong{font-weight:680}
+.paper{width:min(100% - 72px,1000px);margin:auto}
+.bar,nav,.brand,.bar-tools,.under,footer,footer>span,.decision-top,.cardtop,.ctitle,.segments,.difference,.diff-copy,.options,.actions,.inner-field,.tools,.sheet-top,.constraint,.vtitle,.deliver,.microhelp,.tag,.badgeline,.kicker,.tabrow,.modal-top,#mFoot{display:flex;align-items:center}
+.bar,.bar-tools,.under,.decision-top,footer,.difference,.cardtop,.sheet-top,.deliver,.modal-top{justify-content:space-between}
+.bar{height:86px}
+.brand{gap:10px}
+.brand strong{font-size:22px;letter-spacing:-.05em}
+.brand>span{font-size:14px;margin-left:6px;color:var(--sub);padding-left:16px;border-left:1px solid #cbd1d8;line-height:1.1}
+nav{gap:18px}
+.plain,.link{font-size:14px;font-weight:550}
+.plain{color:#3c4b61}
+.link,.blue{color:var(--blue)}
+.link{min-height:34px}
+.fine,.footmsg,footer,.details{font-size:13px;color:var(--sub);font-weight:430;line-height:1.65}
+.fine .i,footer .i{width:16px;height:16px;min-width:16px}
+.sub{font-size:15px;color:var(--sub);line-height:1.7;overflow-wrap:anywhere}
+.solid,.outline,.choose{border-radius:11px;padding:0 18px;min-height:45px;font-size:15px}
+.solid{background:var(--blue);color:white}
+.outline{border:1px solid #cbd1d9;background:white}
+.icon{width:40px;height:40px;color:var(--sub)}
+#edit{padding:11px 12px 11px 22px;display:flex;align-items:center;gap:15px;border-radius:17px;background:#fff;border:1px solid #d9dee5;box-shadow:0 3px 7px -4px #15295512,0 7px 24px -16px #13264521;transition:border-color .2s,box-shadow .2s}
+#edit:focus-within{border-color:#9cb3fc;box-shadow:0 0 0 3px #254ddb10,0 4px 12px -5px #15295516}
+.quote{display:flex;flex:none;color:var(--blue);font:bold 50px/1 Georgia,serif;height:30px;margin-top:-4px;user-select:none}
+#sentence{background:none;flex:1 1 0%;min-width:0;width:100%;border:0;resize:none;padding:0;outline:none;overflow:auto;font-size:18px;font-weight:500;color:var(--ink);line-height:1.6;letter-spacing:.01em}
+#sentence::placeholder{color:#77808c}
+.compare{min-width:135px}
+.short{display:none}
+.under{margin:1px 5px 0}
+#origin{min-width:0;text-align:left}
+#origin.loading .i,.thinking .i{animation:spin 1.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.headline{padding:24px 0 17px}
+.headline .sub{margin-top:8px;font-size:16px}
+.bar-tools{margin:6px 0 14px;min-height:40px;gap:10px}
+.segments{gap:1px;background:#e9ebed;border-radius:11px;padding:3px}
+.seg,.tab{min-height:33px;border-radius:8px;padding:0 15px;color:var(--sub);font-size:14px;font-weight:500}
+.seg .i{height:15px;width:15px;min-width:15px;stroke-width:2.1}
+.seg[aria-pressed=true],.tab[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 3px #1930511c;font-weight:620}
+.roster{color:var(--blue);margin-right:1px}
+.pair,.known{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.ticket{--fg:#163fbf;--tint:#e9efff;--stripe:#bccdf5;--badge:#2752da;position:relative;padding:18px 25px 20px;background:var(--tint);border-radius:22px;display:flex;flex-direction:column;color:var(--ink);min-width:0}
+.ticket.b{--fg:#83430c;--tint:#fff0d2;--stripe:#e9cb92;--badge:#ffbe45}
+.ctitle{gap:12px;min-width:0}
+.monogram{display:grid;place-items:center;flex:none;font-size:17px;color:white;background:var(--badge);border-radius:10px;width:33px;height:33px;font-weight:750}
+.b .monogram{color:#582908}
+.ctitle h2{font-size:21px;letter-spacing:-.03em}
+.stat{height:48px;gap:4px;position:relative;right:-5px;padding:0 5px;min-width:56px}
+.number{font-size:14px;font-weight:570;line-height:1.1;color:var(--fg);display:flex;align-items:baseline;gap:5px}
+.number strong{font-size:36px;font-variant-numeric:tabular-nums;font-weight:705;letter-spacing:-.05em}
+.stat .i{color:var(--fg);width:15px;min-width:15px;opacity:.8}
+.guest-area{display:flex;align-items:center;position:relative;flex:1;min-height:116px}
+.people{display:flex;align-items:flex-start;gap:clamp(5px,1vw,15px);flex:1;min-width:0}
+.person{font-size:14px;line-height:1.4;min-width:0;width:65px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.face{display:block;position:relative;width:min(54px,calc(100% - 8px));aspect-ratio:1;align-self:center;flex:none}
+.avatar{width:100%;height:auto;overflow:hidden;border-radius:100%}
+.tick{position:absolute;bottom:-1px;right:-4px;border:2px solid var(--tint);display:grid;place-items:center;border-radius:50%;width:21px;height:21px;color:white;background:var(--fg)}
+.b .tick{background:#a55e18}
+.tick .i{width:12px;height:12px;min-width:12px;stroke-width:3.1}
+.person-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.more,.nobody{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:40px;border:1px dashed var(--stripe);color:var(--fg);font-weight:550;font-size:14px}
+.more{margin-top:7px;min-width:43px;border-color:var(--fg);min-height:43px}
+.nobody{background:#ffffff4d;padding:9px 16px}
+.pre-label{position:absolute;top:-3px;right:0;font-size:12px;color:var(--fg)}
+.perforation{height:1px;position:relative;margin:4px -25px 17px;background:repeating-linear-gradient(to right,var(--stripe) 0 5px,transparent 5px 10px)}
+.perforation::before,.perforation::after{content:"";position:absolute;top:-8px;width:8px;height:16px;background:var(--paper)}
+.perforation::before{left:0;border-radius:0 16px 16px 0}.perforation::after{right:0;border-radius:16px 0 0 16px}
+.choose{width:100%;color:var(--fg);background:#ffffffed;border:1px solid #23334d0c;box-shadow:0 1px 3px #23334d09;gap:9px;min-height:45px}
+.choose .i{stroke-width:2}
+.difference{padding:14px 3px;gap:10px;font-size:15px}
+.diff-copy{gap:10px;min-width:0;overflow-wrap:anywhere;line-height:1.6}
+.diff-copy strong{font-weight:650}
+.delta{display:grid;place-items:center;color:#3e536e;border-radius:100%;width:24px;height:24px;flex:none;background:#e9edf2}
+.delta .i{width:15px;min-width:15px;stroke-width:2}
+.defer{color:#4f6072;gap:4px}
+footer{margin-top:19px;padding:12px 0 20px;border-top:1px solid var(--line);gap:10px}
+footer>span{gap:6px}
+.kicker,.badgeline{gap:6px;font-size:14px;font-weight:620;color:#14644d}
+.kicker{margin-bottom:8px}
+.known .ticket{max-width:540px}
+.readback{padding:20px 5%}
+.readback p{margin:10px 0;line-height:1.7}
+.readback .outline{margin-top:16px}
+.empty,.thinking{padding:35px;background:white;border:1px solid var(--line);border-radius:var(--radius);line-height:1.7}
+.thinking{margin-top:32px;display:flex;gap:12px;min-height:200px;align-items:center;justify-content:center;flex-wrap:wrap}
+.empty .actions{margin-top:24px;flex-wrap:wrap}
+.actions{gap:12px}
+.decision-top{border-bottom:1px solid var(--line);padding:0 0 12px}
+.decision .headline{padding:22px 0 24px}
+.sheet{background:#fff;padding:19px 23px 22px;border:1px solid #e0e2e4;border-radius:var(--radius);min-width:0}
+.sheet-top{gap:5px;flex-wrap:wrap;margin-bottom:15px}
+.sheet-top h2{font-size:19px}
+.sheet-top .plain{color:var(--blue);font-size:14px;gap:2px}
+.constraint{font-size:15px;line-height:1.7;gap:16px;align-items:baseline;overflow-wrap:anywhere;padding:11px 0;border-bottom:1px solid #ebedf0}
+.constraint>span{color:var(--sub);font-size:14px;flex:none;min-width:56px}
+.constraint>strong{font-weight:590}
+.must strong{color:var(--blue)}
+.undecided strong{color:#845516}
+.details{margin-top:12px}
+summary{cursor:pointer;line-height:40px;color:var(--sub)}
+pre,code,.json-area{font:13px/1.58 Consolas,"Cascadia Code","Microsoft YaHei UI",monospace;tab-size:2}
+pre{padding:12px 15px;max-height:200px;background:#f3f5f7;color:#233858;overflow:auto;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tabrow{background:#edf0f3;border-radius:11px;padding:3px;flex-wrap:wrap}
+.tab{flex:1;min-width:max-content;padding:0 10px;font-size:13px}
+.stamp{margin:12px 0 6px}
+.verdict{padding:14px 17px;border-radius:12px;font-size:14px;line-height:1.62;overflow-wrap:anywhere;background:#fff0eb;color:#843823}
+.passed{background:#e8f6f0;color:#0b6145}
+.verdict p{margin-top:7px}
+.why strong{display:block;font-weight:590}
+.vtitle{font-size:16px;gap:7px}
+.vtitle .i{stroke-width:2.4}
+.footmsg{font-size:12px;color:inherit;opacity:.88}
+.deliver{padding:25px 0 0;gap:20px;flex-wrap:wrap}
+.takeaway{display:flex;flex-direction:column;gap:4px}
+.takeaway strong{font-size:18px}
+.takeaway .sub{font-size:14px}
+.microhelp{gap:12px;justify-content:flex-end;margin-top:8px;font-size:13px}
+.microhelp button{font-size:13px}
+#snack{position:fixed;z-index:5;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 20px;box-shadow:0 7px 20px #16243828;border-radius:12px;width:max-content;max-width:92%;pointer-events:none;line-height:1.6;font-size:14px}
+dialog{position:fixed;border:0;background:white;padding:0;width:min(635px,94vw);max-width:none;color:inherit;border-radius:21px;box-shadow:0 35px 120px -42px #11274660;max-height:90dvh}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#15213761;backdrop-filter:blur(4px)}
+.modal-top,#mFoot{flex:none;padding:16px 25px;gap:10px}
+.modal-top{padding-bottom:12px}
+.modal-top h2{font-size:22px}
+.modal-top .icon{margin-right:-7px}
+.modal-top .i{width:22px;height:22px}
+#mBody{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 25px 12px}
+#mBody:last-child{padding-bottom:23px}
+#mFoot{justify-content:flex-end;border-top:1px solid #e3e6e9}
+#mFoot:empty{border-top:none;padding:2px 0 8px}
+#message{color:#893e14;background:#fff3df;font-size:14px;margin:0 25px 10px;padding:10px 15px;border-radius:10px;line-height:1.6}
+.explain{font-size:15px;line-height:1.8;margin-bottom:11px;overflow-wrap:anywhere}
+#mBody pre{margin:12px 0}
+.scenario-list{margin-bottom:13px;display:grid;gap:7px}
+.scenario{padding:11px 14px;background:#f5f6f7;font-weight:470;text-align:left;min-height:60px;gap:14px;display:grid;grid-template-columns:86px 1fr 20px;line-height:1.6;font-size:14px}
+.scenario .tag{font-weight:660;color:var(--blue)}
+.scenario>.i{color:var(--sub)}
+.original{background:#fff2d5}
+.original .tag{color:#854619}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:5px 0 16px}
+.tools{gap:17px;flex-wrap:wrap;margin:7px 0}
+.field>span{display:block;font-size:14px;margin:0 0 7px;color:#39495f;font-weight:590}
+.names,.json-area,.digit{display:block;background:#f8f9fa;border:1px solid #d8dce0;border-radius:10px;padding:10px 13px}
+.names,.json-area{height:164px;line-height:1.68;resize:vertical;width:100%}
+.json-area{height:250px;white-space:pre-wrap}
+.options{gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.inner-field{gap:7px;font-size:14px}
+.digit{width:75px;padding:8px;font-variant-numeric:tabular-nums}
+.whole-list{display:flex;flex-direction:column}
+.line-item{display:grid;align-items:center;grid-template-columns:33px 1fr 45px 89px 84px;gap:12px;padding:10px 0;border-top:1px solid #e7e9ec;font-size:14px;overflow-wrap:anywhere}
+.line-item small,.line-item code{color:var(--sub)}
+.line-item strong{text-align:right}
+.preview-partial{background:#f5f6f7;border-radius:14px;margin:16px 0 6px;padding:13px 18px}
+.preview-partial p{display:flex;font-size:14px;line-height:1.65;padding:6px 0;gap:16px;overflow-wrap:anywhere}
+.preview-partial strong{flex:none}
+@media(hover:hover){
+ .outline:hover,.icon:hover,.stat:hover{background:#f0f2f5}
+ .stat:hover{background:#ffffff70}
+ .choose:hover{color:white;background:var(--fg);box-shadow:0 5px 9px #14285713}
+ .solid:hover{background:#173db9}
+ .link:hover,.plain:hover,.tab:hover,.seg:hover,summary:hover{color:var(--blue)}
+ .link:hover{text-decoration:underline;text-underline-offset:4px}
+ .scenario:hover{background:#e9efff}
+ .choose:hover>.i:last-child,.compare:hover>.i:last-child,.stat:hover>.i:last-child{transform:translateX(3px)}
+ .more:hover{background:#ffffff79}
+}
+@media(min-width:800px) and (max-height:800px){
+ .bar{height:68px}.headline{padding:13px 0 11px}.headline .sub{margin-top:5px}h1{font-size:34px}
+ .guest-area{min-height:108px}.ticket{padding-top:14px;padding-bottom:17px}
+ .bar-tools{margin:4px 0 12px}.difference{padding:10px 3px}
+ footer{margin-top:9px;padding-top:6px}.decision .headline{padding:12px 0 16px}
+ .sheet{padding-top:13px;padding-bottom:16px}.deliver{padding-top:17px}
+}
+@media(max-width:930px){
+ .paper{width:calc(100% - 44px)}.ticket{padding:14px 18px 18px}.perforation{margin-left:-18px;margin-right:-18px}
+ .pair,.known{gap:15px}.ctitle h2{font-size:18px}.ctitle{gap:8px}.monogram{width:28px;height:28px;font-size:15px}
+ .number strong{font-size:30px}.sheet{padding:15px 17px}.shot{gap:5px}.guest-area{min-height:102px}.person{font-size:13px}
+ .deliver{gap:12px}.takeaway strong{font-size:16px}.actions{gap:10px}.actions button{font-size:14px;padding:0 13px}
+ .line-item{font-size:13px}
+}
+@media(max-width:700px){
+ :root{font-size:14px}
+ .paper{width:calc(100% - 32px)}
+ .bar{height:66px}.brand{gap:7px}.brand svg{width:29px;height:29px}.brand strong{font-size:20px}
+ .brand>span,.help>span,.long{display:none}.short{display:inline}
+ nav{gap:12px}.help{min-width:35px;margin-right:-5px}.help .i{width:21px;height:21px}
+ button{min-height:42px}
+ #edit{gap:8px;padding:10px 9px 10px 14px;border-radius:14px;min-height:67px}
+ #sentence{font-size:16px;line-height:1.5}
+ .quote{display:none}
+ .compare{min-width:0;gap:3px;font-size:14px;min-height:42px;padding:0 11px;border-radius:10px}
+ .compare .i{width:16px;min-width:16px}
+ .under{margin:1px 1px 0;gap:3px}.fine,.footmsg,footer{font-size:12px}
+ .under button,.defer,.roster{gap:4px}.under .i{width:15px;min-width:15px}
+ .headline{padding:13px 0 11px}.headline .sub{font-size:14px;margin-top:6px;line-height:1.6}
+ h1{font-size:clamp(22px,6vw,29px);font-weight:720}
+ .bar-tools{margin:2px 0 11px;gap:4px}
+ .seg,.roster{font-size:13px}.seg{padding:0 10px;gap:4px;min-height:36px}
+ .roster .i{width:16px;min-width:16px}
+ .segments{min-width:0}
+ .pair{gap:11px}
+ .ticket{padding:14px 13px 13px;border-radius:16px}
+ .cardtop{align-items:flex-start;flex-direction:column}
+ .ctitle{gap:6px;min-height:26px}
+ .ctitle h2{font-size:16px;line-height:1.4}
+ .monogram{width:22px;height:22px;font-size:13px;border-radius:7px}
+ .stat{min-height:39px;height:39px;gap:2px;padding:0 3px 0 0;margin:2px 0;justify-content:flex-start;right:auto}
+ .number strong{font-size:28px}.number{font-size:13px}
+ .guest-area{align-items:flex-start;min-height:112px;flex-direction:column-reverse;justify-content:flex-end}
+ .people{flex-direction:column;gap:7px;width:100%;flex:none}
+ .person{width:100%;flex-direction:row;gap:10px;font-size:14px}
+ .face{width:31px}
+ .tick{width:16px;height:16px;right:-3px;bottom:-2px}
+ .tick .i{width:10px;height:10px;min-width:10px}
+ .person-name{flex:1;text-align:left}
+ .more{margin-top:0;min-width:50px;min-height:40px}
+ .nobody{font-size:13px;padding:6px 10px}
+ .perforation{margin:14px -13px 12px}
+ .perforation::before,.perforation::after{width:6px;height:12px;top:-6px}
+ .choose{padding:0 5px;min-height:44px;font-size:14px;gap:6px}
+ .choose .i{width:16px;min-width:16px}
+ .pre-label{position:static;margin-bottom:6px}
+ .difference{align-items:center;font-size:13px;padding:9px 0;gap:8px}
+ .diff-copy{gap:6px;align-items:flex-start}
+ .delta{width:19px;height:19px;margin-top:2px}
+ .defer{font-size:13px;gap:1px}.defer .i{width:15px;min-width:15px}
+ footer{gap:6px;margin-top:11px;padding:7px 0 15px;flex-wrap:wrap}
+ footer>span{gap:4px}
+ .known,.final-pair{grid-template-columns:minmax(0,1fr)}
+ .known{gap:8px}
+ .known .cardtop{align-items:center;flex-direction:row}
+ .known .people{flex-direction:row;gap:8px;flex-wrap:wrap}.known .person{flex-direction:column;width:calc((100% - 42px)/5);gap:5px}.known .person-name{flex:none;max-width:100%;text-align:center}
+ .known .guest-area{min-height:78px;padding-top:8px}
+ .known .face{width:40px}.readback{padding:12px 0}.readback h2{font-size:18px}.readback .outline{margin-top:2px}
+ .empty,.thinking{padding:18px}.empty .actions{margin-top:12px}
+ .decision-top{padding-bottom:6px}.decision .headline{padding:14px 0 17px}
+ .sheet-top h2{font-size:17px}.sheet-top{margin-bottom:5px}.sheet-top .plain{font-size:13px}
+ .sheet{padding:10px 15px 13px;border-radius:16px}
+ .constraint{padding:8px 0;gap:10px;font-size:14px}
+ .details{margin-top:5px}.tab{min-height:37px;font-size:13px;padding:0 7px}
+ .stamp{margin:10px 0 5px}.verdict{padding:12px;font-size:13px}
+ .deliver{padding-top:17px}.deliver .actions{width:100%}.deliver button{flex:1;min-height:46px;padding:0 4px}
+ .microhelp{justify-content:flex-start;margin-top:4px;flex-wrap:wrap}
+ dialog{width:calc(100vw - 22px);max-height:94dvh;border-radius:16px}
+ .modal-top,#mFoot{padding:10px 16px}
+ .modal-top h2{font-size:19px}
+ #mBody{padding:0 16px 10px}
+ #message{margin:0 16px 7px}
+ .sub,.explain{font-size:14px}.explain{line-height:1.65}
+ .scenario{grid-template-columns:72px 1fr 16px;gap:6px;font-size:13px;padding:9px 10px}
+ .tools{gap:4px 14px}.tools .link{font-size:13px}
+ .groups{grid-template-columns:1fr 1fr;gap:9px}.groups .field:first-child{grid-column:1/3}
+ .names,.digit,.json-area{font-size:16px}.names{height:93px;padding:6px 8px;line-height:1.5}
+ .options{gap:9px 14px}.inner-field{font-size:13px}.digit{width:60px}
+ .line-item{grid-template-columns:26px minmax(0,1fr) 30px 52px 63px;font-size:12px;gap:6px}
+ .line-item small,.line-item code{font-size:11px}
+}
+@media(max-width:390px){
+ .paper{width:calc(100% - 24px)}.bar{height:60px}
+ .ticket{padding:12px 10px 10px}.perforation{margin-left:-10px;margin-right:-10px}
+ .ctitle h2{font-size:14px}.monogram{width:21px;height:21px}
+ .seg{padding:0 7px}.seg .i,.roster .i{display:none}.bar-tools{gap:3px}
+ .person{font-size:13px;gap:8px}
+ .choose{font-size:13px}.choose .i{width:14px;min-width:14px}
+ .diff-copy .delta{display:none}
+ .under .i{display:none}#origin{flex:1;justify-content:flex-start}
+ .actions{flex-wrap:wrap}.tab{font-size:12px}
+ .sheet-top h2{font-size:16px}.sheet-top .plain{font-size:12px}
+ footer{font-size:11px}footer .fine{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.extra-fail summary{line-height:1.5;min-height:32px;padding:7px 0;color:#81402c}
+.extra-fail p{color:#743520}
+
+.pid{display:block;margin-top:-6px;color:var(--fg);font:12px/1.3 Consolas,monospace}
+.people:has(.pid){margin:7px 0}
+@media(max-width:700px){.pid{margin:0;font-size:11px}.person:has(.pid){gap:7px}.known .pid{margin-top:-3px}}
+
+.viewOnly{display:flex;align-items:center;min-height:44px;gap:8px;font-size:14px;color:#283956}.viewOnly input{height:18px;width:18px;accent-color:#254ddb}.why strong{overflow-wrap:anywhere}
+</style></head>
+<body><div class="paper">
+<header class="bar">
+ <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="2" width="30" height="30" rx="9" fill="#254ddb"/><path d="M8 16l6.2 6.2 11.4-12" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="5.5" r="4.5" fill="#ffc650" stroke="#fbfbf8" stroke-width="1.8"/></svg><strong>这一勾</strong><span>把需求变成验收样例</span></div>
+ <nav><button type="button" data-act="examples" class="plain"><i data-ico="swap"></i>换个例子</button><button type="button" data-act="help" class="plain help" aria-label="怎么用"><i data-ico="help"></i><span>怎么用</span></button></nav>
+</header>
+<main>
+ <form id="edit" autocomplete="off" spellcheck="false">
+  <label for="sentence" class="quote">“</label><textarea aria-label="写一句关于勾选、翻页或导出的需求" id="sentence" maxlength="300" rows="1" placeholder="写一句名单需求，例如，换页以后刚勾选的人还在吗？"></textarea>
+  <button id="compare" class="solid compare" type="submit"><span class="long">找出分歧</span><span class="short">比较</span><i data-ico="arrow"></i></button>
+ </form>
+ <div class="under" id="under"><button id="origin" class="plain fine" data-act="origin"></button><button data-act="topics" id="fix" class="plain fine">换个动作<i data-ico="down"></i></button></div>
+ <div id="stage"></div>
+</main>
+<footer><span><i data-ico="lock"></i>只处理本机数据，不会发送消息</span><button data-act="policy" class="plain fine">支持哪些需求？</button></footer>
+</div>
+<div id="live" aria-live="polite" class="sr"></div>
+<div id="snack" role="status" hidden></div>
+<dialog id="modal" aria-labelledby="mTitle"><div class="modal-top"><h2 id="mTitle"></h2><button data-act="close" class="icon" aria-label="关闭"><i data-ico="x"></i></button></div><div id="mBody"></div><div id="message" role="status" hidden></div><div id="mFoot"></div></dialog>
+<noscript>请使用支持 JavaScript 的桌面浏览器打开这一勾。</noscript>
+<script>globalThis.WITH_BGE=false;globalThis.OneCheckSamples={"scope":["给报名列表加个全选方便批量发通知","勾一下表头能把这一页的人都选中吗","一次圈定符合要求的所有搜索结果","分页表格里选全部的范围怎么定","把筛出来的记录一次打勾，省得我挨个点","名册中需要一键选择大家进行群发","表格多选，当前页还是跨所有页","翻页列表有一千条，表头的勾会覆盖哪些人","勾上所有记录后批量处理","点左上角的框，把这批学员都圈出来","能一键给符合条件的客户发邀请吗","全选只能选本页的行","搜索结果里增加全选按钮","有几页看不到的商品也要一起选吗","select all rows in a table with pagination","header checkbox should only select the current page","support selecting all matching results across pages","select all in a filtered data grid","select all rows on page instead of entire table","checkbox select all includes other pages","select all records when using server side pagination","add select all for bulk actions in list view","limit select all to visible page rows","pagination and select everything","which entries will be selected by ticking the top checkbox","bulk select the entire search result set or current page","multi row selection header checkbox scope","select only visible rows after filtering"],"turn":["切到下一页，刚才勾的人还在吗","我翻页后选中项全部消失了","换页时保留当前勾选状态","选了几条再翻页如何处理","列表上一页选中的人到另一页不见了","前后翻一翻，别让我从头打勾","上页标好的订单去下页会怎样","一换页我就记不清之前挑过谁了","翻到第二页自动清掉原来的勾","分页查询怎么保留之前行的选中状态","来回换页的时候，哪些还算已选","点了下一页之后要重新勾吗","pagination loses row selection","keep selected rows when changing pages","reset selection on page change","row selection with pagination","switch page after choosing one record","remember checked items across pagination","lose previously selected rows on next page","checkbox state does not persist between pages","are ticks kept when navigating to another page","selection lost when going back in paginated grid","persist row selection on lazy pagination","selected records disappear after moving to next page"],"stack":["第一页已经勾了几个，再在第二页全选","先选本页再去下一页点一次表头，会合并吗","第二页点全选时保留第一页选中的项","新的一批替换掉前一批勾选","跨页多次全选要能累加","已经选了一些，再选本页不要丢掉旧的","勾完第一屏，又把下一屏的全勾了","连续两页都点了全选，人数该怎么算","再次点击这一页的全选后，前面选的还要吗","之前勾的人，后一页再打满勾时怎么算","第一页选 A 号，第二页全选","在第 2 页勾本页时，不取消上一页已选的行","select all on second page clears previous page selection","add next page to existing checked rows","accumulate selection from multiple pages","click select page twice on different pages","select all on another page replaces old selections","selections from previous pages are cleared when selecting all","already selected rows should persist when ticking the next page header","first tick one on page one then select page two","select page should not deselect previous pages","multi selection across pages accumulates when using select all"],"hidden":["缩小筛选范围时，先选的其他人怎么算","换个关键词，搜不到的已选项还在不在","勾过几个名字再切换分组查看","修改筛选条件要保留之前选中记录","已勾选的项目被筛掉了还应该提交吗","搜索框一输入，之前选过的都没了","换了标签以后那些隐藏的勾怎么办","勾好后只看通过的人，之前选的其他人要去掉","原来打勾的被藏起来了仍然会收到邮件吗","改了查询条件，列表不再显示的已选用户还算数吗","过滤表格时丢失选中状态","选择后过滤列表清空勾选","切换分类时还要记得我刚选的人","keep selection when filtering rows","filtered out rows should stay selected","row selection lost after applying filter","filter change clears selected records","selection disappears when filtering the table","keep hidden selected rows after search","applying a filter to existing selections","retain checkbox state if rows are no longer visible after filtering","when search changes remove hidden selections","selection and filtering in grid","search another name after selecting clients","selected items dropped after changing filters"],"uncheck":["取消本页全选后，别页的勾还在吗","去掉表头的勾时清除哪些选择","把全选框点掉以后其他页怎么办","勾上多页后我只想反选这一页","取消全选清空所有页勾选","取消选择当前页保留其他已选","先选了两页人，移除第一页的勾","清除选择是只清当前还是全部","点取消全选只去掉这一页","第二次点表头把打满的勾去掉","去掉整页的选择时哪些还要留","uncheck header discards selections on all pages","deselect all rows only in current page","unselect all visible rows in table","clear selection across all pages","deselect all on a page after checking multiple pages","header checkbox deselect all rows","deselecting all clears previously selected rows","unchecking the select all checkbox on the second page","deselect only one page instead of the entire dataset","remove all ticks from current page"],"export":["导出时有些行已经勾了，该带走谁","点下载表格，是选中行还是全部筛选结果","列表里选了一部分，只导出勾选的行","把搜索到的全部记录存成表格","勾后再导出名单","如果我挑了三个名字，最后存下来的是几个人","Excel 下载范围跟着选中的订单走吗","名单里点了几个再按另存为 CSV","只下我挑的这些数据，不要没勾的","保存为电子表格要包含哪几条","筛选名单勾了几个，导出所有匹配项","把选好的人员信息打包成一张表","export selected rows only","export all filtered data when rows are selected","csv export does not include selected rows","download selection as spreadsheet","export to excel ignores selected items","how to export all results with active selection","export selected records in data grid","download table with selected rows","export all filtered rows instead of selected","export grid data after selecting a few entries","CSV file should contain only the checked items"],"out":["全选输入框里的文字","怎样禁止选中文本","高亮所有同名变量","鼠标划选字符串时全选","批量改价格怎么计算","登录页面做一个记住我","分页器的外观和字号调小","筛选条件怎么写","把选择框的颜色改成橙色","导出文件的日期格式有问题","全选按钮和标题没有对齐","改一下列表样式","多选框自动聚焦","表里怎么排序去重","怎么把两家店的订单去重合并","模糊搜索后第一页没有数据","做一个全选文字的快捷键","如何批量发消息","把名单变成电子表格","把这个按钮往上移动","select all text in the input when focused","select all occurrences of current word","select all text keyboard shortcut","date format on csv export","checkbox is visually misaligned","select all checkbox color","cannot click the select all checkbox","filter selection dropdown does not open","select all text in editor","select multiple lines of code","pagination controls and page size styling","disable row selection","export a module from a javascript file","change width on checkbox column","select all shortcut in terminal"]};</script>
+<script>
+// A small, deterministic ZIP writer for local downloads.
+// Only stored, UTF-8 files are supported. There is no archive reader or streaming mode.
+(function (root) {
+  'use strict';
+  const table = Uint32Array.from({length: 256}, (_, value) => {
+    for (let i = 0; i < 8; i++) {
+      value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);
+    }
+    return value >>> 0;
+  });
+
+  function crc32(data) {
+    let state = 0xffffffff;
+    for (const b of data) state = table[(state ^ b) & 255] ^ (state >>> 8);
+    return (state ^ 0xffffffff) >>> 0;
+  }
+
+  function store(files) {
+    const utf8 = new TextEncoder();
+    const used = new Set();
+    let start = 0;
+    let directorySize = 0;
+    const entries = Object.entries(files).map(([name, bytes]) => {
+      const path = utf8.encode(name);
+      const key = name.normalize('NFC').toLowerCase();
+      const valid = name.split('/').every(s => s && s !== '.' && s !== '..' &&
+        !/[\x00-\x1f\\:*?"<>|]/.test(s) && !/[. ]$/.test(s));
+      if (!valid || used.has(key) || path.length > 65535 ||
+          new TextDecoder().decode(path) !== name) throw Error('Invalid ZIP path');
+      used.add(key);
+      if (!(bytes instanceof Uint8Array)) throw Error('Expected bytes');
+      const at = start;
+      start += 30 + path.length + bytes.length;
+      directorySize += 46 + path.length;
+      return {path, bytes, at};
+    });
+    const size = start + directorySize + 22;
+    if (entries.length > 1024 || size > 96 * 1024 * 1024) throw Error('ZIP export too large');
+    const output = new Uint8Array(size);
+    const view = new DataView(output.buffer);
+    let cursor = 0;
+    const u16 = v => { view.setUint16(cursor, v, true); cursor += 2; };
+    const u32 = v => { view.setUint32(cursor, v, true); cursor += 4; };
+    const copy = b => { output.set(b, cursor); cursor += b.length; };
+
+    function describe(file) {
+      u16(20); u16(0x800); u16(0);              // ZIP 2.0, UTF-8, stored
+      u16(0); u16(33);                           // Fixed date 1980-01-01
+      u32(file.checksum);
+      u32(file.bytes.length); u32(file.bytes.length);
+      u16(file.path.length); u16(0);
+    }
+
+    for (const file of entries) {
+      file.checksum = crc32(file.bytes);
+      u32(0x04034b50);
+      describe(file);
+      copy(file.path); copy(file.bytes);
+    }
+    for (const file of entries) {
+      u32(0x02014b50); u16(20);
+      describe(file);
+      u16(0); u16(0); u16(0); u32(0); u32(file.at);
+      copy(file.path);
+    }
+    u32(0x06054b50); u16(0); u16(0);
+    u16(entries.length); u16(entries.length);
+    u32(directorySize); u32(start); u16(0);
+    if (cursor !== output.length) throw Error('ZIP length mismatch');
+    return output;
+  }
+  if (typeof module === 'object' && module.exports) module.exports = {store};
+  else root.LocalZip = {store};
+})(globalThis);
+
+</script>
+<script>
+/* A lazy, explicitly requested, offline Chinese encoder. No service or account. */
+(function(root){
+'use strict';
+function runBGE(){
+  // This function runs in its own dedicated worker with ORT above it.
+  const bytes=s=>{const raw=atob(s), data=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++) data[i]=raw.charCodeAt(i); return data;};
+  let vocab, session;
+  function split(input){
+    // BERT BasicTokenizer, Chinese, lowercase=false. Handle Han, punctuation, controls.
+    const tokens=[]; let word='';
+    const flush=()=>{if(word)tokens.push(word);word='';};
+    for(const ch of input){
+      if(/[\t\r\n\p{Zs}]/u.test(ch)){flush();continue;}
+      if(/[\u0000\uFFFD\p{C}]/u.test(ch))continue;
+      if(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{2a6df}\u{2a700}-\u{2b73f}\u{2b740}-\u{2b81f}\u{2b820}-\u{2ceaf}\u{2f800}-\u{2fa1f}\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e\p{P}]/u.test(ch)){
+        flush();tokens.push(ch);
+      }else word+=ch;
+    }
+    flush();return tokens;
+  }
+  function wordpiece(word){
+    if(vocab.has(word)) return [vocab.get(word)];
+    const chars=Array.from(word), ans=[];
+    if(chars.length>100)return [100];
+    let start=0;
+    while(start<chars.length){
+      let end=chars.length, t;
+      while(end>start){
+        t=vocab.get((start?'##':'')+chars.slice(start,end).join(''));
+        if(t!==undefined)break;end--;
+      }
+      if(end===start)return [100];
+      ans.push(t);start=end;
+    }
+    return ans;
+  }
+  function ids(s){
+    const body=[];
+    for(const w of split(s)){
+      body.push(...wordpiece(w));
+      if(body.length>=126)break;
+    }
+    return [101,...body.slice(0,126),102];
+  }
+  async function init(data){
+    vocab=new Map(data.vocab.map((s,i)=>[s,i]));
+    const asModule=src=>URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+    const moduleURL=asModule(data.mod);
+    // Blob modules have no relative file base. Supply Emscripten with a name.
+    // The actual binary is always passed through wasmBinary before construction.
+    const libURL=asModule('import make from '+JSON.stringify(moduleURL)+'; export default o=>make({...o,locateFile:()=>"ort-wasm-simd-threaded.wasm"});');
+    try{
+      ort.env.logLevel='error';
+      ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;
+      ort.env.wasm.wasmPaths={mjs:libURL};
+      ort.env.wasm.wasmBinary=bytes(data.wasm);
+      const onnx=bytes(data.onnx);
+      session=await ort.InferenceSession.create(onnx,{
+        executionProviders:['wasm'],graphOptimizationLevel:'all',executionMode:'sequential'
+      });
+      if(!session.inputNames.includes('input_ids')||!session.outputNames.includes('last_hidden_state'))throw Error('Unexpected BERT graph');
+    }finally{URL.revokeObjectURL(libURL);URL.revokeObjectURL(moduleURL);}
+  }
+  async function one(s){
+    const tokens=ids(s), n=tokens.length;
+    const tensor=v=>new ort.Tensor('int64',BigInt64Array.from(v,BigInt),[1,n]);
+    const feeds={input_ids:tensor(tokens),attention_mask:tensor(Array(n).fill(1))};
+    if(session.inputNames.includes('token_type_ids'))feeds.token_type_ids=tensor(Array(n).fill(0));
+    const results=await session.run(feeds);
+    const hidden=results.last_hidden_state;
+    if(hidden.dims[2]!==512)throw Error('Unexpected output size');
+    const v=hidden.data.slice(0,512);
+    for(const t of [...Object.values(results),...Object.values(feeds)])t.dispose?.();
+    let norm=0;for(const x of v)norm+=x*x;norm=Math.sqrt(norm);
+    if(!Number.isFinite(norm)||norm<1e-6)throw Error('Invalid vector');
+    for(let i=0;i<v.length;i++)v[i]/=norm;
+    return v;
+  }
+  self.onunhandledrejection=e=>{postMessage({fatal:String(e.reason?.message||e.reason)});};
+  self.onmessage=async e=>{
+    const {raw,texts,id}=e.data;
+    try{
+      if(raw){
+        await init(raw);
+        postMessage({id,ready:true,inputs:session.inputNames,outputs:session.outputNames,
+          tokenCheck:ids('雨停了，雨量 2.5 mm。')});
+        return;
+      }
+      const vectors=[];
+      for(let j=0;j<texts.length;j++){
+        vectors.push(await one(texts[j]));
+        if((j+1)%6===0||j===texts.length-1)postMessage({id,progress:j+1,total:texts.length});
+      }
+      postMessage({id,vectors},vectors.map(v=>v.buffer));
+    }catch(err){postMessage({id,error:String(err?.message||err).slice(0,350)});}
+  };
+}
+let worker=null, ready=null, loader=null, serial=0, epoch=0;
+const pending=new Map();
+function close(){
+  epoch++;
+  if(worker)worker.terminate();
+  worker=null;ready=null;
+  for(const job of pending.values()){clearTimeout(job.timer);job.reject(Error('已取消本次查找'));}
+  pending.clear();
+}
+function dispatch(message,progress){
+  return new Promise((resolve,reject)=>{
+    const id=++serial;
+    const timer=setTimeout(()=>{pending.delete(id);reject(Error('本地模型超时'));close();},60000);
+    pending.set(id,{resolve,reject,timer,progress});
+    worker.postMessage({...message,id});
+  });
+}
+function loadData(){
+  if(root.BGE_DATA)return Promise.resolve(root.BGE_DATA);
+  if(!loader)loader=new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src=root.BGE_PATH||'assets/bge-zh.js';s.async=true;
+    s.onload=()=>{s.remove();if(root.BGE_DATA)resolve(root.BGE_DATA);else{loader=null;reject(Error('模型文件不完整'));}};
+    s.onerror=()=>{s.remove();loader=null;reject(Error('找不到本地模型文件 assets/bge-zh.js'));};
+    document.head.appendChild(s);
+  });
+  return loader;
+}
+function start(){
+  if(ready)return ready;
+  const stamp=epoch;
+  ready=loadData().then(pack=>{
+    if(stamp!==epoch)throw Error('已取消本次查找');
+    const url=URL.createObjectURL(new Blob([pack.ort,'\n;(',runBGE.toString(),')();'],{type:'text/javascript'}));
+    try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
+    worker.onmessage=e=>{
+      const m=e.data, job=pending.get(m.id);
+      if(m.fatal){for(const j of pending.values()){clearTimeout(j.timer);j.reject(Error(m.fatal));}pending.clear();close();return;}
+      if(!job)return;
+      if(m.progress){job.progress?.(m.progress,m.total);return;}
+      clearTimeout(job.timer);pending.delete(m.id);
+      if(m.error)job.reject(Error(m.error));else job.resolve(m);
+    };
+    worker.onerror=e=>{
+      for(const job of pending.values()){clearTimeout(job.timer);job.reject(Error(e.message||'模型启动失败'));}
+      pending.clear();close();
+    };
+    const {wasm,mod,onnx,vocab}=pack;
+    return dispatch({raw:{wasm,mod,onnx,vocab}});
+  }).catch(err=>{if(stamp===epoch)close();throw err;});
+  return ready;
+}
+async function embed(texts,progress){
+  const stamp=epoch;
+  await start();
+  if(stamp!==epoch)throw Error('已取消本次查找');
+  return (await dispatch({texts},progress)).vectors;
+}
+root.LocalBGE={start,embed,close};
+})(globalThis);
+</script>
+<script>
+/* Optional topic classifier. Fit once per page using only the synthetic examples.
+   No training data is taken from a user's text, response or list. */
+(function(root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports=factory(require('./prototypes.json'));
+  else root.LocalHead=factory(root.OneCheckSamples);
+})(globalThis,function(examples) {
+  'use strict';
+  const labels=Object.keys(examples);
+  const rows=labels.flatMap((label,k)=>examples[label].map(text=>({k,text})));
+  const head={examples,labels,lambda:0.33,prepare};
+  let pending=null;
+
+  function dot(a,b) {
+    let value=0;
+    for(let j=0;j<a.length;j++) value+=a[j]*b[j];
+    return value;
+  }
+  function fit(vectors) {
+    const n=rows.length,d=512;
+    if(vectors.length!==n || vectors.some(v=>v.length!==d)) throw Error('Unexpected embedding dimensions');
+    const mean=new Float64Array(d);
+    for(const v of vectors) for(let j=0;j<d;j++) mean[j]+=v[j]/n;
+    const x=vectors.map(v=>{
+      const row=Float64Array.from(v,(value,j)=>value-mean[j]);
+      const norm=Math.sqrt(dot(row,row));
+      if(!Number.isFinite(norm)||norm<1e-8) throw Error('Degenerate training vector');
+      for(let j=0;j<d;j++) row[j]/=norm;
+      return row;
+    });
+
+    // Ridge regression in sample space. Factor X X' + lambda I once.
+    const L=Array.from({length:n},()=>new Float64Array(n));
+    for(let i=0;i<n;i++) for(let j=0;j<=i;j++) {
+      let value=dot(x[i],x[j])+(i===j?head.lambda:0);
+      for(let t=0;t<j;t++) value-=L[i][t]*L[j][t];
+      L[i][j]=i===j?Math.sqrt(value):value/L[j][j];
+    }
+    const coef=labels.map((_,k)=>{
+      const a=new Float64Array(n);
+      for(let i=0;i<n;i++) {
+        let y=Number(rows[i].k===k);
+        for(let j=0;j<i;j++) y-=L[i][j]*a[j];
+        a[i]=y/L[i][i];
+      }
+      for(let i=n-1;i>=0;i--) {
+        let y=a[i];
+        for(let j=i+1;j<n;j++) y-=L[j][i]*a[j];
+        a[i]=y/L[i][i];
+      }
+      const w=new Float64Array(d);
+      for(let i=0;i<n;i++) for(let j=0;j<d;j++) w[j]+=x[i][j]*a[i];
+      return w;
+    });
+    Object.assign(head,{mean,coef});
+  }
+  function prepare(embed) {
+    if(head.coef) return Promise.resolve();
+    if(!pending) pending=(async()=>{
+      const vectors=[];
+      for(let i=0;i<rows.length;i+=24) {
+        vectors.push(...await embed(rows.slice(i,i+24).map(r=>r.text)));
+      }
+      fit(vectors);
+    })().finally(()=>{pending=null;});
+    return pending;
+  }
+  return head;
+});
+
+</script>
+<script>
+/* Domain-specific short-text router. It proposes one behavioral question.
+   It never accepts a policy. Only an explicit action by the user can do that. */
+(function(g,head){
+'use strict';
+const labels=head.labels;
+const clean=s=>String(s).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[_/–—-]+/g,' ').replace(/\s+/g,' ').trim();
+function terms(s){
+ const bag=new Map(),add=(key,num)=>bag.set(key,(bag.get(key)||0)+num);
+ const compact=clean(s).replace(/[^\p{L}\p{N}]/gu,'');
+ for(const n of [1,2,3])for(let i=0;i<=compact.length-n;i++)add(compact.slice(i,i+n),[0,.38,1,.86][n]);
+ const ws=clean(s).match(/[a-z]{2,}/g)||[];
+ for(let i=0;i<ws.length;i++){
+   const norm=ws[i].replace(/(s|ing|ed)$/,'');add(':'+norm,1.35);
+   if(i)add(':'+ws[i-1]+' '+ws[i],1.55);
+ }
+ return bag;
+}
+const protos=labels.flatMap(k=>head.examples[k].map(s=>({k,s,v:terms(s)})));
+const df=new Map();
+for(const {v} of protos)for(const key of v.keys())df.set(key,(df.get(key)||0)+1);
+function weight(v){
+ let n=0;
+ for(const [key,t] of v){
+   const a=(Math.log1p(t))*(1+Math.log((protos.length+1)/((df.get(key)||0)+1)));
+   v.set(key,a);n+=a*a;
+ }
+ if(n)for(const [k,t] of v)v.set(k,t/Math.sqrt(n));
+ return v;
+}
+for(const p of protos)weight(p.v);
+function lexical(s){
+ const v=weight(terms(s)),sim=Object.fromEntries(labels.map(k=>[k,[]]));
+ for(const p of protos){
+   let value=0;
+   for(const [key,num] of p.v)value+=num*(v.get(key)||0);
+   sim[p.k].push(value);
+ }
+ return labels.map(k=>{const r=sim[k].sort((a,b)=>b-a);return .60*r[0]+.25*r[1]+.15*r[2];});
+}
+function semantic(vector){
+ if(!head.coef||!vector||vector.length!==512)throw Error('需要本机语义向量。');
+ let norm=0;
+ const v=head.mean.map((m,i)=>{const t=vector[i]-m;norm+=t*t;return t;});
+ if(!(norm>0))throw Error('语义向量无效。');
+ return head.coef.map(c=>c.reduce((s,w,i)=>s+w*v[i],0)/Math.sqrt(norm));
+}
+function hint(t){
+ const sel=/勾|选中|选择|全选|已选|框选|选项|多选|已挑|挑了|打钩|选了|已勾|选本页|勾上|打上钩|\bselect(?:ed|ion|ing)?\b|check(?:ed|boxes?)?|ticked|picked/.test(t);
+ const all=/全选|全部选|表头|选全|一键|批量|打满|(?:只|仅)(?:能|允许)?(?:选中|选择|选|勾选)(?:当前页|本页)|圈出来|一起勾|一次[性把]|勾满|全部.*打勾|select ?all|all (matching|rows|results|records|items|pages)|(?:master|header) checkbox|bulk select/.test(t);
+ const filter=/筛|过滤|搜索|查找|查询条件|搜不|分类|隐藏|keyword|filter|search|\bhidden\b/.test(t);
+ const pager=/翻页|换页|切页|切换.{0,5}页|下一页|上[一]?页|上一屏|往后翻|跳页|前后翻|分页|页码|第[二2]页|pages?|paginat/.test(t);
+ const mark=/去掉.{0,6}勾|取消全选|清除选择|取消本页|移除.{0,4}勾|点掉|反选|点第二次|unselect|deselect|clear (the )?(row )?selection|uncheck|untick/.test(t);
+ const about=/之前|保持|保留|消失|还[在算]|不见|清[空除]|丢[掉失]|重置|取消|retain|keep|lost|los[te]|persist|reset|remov|clear|previous|hidden|drop|deselect|disappear/.test(t);
+ const negative=/输入框|富文本|全选(?:文字|文本|代码|单词)|所有同名|选词|字体|暗色|快捷键|字号|边框|颜色|图标|宽度|高亮|对齐|焦点|聚焦|全库|忽略筛选|(?:包括|包含|不管)[^，。]{0,10}(?:被筛|未匹配|不匹配)|select all (?:occurrences|text|matches in editor)|\b(?:font|colour|color|alignment|style|focus|word|words|textarea|shortcut|spacing|icon|combobox|width|height|tooltip)\b|dropdown|misalign|off center|unclickable|not clickable|file name|filename|date format|列名|文件名|日期格式|disable row selection/.test(t);
+ if(negative)return {k:'out',specific:true,negative};
+ if((/导出|另存|下载|export|csv|excel|spreadsheet/.test(t))&&(sel||all||filter))return {k:'export',specific:true};
+ if(mark&&(all||/所有页|本页|当前页/.test(t))&&!/再|第二页.*之前|previous.*when selecting/.test(t))return {k:'uncheck',specific:true};
+ if(/连续|累加|叠加|每次只保留|additive|accumulat|replac.*old|(?:again|twice|another page|second page|next page|other pages?).*(?:select all|previous)|(?:select all|select page).*(?:second page|next page|other pages?|previous|another page)|(?:再|第二页|第 2 页|前一页|之前).{0,12}(?:全选|选本页|勾本页|表头)|(?:全选|本页).{0,12}(?:上一页|之前|前页|此前)/.test(t)&&sel)return {k:'stack',specific:true};
+ if(filter&&sel&&(!all||about||/筛选后只保留|filter change/.test(t))&&!/selected filter|filter selection/.test(t))return {k:'hidden',specific:about};
+ if(/(?:全选|点击全选|select all).{0,20}(?:取消|uncheck|deselect)/.test(t)&&!filter)return {k:'uncheck',specific:true};
+ if(all&&(sel||filter||/表头/.test(t)))return {k:'scope',specific:/全选|只(?:能|允许)?选中当前页|select ?all|header checkbox|all rows/.test(t)};
+ if(pager&&sel)return {k:'turn',specific:about};
+ return {k:'out',specific:false};
+}
+function resolve(k,t){
+ if(k==='out')return null;
+ // A question, bug report, contradiction or proposal of two options is not a settled policy.
+ const query=/\?|还是|或者|是否|要不要|可否|吗[。! ]*$|怎么|如何|该不该|哪[些个]|or (?:all|only|keep|reset)|^(?:should|can) (?:we|it|the|this)|how (?:can|do|does|should)|what (?:if|happens)|\bwhy\b/.test(t);
+ if(query||/不要自动|不应该|不用再|不想|无需(?:再)?保留|不必保留|不允许保留|不再需要保留|不(?:要|用|许)保留|不要只|不希望|不要跨所有|should not (?:keep|retain|persist|maintain|select)|(?:do not|don't) (?:keep|retain|select|maintain|persist)/.test(t))return null;
+ const report=/实际|现在[只会]|结果却|意外|总[会得]|丢失|消失|不见|失效|错误|没有起|不生效|不起作用|不符合|(?:bug|broken|unexpected|incorrect|wrong|not work|doesn't|issue|fails?|regress|unable|missing|problem|cannot|not (?:persist|respected)|loses?|lost|resets?|instead of|ignores?)\b/.test(t);
+ if(report&&!/应该|希望|需要|必须|只允许|请(?:让|保留)|\b(?:should|must|want|need)\b/.test(t))return null;
+ let a=false,b=false;
+ if(k==='scope'){
+   a=/(?:只|仅|限制|限定|就)(?:能|要|允许|限于)?(?:勾选|选择|选中|选|全选|作用于|对|影响|勾上|处理|在)?(?:当前这一页|本页|当前页|这一页|当页|这页)|不(?:要|能)?跨页|(?:only|limit(?:ed)? to) (?:select(?:ing)? )?(?:(?:rows|records|items) (?:in|on) )?(?:the )?(?:current|this) page|(?:this|current) page only/.test(t);
+   b=/所有(?:符合|匹配|搜索命中|筛选后)|(?:匹配|命中|筛选后|筛出来|符合筛选|符合条件)(?:的|结果)?(?:全|每一)|跨(?:所有)?页全选|所有页(?:都要|全部|一起|全选)|包括(?:未加载|其他页|下一页)|全部页面|所有页面|全选所有页|多页也要|全部筛选结果|all (?:the )?(?:matching|filtered) (?:results|records|rows|users|items)|across all pages|all (?:rows|records) (?:across|on) all pages/.test(t);
+ }else if(k==='turn'||k==='hidden'){
+   a=/(?:保留|记住|保持|不变|延续|沿用|仍然?选|仍要|还要算|继续算)|(?:别|不|不要|不能|不得|无需)(?:再|自动|随便)?(?:清|丢|删|去掉|重置|取消|移除)|\b(?:retain|keep|preserve|persist|maintain)\b|(?:do not|don't|should not|shouldn't) (?:remove|clear|reset|deselect|lose)/.test(t);
+   b=/(?:只|仅)保留(?:筛选|筛出|匹配|显示|可见)|(?:清空|清除|清掉|丢弃|取消|去掉|移除|重置|不(?:再)?保留|不(?:再)?算|别通知)|\b(?:clear|remove|reset|discard|deselect|exclude)\b/.test(t);
+   if(/只保留(?:筛选|筛出|匹配|显示|可见)|不(?:再)?保留/.test(t))a=false;
+   if(/(?:别|不|不要|不能|不得|无需)(?:再|自动|随便)?(?:清|丢|删|去掉|重置|取消|移除)|(?:do not|don't|should not|shouldn't) (?:remove|clear|reset|deselect|lose)/.test(t))b=false;
+ }else if(k==='stack'){
+   a=/累加|叠加|合并|保留|加上|别丢|不(?:要|能)?(?:覆盖|丢|清|取消)|一起算|accumulat|additive|(?:preserve|keep|retain|without losing|should not deselect)/.test(t);
+   b=/(?:只|仅)(?:保留|留|算|选择|勾选)|替换|覆盖|不保留|replace|only (?:the )?(?:latest|new|last|current) page/.test(t);
+   if(/只保留|仅保留|不保留/.test(t))a=false;
+   if(/不(?:要|能)?覆盖/.test(t))b=false;
+ }else if(k==='uncheck'){
+   a=/只(?:去掉|取消|清|影响)|仅(?:清|取消|本页)|别把|保留(?:上|其|别)|不影响|(?:only|just) (?:the )?(?:current|this) page|(?:this|current) page only|keep (?:the )?other/.test(t);
+   b=/所有页|全部清|全部取消|清空所有|all pages|entire (?:table|dataset)/.test(t);
+ }else if(k==='export'){
+   a=/(?:仅|只|就)(?:想|要|能)?(?:导出|下载|存|保存|包含|下)?(?:我|已|打|所)?(?:选|勾|挑)(?!了部分|了几|了两|了一)|仅限所选|(?:only |just )(?:the )?(?:currently )?(?:selected|checked)|(?:selected|checked) (?:rows|records|items) only/.test(t);
+   b=/(?:全部|所有)(?:符合|匹配|结果|筛选|过滤|查询|命中)|(?:匹配|筛选后|符合条件)(?:的)?全部|all (?:matching|filtered) (?:rows|records|items|results)/.test(t);
+ }
+ if(/(?:不|别|不要|不能)(?:只|仅)|不应当|shouldn't only|not only/.test(t))return null;
+ if(a===b)return null;
+ return a?'A':'B';
+}
+function classify(s,vector,mode='hybrid'){
+ const t=clean(s);
+ const rule=hint(t),lex=lexical(t),neural=vector?semantic(vector):null;
+ if((mode==='neural'||mode==='hybrid')&&!neural)throw Error('本机模型未就绪。');
+ const order=values=>values.map((v,i)=>({k:labels[i],v})).sort((a,b)=>b.v-a.v);
+ const rounded=v=>Math.round(v*1000)/1000;
+ let scores=mode==='lex'?lex:mode==='rule'?labels.map(k=>Number(rule.k===k)):mode==='neural'?neural:
+   labels.map((k,i)=>neural[i]*.68+lex[i]*.32+(rule.k===k&&k!=='out'?(rule.specific?.27:.11):0));
+ const ranked=order(scores),best=ranked[0],margin=best.v-ranked[1].v;
+ let k=best.k;
+ let why='rank';
+ if(!t||rule.negative||t.length>300){k='out';why='domain';}
+ else if(mode==='hybrid'&&rule.specific&&rule.k!==k){k=rule.k;why='explicitAction';}
+ else if(mode!=='rule'&&(best.v<(mode==='lex'?.13:.19)||margin<(mode==='lex'?.014:.032))){k='out';why='uncertain';}
+ const choice=resolve(k,t),label=k==='out'?k:k+':'+(choice||'?');
+ return {k,choice,label,mode,why,rule:rule.k,lex:order(lex)[0].k,neural:neural&&order(neural)[0].k,
+   top:ranked.slice(0,2).map(r=>[r.k,rounded(r.v)]),margin:rounded(margin)};
+}
+const api={classify,resolve,clean,hint,labels};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.Route=api;
+})(globalThis,typeof module!=='undefined'&&module.exports?require('./head.js'):globalThis.LocalHead);
+</script>
+<script>
+/* Revision after the English title test. The frozen classifiers in route.js are unchanged.
+  Product guard rails: executable row-selection intent only, English literal first.
+  All decisions remain proposals until the user selects a button. */
+(function(g,R){
+'use strict';
+const hasHan=s=>/[\u3400-\u9fff]/.test(s);
+function guard(s){
+ if(!s)return '先写一句你想改的行为。';
+ if(s.length>300)return '这段比较长。挑一个动作，缩到 300 字内再试。';
+ if(/表头.*(?:样式|显示|半选|图标|颜色)|半选状态|半选中|全选状态|全选样式|勾选状态不正确|全选框.*(?:灰|亮|不变|更新|显示)|词条高亮|组件样式|列宽|表格卡顿|性能问题|单元格|树形|树表|级联|父子|子节点|父节点|全选文本|内容全选|全选文字|框选文字|选中文字|输入框|全选代码|勾选列|列设置|选择列|导出列|禁用项|禁用行|全选禁用|排序方式|设置默认|回显异常|回调不触发|select(?:ing)? all .*text|all (?:the )?text|\btext\b|ctrl\+f|\bvisual state\b|indeterminate|checkbox is being|infinite row model|initial state|disabled row|forc\w* checkbox|selected columns|select columns|cells? selection|formulas?|tree ?select|isrowselectable|group(?:by|ing)|option values|performance|transfer:|date filter|set filter|filter (?:form|checkbox|values)|all filter|deselect all.*(?:except|keep one)|\bcolour\b|header state/.test(s))return '这句话更像在改外观、控件或特殊行。这里比较的是普通列表中哪些记录会被选中。';
+ if(/忽略筛选|包含.*(?:筛掉|不匹配)|全部数据包括|全库|页内反选|随机选|随机抽|保留一[个条]不取消|even filtered out|ignore (?:any |the )?filter|including non ?matching/.test(s))return '这里的全选最多覆盖当前筛选结果，你的要求涉及另外一种范围。';
+ if(/密码|登录|验证码|退款金额|运费|排序算法|裁剪|图像识别|翻译成|公式|前端样式|定时任务|搜索引擎|添加搜索框|加(?:个|一个)?搜索框|全选.*(?:快捷键|按钮位置)/.test(s))return '这件事超出名单选择的范围。';
+ return '';
+}
+function readBack(k,s,raw){
+ if(k==='out')return null;
+ if(/(?:还是|或者|可能|二选一|or all|should we|which |whether|如果.*会不会|是否|要不要|吗$|吗\?)/.test(s))return null;
+ // Describe the actual requested operation, never promote a complaint into a commitment.
+ if(/错误|为什么|异常|bug\b|报错|无效|出现|失效|不能正常|不正常|无法|不生效|不一致|expected|失去|漏选|会丢|未选全|not working|doesn't|does not|unable|disappear|lost|ignored/.test(s)&&!/希望|应当|应该|必须|需要|想要|should |must |need /.test(s))return null;
+ const explicit={
+  scope:[/仅本页|(?:全选|选中|勾选|选择)(?:仅|只)?(?:限于|限定在|限|只针对|仅针对)(?:本页|当前页)|只(?:勾|选|考虑|操作|针对)(?:选|中|到|上)?(?:本页|这一页|当前页|当页)|当前页内全选|只(?:能|允许)?全选(?:本页|当页|当前页)|本页(?:的)?全选|(?:visible rows (?:on|in) a page|only (?:select )?(?:the )?(?:active|current|this) page|(?:current|active|this) page only)/,
+   /跨页(?:一起)?全选|全选(?:要|可以|应|支持)?跨页|所有页(?:的)?(?:记录|数据|行|都选)|全部页(?:的)?(?:记录|数据|行)|筛选后的(?:所有|全部)|全选所有筛选|all (?:rows |items |records )?(?:from |on |across )all pages|all (?:matching|filtered) (?:results|rows|items)/],
+  export:[/导出(?:所有|当前|这些)?(?:已|所)?(?:勾选|选中)(?:的|项|行|数据|记录|人员|$)|(?:只|仅)(?:导出|下载)(?:勾|选)|(?:export|print)(?: only)? (?:the )?selected (?:rows|records|items)|\bonlyselected\b|based on checkbox selected/,
+    /导出(?:所有|全部)(?:匹配|筛选|过滤|结果|命中)|export (?:all )?(?:matching|filtered) (?:rows|items|records)/],
+  turn:[/跨页保留|翻页不清|换页不清|翻页记住|跨页记忆|保留(?:翻页|换页)|(?:keep|retain|preserve|persist) (?:the |row )?selection (?:on|after|when)/,/翻页(?:后|时)?清空|切页清零|换一页就清除|reset (?:row )?selection (?:on|after)/],
+  stack:[/累计选|累加选|不同页.*叠加|再次全选.*(?:追加|一起保留)/,/仅保留新|用新.*替换|覆盖上次/],
+  hidden:[/筛掉.*(?:还要|也要|依然|照常)|保留隐藏|依旧选中/,/仅保留可见|取消隐藏项|被筛掉.*不算|移除被过滤/],
+  uncheck:[/仅取消当前页|取消.*不影响.*页|cancel only (?:the )?current page/,/跨页清空|所有页面.*清空|全清空/]
+ }[k];
+ const [a,b]=explicit.map(re=>re.test(s));
+ if(a&&b||/不要(?:只|仅)|不(?:能|要|允许|可以|该|应|希望|想)(?:把)?(?:跨页|保留|勾上|导出|清空所有|选中)|(?:not|never) (?:only|select|include|export)/.test(s))return null;
+ if(a||b){
+  const choice=a?'A':'B';return raw&&choice!==raw?null:choice;
+ }
+ return raw;
+}
+function run(text,v,method='product'){
+ const s=R.clean(text),zh=hasHan(s);
+ const reason=guard(s);
+ const out=note=>({k:'out',choice:null,label:'out',source:'manual',reason:note,zh});
+ if(reason)return out(reason);
+ const hint=R.hint(s);
+ if(hint.negative)return out('暂时找不到适合这句话的名单操作。');
+ const strongExport=/(?:导出|下载|export|csv|excel)/.test(s)&&/(?:选中|勾选|勾过|已选|选了|挑了|selected|checked|selection)/.test(s);
+ const strongClear=/取消全选|取消(?:当前页|本页)的?选|(?:clear|uncheck|deselect) (?:all|current|the whole)/.test(s);
+ const strongRepeated=/(?:再|连续|再次|第二次|原来勾|前一批|上一页已勾|previously selected|keep previous|accumulate|again).{0,16}(?:全选|勾满|表头|本页|选中|select)|(?:全选|select all).{0,24}(?:上一页|前面选|之前|保留|previous|again)/.test(s);
+ const strongScope=/全选|表头都选|整页勾|select ?all|all (?:matching|selected|table) rows/.test(s);
+ let model=method==='guard-rule'?'rule':method==='guard-lex'?'lex':zh&&v?'hybrid':'lex';
+ let r=R.classify(s,v,model);
+ let k=r.k,source=model;
+ const certain=strongExport?'export':strongClear?'uncheck':strongRepeated?'stack':strongScope?'scope':null;
+ if(certain){k=certain;source='action';}
+ if(!zh&&!certain){
+  if(/(?:pagination.*(?:row|selection)|(?:row|selection).*pagination)/.test(s)&&!/los[et]|keep|preserve|reset|clear|persist|chang(?:e|ing) page|when |after /.test(s)){k='scope';source='action';}
+  else if(hint.specific){k=hint.k;source='rule';}
+  else if(k==='out'||r.margin<.055) return out('英文描述还不够具体。可以用下方一个动作继续。');
+ }
+ if(zh&&!certain&&model==='lex'&&method==='product'){k=R.classify(s,null,'rule').k;source='rule';}
+ if(k==='out')return out('暂时没认出要比较的动作。可以补一句，或者直接选个场景。');
+ const choice=readBack(k,s,R.resolve(k,s));
+ return {k,choice,label:k+':'+(choice||'?'),zh,source,reason:'',modelTopic:r.k,rule:hint.k,lex:r.lex,neural:r.neural};
+}
+const api={run,guard,hasHan};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.Intent=api;
+})(globalThis,typeof module!=='undefined'&&module.exports?require('./route.js'):globalThis.Route);
+</script>
+<script>
+/* Suggest a topic and leave the policy decision to the user. */
+(function(g,I){
+'use strict';
+function route(raw,v=null){
+ const s=String(raw).trim(),zh=I.hasHan(s);
+ const reject=note=>({k:'out',choice:null,reason:note,source:'manual',label:'out',zh});
+ const calc=I.run(raw,v);
+ if(!s||s.length>300)return calc;
+ const control=/置灰|按钮.{0,5}(?:颜色|位置|图标|样式|可见)|筛选项|列筛选|合并行|分组展示|父节点|子项|下拉框|选择器|无法展示|列会出现|性能|导致卡|卡死|浏览器崩|序号|行高|高度不一|焦点|字号|组件样式|全选框.{0,4}(?:状态|显示)|排序|滚动条|快捷键绑定|\btree组件|cell selection|\b(?:issue|error) with cell|styling|truncated|responsive|aria label|css|渲染|未置灰|无法点击/i;
+ if(/(?:包含|包括|连|加上|带上|不限|带出).{0,18}(?:筛选外|过滤外|不符合|没匹配|被过滤|未匹配|未命中|已隐藏)|(?:筛选外|不匹配|被过滤|未匹配|未命中).{0,9}(?:也选|也勾|全选|也导)|including (?:the )?(?:unmatched|hidden|filtered[- ]out)/i.test(s)&&!/(?:收窄|缩小|原来|之前|已经勾选|曾经勾选)/.test(s))return reject('这句话涉及筛选外的数据。这里的全选和导出最多覆盖仍然匹配的可选项。');
+ if(/(?:全选|取消全选|翻页|切页).{0,25}(?:然后|接着|再|同时|并|后|就|和|，).{0,9}(?:导出|删除|移走|批量删除|下载)|(?:导出|下载).{0,12}同时.{0,12}全选|select all.*(?:and then|and|then) (?:export|delete)/i.test(s))return reject('这句话包含几个动作。先选一个要验的动作，例如全选的范围，或导出时包含哪些人。');
+ if(/(?:图标|按钮|控件|复选框|勾选框|选项|表头).{0,10}(?:改名|重命名|文字|文案|位置|颜色|变色|透明|圆的|样式|隐藏按钮)|高亮显示|加载动画|选中的行高亮|背景色|字体颜色|flicker|highlighted|icon color/i.test(s))return reject('这里检查的是成员编号。名字、颜色、位置和高亮需要看界面。');
+ if(control.test(s))return reject('这句话涉及控件、布局或特殊行。这里只比较普通名单里哪些记录会被选中或导出。');
+ // Do not overrule a later uncheck with an earlier positive select-all.
+ if(!I.guard(s.toLowerCase())&&/(?:取消全选|全选.{0,32}(?:再|然后).{0,8}(?:取消|去掉勾)|(?:uncheck|deselect)\s+all|all\s+uncheck)/i.test(s)&&!/(?:导出|export)/i.test(s)){
+  let choice=calc.k==='uncheck'?calc.choice:null;
+  if(!/[?？]|目前|现状|实际|是否|还是|不能正常|不生效|bug\b|错误|希望改为|为什么|失效|导致|现在会|不允许|希望不要|无法|没法|会把|保不保/i.test(s)){
+    const local=/(?:不|不要|别|不能|勿)(?:把)?(?:清空|清除|影响|取消)(?:其他|上一|前一|别|其它)页|保留(?:其他|上|前|别)一?页/.test(s);
+    const all=/(?:清空|清除)(?:全部|所有)(?:页|已选|已勾选)|全清空/.test(s);
+    if(local&&!all)choice='A';if(all&&!local&&!/(?:不|别|勿|不要)(?:清空|清除|全清)/.test(s))choice='B';
+  }else choice=null;
+  return {...calc,k:'uncheck',choice,label:'uncheck:'+(choice||'?'),source:'action',reason:''};
+ }
+ if(calc.k!=='out'&&calc.choice&&/(?:现状|目前|但是|实际|没法|为何|怎么回事|失败|没有|不能正常|[？?]|不应该|不希望|是否|[别勿不]要?全选|not working|does not|incorrectly|cannot|bug\b)/i.test(s)){
+  return {...calc,choice:null,label:calc.k+':?'};
+ }
+ return calc;
+}
+const api={route};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.Policy=api;
+})(globalThis,typeof module!=='undefined'&&module.exports?require('./intent.js'):globalThis.Intent);
+</script>
+<script>
+/* State machine for an ordered filtered list. There is no network and no backend.
+   The right to choose a policy belongs to the person using the demo. */
+(function(g){
+'use strict';
+const specs={
+ scope:{short:'全选范围',action:'selectHeader',verb:'点全选',trigger:'点击表头全选',question:'全选，会勾到下一页吗？',A:'只勾本页',B:'跨页全选',other:'本页以外、仍符合筛选的记录是否选中',fixed:'当前页可选项都选中。已筛掉和不可选的记录不加入。',example:'我想给等候入场的那批人一起打勾，方便发短信。'},
+ turn:{short:'翻页保留',action:'nextPage',verb:'翻到下一页',trigger:'从第一页翻到第二页',question:'翻页后，上一页的勾还在吗？',A:'保留已选',B:'清空已选',other:'翻页时保留还是清空上一页的勾选',fixed:'翻页本身不会新增选择。',example:'我先圈了三个人，往后翻一页，原来的还算吗？'},
+ stack:{short:'第二次全选',action:'selectPage',verb:'勾满这一页',trigger:'第一页已有选择，在第二页点选本页',question:'再选一页，之前选的还算吗？',A:'加上这一页',B:'只留这一页',other:'之前选好的记录是否保留',fixed:'第二页可选项都要勾上，不带入其他未选项。',example:'第一页选了几个，第二页又点了全选，之前选的还要吗？'},
+ hidden:{short:'改变筛选',action:'applyFilter',verb:'收窄筛选',trigger:'已经勾选一些记录，再缩小筛选范围',question:'筛掉的人，还在已选名单里吗？',A:'保留被隐藏的勾',B:'移除被隐藏的勾',other:'之前选中、现在被隐藏的记录是否保留',fixed:'仍然匹配的已选项保留。原来没选的不会被加入。',example:'选人时打勾后改成只看周六，周日那位还算吗？'},
+ uncheck:{short:'取消全选',action:'uncheckHeader',verb:'点掉表头的勾',trigger:'第一页与第二页都有勾选，取消第二页的表头勾选',question:'取消这一页，别页也要清空吗？',A:'只取消本页',B:'清空所有页',other:'其他页原本选中的记录是否保留',fixed:'当前页勾选全部清除。原本没有选中的仍不选。',example:'取消全选的时候别把上一页也取消。'},
+ export:{short:'导出范围',action:'export',verb:'点导出',trigger:'已勾选部分符合条件的记录，点击导出',question:'导出时，没打勾的也带上吗？',A:'只导出已选',B:'导出所有匹配项',other:'未勾选但仍匹配的可选记录是否导出',fixed:'已勾选的都应导出，筛选外和不可选项不导出。',example:'我给两位同事打了钩，另存一份电子表格会拿到几行？'}
+};
+const cases=Object.keys(specs);
+function rows(groups){
+ const list=[];
+ for(const [index,set] of groups.entries()){
+   for(const name0 of set){
+    const name=String(name0).trim();
+    if(!name)continue;
+    if(Array.from(name).length>48||/[\u0000-\u001F\u202A-\u202E\u2066-\u2069]/u.test(name))throw Error('每个名称请用不超过 48 个字的一行普通文字。');
+    const id='R'+String(list.length+1).padStart(2,'0');
+    list.push({id,name,match:index!==1,locked:index===2});
+   }
+ }
+ if(!list.length||list.length>60)throw Error('放入 1 至 60 条试用记录即可。');
+ return list;
+}
+function example(){
+ return rows([['A 号','B 号','C 号','D 号','E 号'],['F 号'],['G 号']]);
+}
+function model(k,data,size=2,pageNumber=1,config={}){
+ if(!cases.includes(k)||!Number.isInteger(size)||size<1||size>60)throw Error('请选择有效的动作或每页条数。');
+ const eligible=data.filter(t=>t.match&&!t.locked),hidden=data.filter(t=>!t.match&&!t.locked);
+ const matching=data.filter(t=>t.match);
+ const max=Math.max(1,Math.ceil(matching.length/size));
+ const page=k==='scope'?Math.min(Math.max(pageNumber,1),max):['stack','uncheck'].includes(k)?2:1;
+ const at=p=>matching.slice(size*(p-1),size*p);
+ const first=at(1).filter(t=>!t.locked),shown=at(page).filter(t=>!t.locked);
+ const ids=list=>list.map(r=>r.id);
+ let checked=[];
+ const fail=note=>({k,size,page,max,valid:false,note,data,initial:null,A:[],B:[],diff:[]});
+ if(!eligible.length)return fail('需要至少一条符合筛选且可以勾选的记录。');
+ if(k==='scope'&&!shown.length)return fail('这一页没有可选项，换一页或调整名单。');
+ if(['turn','uncheck','stack'].includes(k)){
+   if(max<2||!at(2).some(t=>!t.locked)||!first.length)return fail('这个动作需要前两页都有可选项。调小每页条数，或在名单里加一条符合条件的记录。');
+   if(config.previousCount!=null&&(!Number.isInteger(config.previousCount)||config.previousCount<1||config.previousCount>first.length))return fail('第一页实际可勾 '+first.length+' 条。调整先勾条数，再试一次。');
+   checked=ids(first.slice(0,config.previousCount??1));
+   if(k==='uncheck')checked=checked.concat(ids(shown));
+ }else if(k==='hidden'){
+   if(!hidden.length)return fail('换个筛选条件，至少有一条已选记录要被隐藏。在名单的“筛选外”一栏加一条。');
+   checked=ids([eligible[0],hidden[0]]);
+ }else if(k==='export'){
+   if(config.previousCount!=null&&(!Number.isInteger(config.previousCount)||config.previousCount<1||config.previousCount>eligible.length))return fail('符合条件的可选项只有 '+eligible.length+' 条。请调整先勾条数。');
+   checked=ids(eligible.slice(0,config.previousCount??Math.max(1,Math.min(2,eligible.length-1))));
+ }
+ const initial={rows:data.map(({id,match,locked})=>({id,match,locked})),pageSize:size,page,filter:k==='hidden'?'all':'match',checked,source:config.source||'manual'};
+ const input={initial,action:specs[k].action};
+ const A=simulate(input,'A'),B=simulate(input,'B');
+ const common=A.filter(x=>B.includes(x)),diff=[...A.filter(x=>!B.includes(x)),...B.filter(x=>!A.includes(x))];
+ const forbidden=ids(data).filter(x=>!A.includes(x)&&!B.includes(x));
+ const valid=diff.length>0;
+ const note=valid?'':k==='export'?'所有能导出的记录都已勾选。再加一个未勾的匹配项，才看得出区别。':'两种做法会选中同一批记录。调小每页条数，或增加符合条件的记录，再比较。';
+ return {k,size,page,max,valid,note,data,initial,input,visible:ids(at(page)),available:ids(eligible),A,B,common,diff,forbidden};
+}
+function simulate({initial:i,action},side){
+ if(!['A','B'].includes(side))throw Error('未指定方案。');
+ const all=i.rows.filter(t=>t.match),matches=all.filter(t=>!t.locked).map(t=>t.id);
+ const page=all.slice((i.page-1)*i.pageSize,i.page*i.pageSize).filter(t=>!t.locked).map(t=>t.id);
+ let ids;
+ switch(action){
+  case 'selectHeader':ids=side==='A'?page:matches;break;
+  case 'nextPage':ids=side==='A'?i.checked:[];break;
+  case 'selectPage':ids=side==='A'?[...i.checked,...page]:page;break;
+  case 'applyFilter':ids=side==='A'?i.checked:i.checked.filter(id=>matches.includes(id));break;
+  case 'uncheckHeader':ids=side==='A'?i.checked.filter(id=>!page.includes(id)):[];break;
+  case 'export':ids=side==='A'?i.checked:matches;break;
+  default:throw Error('未知动作。');
+ }
+ const chosen=new Set(ids);
+ return i.rows.filter(t=>!t.locked&&chosen.has(t.id)).map(t=>t.id);
+}
+// Smallest distinguishing fixture in the declared family. No data from the user is added to it.
+function tiny(k){
+ let tries=0;
+ for(let n=1;n<=5;n++)for(let hidden=0;hidden<n;hidden++)for(let size=1;size<=n;size++){
+  const data=Array.from({length:n},(_,idx)=>({id:'M'+(idx+1),name:'示例 '+(idx+1),match:idx<n-hidden,locked:false}));
+  const m=model(k,data,size,1);tries++;
+  if(m.valid)return {m,tries};
+ }
+ throw Error('没有可区分的例子。');
+}
+function contract(m,side){
+ if(!m.valid||!['A','B','open'].includes(side))throw Error('需要先区分两种结果再选择。');
+ const k=m.k,s=specs[k],open=side==='open',mini=tiny(k);
+ const more=[
+  {id:'T-18',name:'甲',match:true,locked:false},
+  {id:'T-91',name:'乙',match:false,locked:false},
+  {id:'T-07',name:'丙',match:true,locked:true},
+  {id:'T-61',name:'丁',match:true,locked:false},
+  {id:'T-32',name:'戊',match:true,locked:false},
+  {id:'T-04',name:'己',match:true,locked:false},
+  {id:'T-42',name:'庚',match:true,locked:false},
+  {id:'T-09',name:'辛',match:true,locked:false}
+ ];
+ const mix=model(k,more,3,k==='scope'?2:1,{previousCount:2});
+ const definitions=[['this-list','当前名单',m],['minimal','最小分歧',mini.m],['mixed','筛选和不可选项',mix]];
+ if(k==='export'){
+   const restored=model(k,m.data,m.size,1,{source:'restored',previousCount:m.initial.checked.length});
+   definitions.push(['restored','程序恢复相同勾选',restored]);
+ }
+ const inputs=[],rules=[],left=[],right=[];
+ for(const [id,name,trial] of definitions){
+   if(!trial.valid)throw Error('用例无法区分两种行为。');
+   inputs.push({id,name,...trial.input});
+   const must=open?trial.common:trial[side];
+   const never=open?trial.forbidden:trial.initial.rows.map(t=>t.id).filter(x=>!must.includes(x));
+   rules.push({id,must,never,undecided:open?trial.diff:[]});
+   left.push({id,ids:trial.A});right.push({id,ids:trial.B});
+ }
+ const choice=open?'只验共同要求':s[side];
+ const req={schema:'onecheck/1',topic:k,decision:side,choice,description:s.trigger+'。'+s.fixed+(open?' 暂不决定'+s.other+'。':' 采用“'+choice+'”。'),measure:k==='export'?'exportedIds':'selectedIds',cases:inputs};
+ const expected={schema:'onecheck/1',topic:k,decision:side,rules};
+ return {req,expected,left:{cases:left},right:{cases:right},minimalSearch:mini.tries};
+}
+const api={specs,cases,rows,example,model,simulate,tiny,contract};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.Scene=api;
+})(globalThis);
+</script>
+<script>
+/* Pure verifier shared by the page, exported cases, Node.js and browser adapters. */
+(function (root) {
+'use strict';
+
+function check(expected, actual, requireSubmission = false) {
+  const byId = new Map(expected.rules.map(rule => [rule.id, rule]));
+  const issues = [], cases = [], seen = new Set(), missingSubmissions = [];
+  const partial = expected.decision === 'open';
+  let submitted = 0;
+  const error = message => ({
+    passed: false, status: 'FAIL', partial, issues: [message], cases: [],
+    submitted: 0, missingSubmissions: [], required: requireSubmission
+  });
+  if (!actual || !Array.isArray(actual.cases) || actual.cases.length > 24)
+    return error('回传需要 cases 数组，最多 24 例。');
+
+  for (const row of actual.cases) {
+    if (!row || typeof row.id !== 'string' || !byId.has(row.id)) {
+      issues.push('回传包含未知的用例编号。'); continue;
+    }
+    if (seen.has(row.id)) { issues.push('重复用例 '+row.id+'。'); continue; }
+    seen.add(row.id);
+    const rule = byId.get(row.id);
+    const universe = new Set([...rule.must, ...rule.never, ...rule.undecided]);
+
+    function inspect(ids, field) {
+      if (!Array.isArray(ids) || ids.length > 500 ||
+          !ids.every(x => typeof x === 'string' && x.length && x.length <= 72)) {
+        issues.push(row.id+' 的 '+field+' 需要字符串编号数组。');
+        return null;
+      }
+      const set = new Set(ids);
+      const missing = rule.must.filter(x => !set.has(x));
+      const extra = [...set].filter(x => !universe.has(x) || rule.never.includes(x));
+      const repeat = [...new Set(ids.filter((x,i) => ids.indexOf(x) !== i))];
+      const pending = rule.undecided.filter(x => set.has(x));
+      return {missing, extra, repeat, pending, count:ids.length,
+              ok:missing.length+extra.length+repeat.length === 0};
+    }
+
+    const front = inspect(row.ids,'ids');
+    const hasBack = Object.hasOwn(row,'submitted');
+    const back = hasBack ? inspect(row.submitted,'submitted') : null;
+    if (back) submitted++;
+    if (!hasBack) missingSubmissions.push(row.id);
+    // Even when either product choice is allowed, the chosen people may not change in transit.
+    let drift = null;
+    if (front && back) {
+      const a = new Set(row.ids), b = new Set(row.submitted);
+      const lost = [...a].filter(id => !b.has(id)), gained = [...b].filter(id => !a.has(id));
+      if (lost.length || gained.length) drift = {lost, gained};
+    }
+    cases.push({id:row.id,front,back,drift,
+      ok:!!front?.ok && (!hasBack || !!back?.ok) && !drift && (!requireSubmission || hasBack)});
+  }
+  for (const id of byId.keys()) if (!seen.has(id)) issues.push('缺少用例 '+id+'。');
+  const invalid = issues.length || cases.length !== byId.size ||
+     cases.some(t => !t.front?.ok || (t.back && !t.back.ok) || t.drift);
+  const incomplete = requireSubmission && missingSubmissions.length > 0;
+  const status = invalid ? 'FAIL' : incomplete ? 'INCOMPLETE' : partial ? 'PARTIAL' : 'PASS';
+  if (incomplete) issues.push('没有提交名单，无法核对接收方。涉及 '+missingSubmissions.join('、')+'。');
+  return {passed:!invalid && !incomplete,status,partial,issues,cases,submitted,
+          missingSubmissions,required:requireSubmission};
+}
+
+function localCheck(check) {
+  const fs = require('node:fs'), path = require('node:path');
+  function read(file) {
+    const limit = 512 * 1024;
+    let data;
+    if (file === '-') {
+      const buf=Buffer.alloc(16384), chunks=[];
+      for (let n, total=0; (n=fs.readSync(0,buf,0,buf.length,null))>0;) {
+        total+=n; if (total>limit) throw Error('输入超过 512 KB。');
+        chunks.push(Buffer.from(buf.subarray(0,n)));
+      }
+      data=Buffer.concat(chunks);
+    } else {
+      const st=fs.statSync(file);
+      if (!st.isFile() || st.size>limit) throw Error('请用 512 KB 内的 JSON 文件。');
+      data=fs.readFileSync(file);
+    }
+    return JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(data));
+  }
+  try {
+    const [file,option,...rest]=process.argv.slice(2);
+    if (!file || rest.length || (option && option!=='--view-only'))
+      throw Error('用法  node check.cjs actual.json [--view-only]');
+    const expected=read(path.join(__dirname,'expected.json'));
+    const report=check(expected,read(file),option!=='--view-only');
+    console.log(JSON.stringify(report,null,2));
+    process.exitCode=report.passed?0:report.status==='INCOMPLETE'?3:1;
+  } catch (e) {
+    console.error('ERROR',String(e.message).slice(0,160));
+    process.exitCode=2;
+  }
+}
+const script=()=>"'use strict';\n"+check.toString()+"\n"+localCheck.toString()+"\nlocalCheck(check);\n";
+const api={check,script};
+if (typeof module!=='undefined' && module.exports) module.exports=api;
+else root.Check=api;
+})(globalThis);
+
+</script>
+<script>
+/* Small standalone registration feature. It never receives the expected answers.
+   The client and the preflight lookup intentionally have different row order. */
+(function(g){
+'use strict';
+function signup(cases,mode,reference){
+ if(!['page','matches'].includes(mode)||!['id','position'].includes(reference))throw Error('选 page 或 matches，再选 id 或 position。');
+ function clickHeader(view){
+   let seen=0;
+   const selected=[];
+   for(const r of view.rows){
+     if(!r.match)continue;
+     const pageNo=Math.floor(seen++/view.pageSize)+1;
+     if(r.locked)continue;
+     if(mode==='matches'||pageNo===view.page)selected.push(r.id);
+   }
+   return selected;
+ }
+ function preview(view,selected){
+   // One registration has been moved to the end of the queue since the page was rendered.
+   const client=view.rows.filter(x=>x.match&&!x.locked).map(x=>x.id);
+   const server=client.slice(1).concat(client.slice(0,1));
+   if(reference==='id'){
+     const submitted=new Set(selected);
+     return server.filter(id=>submitted.has(id));
+   }
+   // Reproduce a stale row-position defect without sending a message.
+   const slots=selected.map(id=>client.indexOf(id));
+   return slots.map(n=>server[n]);
+ }
+ return {cases:cases.map(c=>{
+   if(c.action!=='selectHeader'||c.initial.checked.length)throw Error('这个示例只演示无已选项时点表头全选。');
+   const ids=clickHeader(c.initial);
+   return {id:c.id,ids,submitted:preview(c.initial,ids)};
+ })};
+}
+function main(run){
+ const fs=require('node:fs'),path=require('node:path');
+ try{
+  const request=JSON.parse(fs.readFileSync(path.join(__dirname,'..','request.json'),'utf8').replace(/^\uFEFF/,''));
+  if(!request||!Array.isArray(request.cases))throw Error('找不到用例。');
+  const result=run(request.cases,process.argv[2],process.argv[3]);
+  process.stdout.write(JSON.stringify(result)+'\n');
+ }catch(e){
+  console.error('用法  node demo/signup.cjs page id');
+  console.error(e.message);process.exitCode=2;
+ }
+}
+const script=()=>"'use strict';\n"+signup.toString()+"\n"+main.toString()+"\nmain(signup);\n";
+const api={run:signup,script};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.Booking=api;
+})(globalThis);
+</script>
+<script>
+/* Exported instructions consist of static language and generated anonymous IDs only. */
+(function(g,Scene,Check,Booking){
+'use strict';
+const json=x=>JSON.stringify(x,null,2)+'\n';
+const ids=a=>a.length?a.join('、'):'无';
+function explain(result){
+ const r=result.req,s=Scene.specs[r.topic];
+ return r.decision==='open'?'只验共同要求。暂不决定'+s.other+'。':s[r.decision]+'。';
+}
+function handoff(result){
+ const {req:r,expected}=result,s=Scene.specs[r.topic],first=r.cases[0],q=expected.rules[0];
+ return [
+ '请为“'+s.short+'”实现并验证以下行为。',
+ '触发动作是'+s.trigger+'。'+explain(result)+s.fixed,
+ '只处理这里约定的动作。不要做实际群发、修改生产数据或替我决定未定项。',
+ '首例必须包含 '+ids(q.must)+'。必须排除 '+ids(q.never)+'。暂不限制 '+ids(q.undecided)+'。',
+ '把下面的输入交给真实组件或业务函数。编号是稳定的行 ID，列表先筛选，再分页，不可选项仍占位。initial.checked 是动作前完整勾选。用 source 区分手动勾选与程序恢复。',
+ JSON.stringify(first),
+ '返回该次操作后的'+(r.topic==='export'?'导出行':'全部已选行')+' ID，保留真实结果里的重复值。若附了验收包，按 request.json 跑完每例，生成 actual.json。submitted 是从实际提交处理函数截获的成员编号，请用测试环境替换发送接口。只有先声明仅验界面时才可省略。切勿真实发送。用 node check.cjs actual.json 核对。'
+ ].join('\n');
+}
+function demo(result,which){
+ const side=result.req.decision==='B'?'right':'left';
+ if(result.req.topic==='scope'&&['pass','other','swap'].includes(which)){
+  const mode=(side==='left')!==(which==='other')?'page':'matches';
+  if(which!=='swap'||mode==='page'){
+   const trial=Booking.run(result.req.cases,mode,which==='swap'?'position':'id');
+   if(which!=='swap'||!Check.check(result.expected,trial).passed)return trial;
+  }
+ }
+ const data=structuredClone(result[which==='other'?(side==='left'?'right':'left'):side]);
+ if(which==='restored'){
+   if(result.req.topic!=='export')return null;
+   data.cases.find(c=>c.id==='restored').ids=[];
+   return data;
+ }
+ for(const c of data.cases)c.submitted=c.ids.slice();
+ if(which==='swap'){
+  // Keep the UI selection correct, corrupt only the simulated receiver list.
+  let done=false;
+  for(const [i,c] of data.cases.entries()){
+   const key=result.expected.rules[i];
+   if(c.ids.length&&key.never.length){
+    c.submitted=[key.never[0],...c.ids.slice(1)];done=true;break;
+   }
+  }
+  if(!done)return null;
+ }
+ if(which==='missing'){
+  let done=false;
+  for(const [i,c] of data.cases.entries()){
+   const rule=result.expected.rules[i];
+   if(rule.must.length){c.ids=c.ids.filter(z=>z!==rule.must[0]);done=true;break;}
+   if(rule.never.length){c.ids.push(rule.never[0]);done=true;break;}
+  }
+  if(!done)throw Error('没有可演示的反例。');
+ }
+ return data;
+}
+function files(result){
+ const s=Scene.specs[result.req.topic];
+ const text=[
+ '# 这一勾  ·  '+s.short,'',
+ result.req.description,'',
+ '## 先跑一个正例和一个反例','',
+ '用 Node.js 18.18 或更高版本打开此目录。无需联网或安装依赖。','',
+ '    node check.cjs demo/pass.json',
+ '    node check.cjs demo/fail.json','',
+ '第一条应通过。第二条故意给错记录，应失败。两条只用于验证检查器。','',
+ '## 接自己的实现','',
+ '1. 将 request.json 交给开发 Agent。每个用例独立重置列表，保留输入顺序。id 对应稳定记录，match 表示符合指定筛选，locked 表示不可勾选。filter 为 all 时显示所有记录，为 match 时先过滤再分页。locked 行在所属页仍占一格。page 和页码从 1 开始。checked 为动作前的已选 ID。source 为 manual 时逐项选择，restored 时由程序恢复同一勾选集合。','',
+ '2. 重现 '+s.trigger+'。'+(result.req.topic==='export'?'收集实际导出行的 ID。':'收集操作后的全部已选 ID，含不在当前页的勾选。')+'nextPage 翻到下一页。applyFilter 将 all 改为 match。selectHeader 点击总表头。selectPage 选中当前页。uncheckHeader 取消当前页表头。export 取导出结果。','',
+ '3. 按 actual.template.json 的结构，将每条实际结果写入 actual.json，保留重复 ID。ids 必填。submitted 为提交处理函数构造的 ID 数组，与 ids 按集合逐项核对，即使范围未定也必须一致。缺少该数组时，默认返回 INCOMPLETE。仅验界面请显式加 --view-only。不要实际群发或改动线上记录。','',
+ '4. 执行 node check.cjs actual.json。退出码 0 表示满足已写出的约束，1 表示结果不符，2 表示读取错误，3 表示缺少提交证据。PARTIAL 表示仅检验共同要求，退出码为 0。也能在原网页保留同一决定时贴入 JSON。','',
+ 'expected.json 列出必须包含的 must、禁止的 never、未决定的 undecided。未决定的项目可出现也可不出现。结果无须排序，重复、缺题或多出编号均不会通过。校验的是快照中的 ID 集合，不覆盖排序、样式、权限、实际发送和其他操作。','',
+ '结果示例只演示结构。用实际功能采集结果，勿将参考数据复制成实现。',''
+ ].join('\n');
+ const f={'README.md':text,'request.json':json(result.req),'expected.json':json(result.expected),'check.cjs':Check.script(),
+   'actual.template.json':json({cases:result.req.cases.map(q=>({id:q.id,ids:null,submitted:null}))}),
+   'demo/pass.json':json(demo(result,'pass')),'demo/fail.json':json(demo(result,'missing'))};
+ if(result.req.topic==='scope'){
+   f['demo/signup.cjs']=Booking.script();
+   f['README.md']+=[
+   '', '## 试跑独立的报名表函数','',
+   '在刚才的终端运行。这个例子只取 request.json 中的用例，未读取 expected.json。没有网络或真实群发。','',
+   '    node demo/signup.cjs page position | node check.cjs -',
+   '    node demo/signup.cjs page id | node check.cjs -',
+   '    node demo/signup.cjs matches id | node check.cjs -','',
+   'page 勾选当前页，matches 跨页选择所有匹配项。第一次提交前，原本排首位的人移到了队尾。按旧位置 position 查人会把同样的条数发给不同的人，id 按稳定编号查询。只勾本页时，以上三条依次失败、通过、失败。如果选择跨页，只有第三条通过。只验共同要求时，两种按编号的做法都可通过。','',
+   '运行 node demo/signup.cjs page id 可直接查看这次结果。把输出贴回网页也能复核。',''
+   ].join('\n');
+ }
+ if(result.req.topic==='export'){
+   f['demo/restored-empty.json']=json(demo(result,'restored'));
+   f['README.md']+=[
+    '', '## 再检查一次程序恢复的勾选','',
+    '    node check.cjs demo/restored-empty.json','',
+    '这是恢复勾选后导出空表的模拟。手动选择能导出相应记录，程序恢复同一份选择后却导出空表。应当只有 restored 失败。要测试自己的应用，请分别用界面和程序构造选择，核对真实导出的行 ID。','',
+    ''
+   ].join('\n');
+ }
+ const swapped=demo(result,'swap');if(swapped)f['demo/same-count.json']=json(swapped);
+ return f;
+}
+function download(result){
+ const f=files(result),data={};
+ for(const [path,body] of Object.entries(f))data[path]=new TextEncoder().encode(body);
+ const raw=g.LocalZip.store(data);
+ const blob=new Blob([raw],{type:'application/zip'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='这一勾-'+Scene.specs[result.req.topic].short+'-'+(result.req.decision==='open'?'共同要求':result.req.decision)+'.zip';
+ a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),45000);
+ return a.download;
+}
+const api={files,demo,handoff,download,explain};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.Pack=api;
+})(globalThis,typeof module!=='undefined'&&module.exports?require('./engine.js'):globalThis.Scene,typeof module!=='undefined'&&module.exports?require('./verify.js'):globalThis.Check,typeof module!=='undefined'&&module.exports?require('./signup.js'):globalThis.Booking);
+
+</script>
+<script>
+(function(g){
+'use strict';
+const ns='http://www.w3.org/2000/svg';
+const strokes={
+ arrow:'M4 12h15 M13 6l6 6-6 6',back:'M20 12H5m6-6-6 6 6 6',down:'M6 9l6 6 6-6',up:'M6 15l6-6 6 6',right:'M9 6l6 6-6 6',
+ help:'M9 9a3 3 0 1 1 4.7 2.5c-1 .7-1.7 1-1.7 2.5m0 3h.01 M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z',
+ check:'M4.5 12.5l4.5 4.5 10-10',box:'M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6 M9 11l4 4 8-10',
+ swap:'M4 8h15m-4-4 4 4-4 4M20 16H5m4 4-4-4 4-4',x:'M6 6l12 12M6 18 18 6',edit:'M13 6l5 5M4 20l4-1 13-13-5-5L3 14l-1 7 2-1z',
+ lock:'M7 10V7a5 5 0 1 1 10 0v3M5 10h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM12 14v3',
+ roster:'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',
+ play:'M7 4l12 8-12 8V4Z',reset:'M3 4v6h6M3 10a9 9 0 1 1 2 9',
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',copy:'M5 16H3V3h13v2M8 8h13v13H8Z',folder:'M2 6V4h8l2 3h10v13H2V6ZM2 10h20',
+ eye:'M2 12c4-6.5 7-8 10-8s6 1.5 10 8c-4 6.5-7 8-10 8S6 18.5 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0z',
+ spark:'M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10C16 12 12 8 12 2ZM19 2v4m-2-2h4',minus:'M5 12h14',plus:'M5 12h14M12 5v14',
+ info:'M12 11v6m0-10h.01M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z',
+ mail:'M3 5h18v14H3zM3 6l9 7 9-7',list:'M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h4'
+};
+function icon(k){
+ const a=document.createElementNS(ns,'svg');
+ for(const [n,v] of Object.entries({viewBox:'0 0 24 24','aria-hidden':'true',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round',class:'i'}))a.setAttribute(n,v);
+ const p=document.createElementNS(ns,'path');p.setAttribute('d',strokes[k]);a.append(p);return a;
+}
+function portrait(index){
+ const i=index%7;
+ const fill=['#b9d9fa','#f9d78c','#87cbbb','#fbc4af','#b9d5ad','#e8c1d9','#d6c49e'][i];
+ const hi=['#ff7545','#27707c','#f8b12c','#5345ac','#2169d1','#3a7b65','#d26f4e'][i];
+ const skin=['#ffc38c','#f6ae77','#b97354','#ffd0a3','#ffcdb5','#d38f67','#ffbc90'][i];
+ const hair=['#282e47','#3c2a28','#352c37','#5b362c','#352631','#252636','#704833'][i];
+ const styles=[
+ 'M14 29Q7 13 21 10C24 3 42 6 42 13Q54 12 50 28L44 28 39 19Q29 26 18 22L17 29Z',
+ 'M13 28Q9 12 23 9T43 13Q54 15 49 32L45 26 42 18Q31 24 17 24L15 30Z',
+ 'M12 28Q5 23 11 18C8 10 17 8 21 9Q26 2 33 8Q42 3 46 13Q55 15 50 24L47 31 44 28 42 20Q34 24 26 20Q20 23 17 21L15 30Z',
+ 'M12 31Q5 15 19 10C23 3 44 6 48 15L51 31 45 30Q41 22 40 16Q35 25 17 22L15 32Z',
+ 'M12 32L11 21Q10 6 33 7Q53 6 52 31L46 31 43 20 37 19 36 24 33 20 18 20 16 32Z',
+ 'M13 30L11 18 17 16 14 10 23 11 27 5 32 9 38 6 42 12Q53 11 49 29L45 28 43 19Q28 23 17 22L16 31Z',
+ 'M10 32C4 10 25 5 30 8Q50 4 52 23L48 32 45 25 40 18Q29 26 17 24L16 32Z'
+ ];
+ // Constant SVG primitives only. Names never become markup or file paths.
+ const a=document.createElementNS(ns,'svg');a.setAttribute('viewBox','0 0 64 64');a.setAttribute('aria-hidden','true');a.setAttribute('class','avatar');
+ const path=(d,c)=>{let p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill',c);a.append(p);return p;};
+ const dot=(x,y,r,c)=>{let p=document.createElementNS(ns,'circle');for(const [k,v] of Object.entries({cx:x,cy:y,r,fill:c}))p.setAttribute(k,v);a.append(p);};
+ const line=(d,c,w=1.7)=>{const p=path(d,'none');p.setAttribute('stroke',c);p.setAttribute('stroke-width',w);p.setAttribute('stroke-linecap','round');};
+ dot(32,32,32,fill);
+ if(i===3||i===4||i===6)path('M11 23Q8 34 6 43Q30 56 55 44Q51 29 51 23Z',hair);
+ path('M4 66Q10 47 27 47L39 47Q57 50 62 66Z',hi);
+ path('M24 45v6Q31 58 40 51V42Z',skin);
+ dot(15,32,4,skin);dot(49,32,4,skin);
+ path('M15 25Q14 10 32 10T49 27L47 37Q46 46 33 49Q18 48 16 38Z',skin);
+ if(i===1)dot(41,10,8,hair);
+ path(styles[i],hair);
+ dot(25,30,1.56,hair);dot(39,30,1.56,hair);
+ line('M31 31l-1 3 2 1',hair,1.1);
+ line(i===4?'M27 39q4 2 8-1':'M28 39q4 4 8 0',hair,1.35);
+ if(i===1||i===5){line('M18 27q8-2 12 1v4q-1 5-6 4t-6-9Zm12 2h4m0 0v3q1 5 6 4t6-9q-8-2-12 1Z',hair,1.4);}
+ if(i===0){path('M12 19Q16 1 32 6T48 21Z','#3158c4');path('M10 19Q35 15 54 23L48 24 10 22Z','#193c9d');}
+ if(i===4){dot(16,37,2,'#fff4c8');dot(48,37,2,'#fff4c8');}
+ if(i===2||i===6)line('M21 52Q32 63 43 52','#fff5de',2.5);
+ return a;
+}
+g.Art={icon,portrait};
+})(globalThis);
+</script>
+<script>
+(function(g){
+'use strict';
+const {icon,portrait}=Art,E=Scene,$=id=>document.getElementById(id);
+function h(tag,css,...kids){
+ const el=document.createElement(tag);if(css)el.className=css;
+ for(const kid of kids.flat())if(kid!=null&&kid!==false)el.append(kid);
+ return el;
+}
+const button=(act,css,...kids)=>{const el=h('button',css,...kids);el.type='button';el.dataset.act=act;return el;};
+function notify(s){$('live').textContent=s;}
+const state={k:'scope',data:E.example(),size:2,page:1,which:'',ctx:{source:'loading'},before:false,prompt:E.specs.scope.example,
+ pending:true,custom:false,changed:false,checkName:'swap',actual:null,decision:null,formEdited:false};
+const short=(s,n)=>Array.from(s).length<=n?s:Array.from(s).slice(0,n).join('')+'…';
+const fullName=(s,id)=>{
+ const p=s.data.find(t=>t.id===id);
+ return !p?id:p.name+(s.data.some(t=>t!==p&&t.name===p.name)?' · '+id:'');
+};
+function names(s,arr,count=3){if(s.caseNote&&arr.length>=5&&arr.every((id,i)=>i===0||Number(id.slice(1))===Number(arr[i-1].slice(1))+1))return '第 '+Number(arr[0].slice(1))+' 至 '+Number(arr[arr.length-1].slice(1))+' 项';return arr.length?arr.slice(0,count).map(id=>short(fullName(s,id),12)).join('、')+(arr.length>count?'等 '+arr.length+' 条':''):'无';}
+function origin(s){
+ const m=s.ctx;
+ const label=s.formEdited?'输入有改动 · 还没应用':s.pending?'正在本机读这句话…':
+    m.source==='manual'?(s.k==='out'?'需要手选动作':'你指定了动作'):
+    m.source==='example'?'内置示例':s.ctx.fallback?'规则匹配 · 模型未加载':
+    ({hybrid:'本机语义匹配',action:'原句中的动作',rule:'动作规则',lex:'文字匹配',neural:'本机语义匹配'})[m.source]||'文字匹配';
+ const trace=$('origin');trace.replaceChildren(icon(s.pending?'reset':m.source==='hybrid'?'spark':'info'),h('span','',label+(s.pending||s.formEdited||s.k==='out'?'':' · '+E.specs[s.k].short)));
+ trace.classList.toggle('loading',s.pending);
+ trace.title='看看这句话如何匹配到当前动作';
+ $('under').hidden=!!s.which;
+ $('edit').hidden=!!s.which;
+ $('compare').disabled=false;
+}
+function heading(title,sub,top){
+ const el=h('h1','',title);el.tabIndex=-1;el.id='heading';
+ return h('div','headline',top||null,el,h('p','sub',sub));
+}
+function rowGroup(m,k,ids){
+ const box=h('div','people');
+ if(!ids.length)box.append(h('div','nobody',icon('minus'),'空名单'));
+ for(const id of ids.slice(0,5)){
+  const p=m.data.findIndex(r=>r.id===id),name=fullName(m,id);
+  const born=h('span','face',portrait(p),h('i','tick',icon('check')));
+  const nameKey=m.data[p].name;
+  const dup=m.data.some((t,i)=>p!==i&&short(t.name,5)===short(nameKey,5));
+  const node=h('div','person',born,h('span','person-name',short(nameKey,6)),dup?h('small','pid',id):null);node.title=name+' · '+id;
+  box.append(node);
+ }
+ if(ids.length>5){const b=button('list-'+k,'more','+'+(ids.length-5));b.setAttribute('aria-label','查看另外 '+(ids.length-5)+' 条');box.append(b);}
+ return box;
+}
+function card(s,m,k){
+ const spec=E.specs[m.k],ids=s.before?m.initial.checked:m[k];
+ const box=h('section','ticket '+(k==='A'?'a':'b'));
+ box.dataset.choice=k;
+ const title=h('div','ctitle',h('span','monogram',k),h('h2','',spec[k]));
+ const count=h('span','number',h('strong','',String(ids.length)),(m.k==='export'&&!s.before)||s.custom||s.caseNote?'条':'人');
+ const view=button('list-'+k,'stat',count,icon('right'));view.title='查看完整编号和姓名';view.setAttribute('aria-label',spec[k]+'，查看 '+ids.length+' 条名单');
+ box.append(h('div','cardtop',title,view));
+ const preview=h('div','guest-area',rowGroup(m,k,ids));
+ if(s.before)preview.append(h('small','pre-label','操作前 · 已勾选'));
+ box.append(preview);
+ const action=button('pick-'+k,'choose',s.before?spec.verb:'就按这个做',icon(s.before?'play':'arrow'));
+ action.id='pick'+k;
+ if(s.before)action.dataset.act='after';
+ else action.setAttribute('aria-label','选择 '+k+'，'+spec[k]);
+ box.append(h('div','perforation'),action);
+ return box;
+}
+function controls(s,m){
+ const before=button('before','seg','操作前'),after=button('after','seg',icon('play'),E.specs[s.k].verb+'后');
+ before.setAttribute('aria-pressed',String(s.before));after.setAttribute('aria-pressed',String(!s.before));
+ const roster=button('roster','plain roster',icon('roster'),s.custom?'改我的名单':'换我的名单');
+ return h('div','bar-tools',h('div','segments',before,after),roster);
+}
+function intro(s,m){
+ const first=m.initial.checked,p=m.size,eligible=m.available.length,visible=m.visible.length;
+ const qty=x=>x+' '+(s.custom||s.caseNote?'条':'人');
+ switch(s.k){
+  case 'scope':return (s.custom?'符合且可选的共 ':'候补名单有 ')+qty(eligible)+'，每页 '+p+' 条。现在是第 '+m.page+' 页，可勾 '+qty(m.visible.filter(x=>m.available.includes(x)).length)+'。';
+  case 'turn':return '第 1 页勾了'+names(m,first)+'。现在翻到第 2 页，没有再点别的。';
+  case 'stack':return '第 1 页勾了'+names(m,first)+'。翻到第 2 页，把这一页能选的都选上。';
+  case 'hidden':return '先勾了'+names(m,first)+'。再缩小范围，'+names(m,first.filter(t=>!m.available.includes(t)))+'从列表里消失了。';
+  case 'uncheck':return '两页共勾了 '+qty(first.length)+'。现在点掉第 2 页表头的勾。';
+  case 'export':return '筛选后可选的有 '+qty(eligible)+'。只勾了'+names(m,first)+'，然后点导出。';
+ }
+}
+function compare(s,m){
+ const spec=E.specs[s.k],explicit=s.ctx.choice;
+ const before=s.before;
+ const bench=h('div','bench');
+ let title=spec.question;
+ if(s.k==='scope'&&m.page!==1)title='全选，会勾到别页吗？';
+ if(!m.valid){
+   bench.append(heading('这份名单还看不出差别',m.note));
+   const panel=h('div','empty',h('p','',spec.trigger+'。只有当两种做法产生不同的名单，才需要在这里做选择。'),
+     h('div','actions',button('roster','outline','改名单或每页条数'),button('sampleData','solid','用示例名单比较',icon('arrow'))));
+   bench.append(panel);return bench;
+ }
+ if(explicit){
+   const candidate=card(s,m,explicit),pan=h('div','known');
+   const lab=h('span','kicker',icon('check'),'原话里已有范围');
+   bench.append(heading('我的理解是“'+spec[explicit]+'”',intro(s,m),lab));
+   const detail=h('div','readback',h('h2','','不用再选一次'),h('p','',spec.fixed),h('p','sub','确认这条就可以生成验收用例。识别有误时，也能打开两种行为再看。'),button('reopen','outline','比较另一种做法',icon('arrow')));
+   candidate.querySelector('.choose').replaceChildren('确认并生成用例',icon('arrow'));
+   bench.append(h('div','bar-tools',h('span','fine',spec.trigger),button('roster','plain roster',icon('roster'),'修改名单')));
+   pan.append(candidate,detail);bench.append(pan);
+   return bench;
+ }
+ bench.append(heading(title,s.caseNote||intro(s,m)));
+ bench.append(controls(s,m),h('div','pair',card(s,m,'A'),card(s,m,'B')));
+ const d=m.A.length>m.B.length?'A':'B',comp=d==='A'?'B':'A';
+ const variation=h('div','diff-copy',h('span','delta',before?icon('play'):icon('plus')),
+  h('span','',before?'两边从同一份勾选开始。':d+' 比 '+comp+' 多'+(s.k==='export'?'导出':'选中')+' ',before?button('after','link','试一下“'+spec.verb+'”'):h('strong','',names(m,m.diff,4))));
+ const skip=button('partial','plain defer','这点先不定',icon('right'));skip.title='只验两边都要满足的要求';
+ bench.append(h('div','difference',variation,skip));
+ return bench;
+}
+function caseCode(result){
+ const example=result.req.cases[0],people=result.expected.rules[0];
+ return h('details','details',h('summary','','查看给开发者的第一条用例'),
+  h('pre','',JSON.stringify({input:example,expected:people},null,2)));
+}
+function verdict(s){
+ const r=s.decision;
+ let actual=s.checkName==='mine'?s.actual:Pack.demo(r,s.checkName);
+ if(s.caseNote&&s.checkName==='reported'){
+   actual=structuredClone(r.left);
+   const step=r.req.cases[0],onSecond=step.initial.rows.slice(10,11);
+   actual.cases[0].ids=step.initial.checked.concat(onSecond.map(row=>row.id));
+ }
+ if(!actual)return h('p','sub','这个决定的结果为空，无法用相同人数替换成员。');
+ const report=Check.check(r.expected,actual,s.checkName==='mine'&&!s.viewOnly);
+ const result=h('div','verdict '+(report.passed?'passed':'failed'));
+ let tag=report.passed?(report.partial?'共同要求通过':'已选约束通过'):'没有通过';
+ if(report.status==='INCOMPLETE')tag='还缺提交名单';
+ if(report.passed&&s.checkName==='mine'&&!report.submitted)tag=report.partial?'界面共同要求通过':'界面结果通过';
+ const first=report.cases.find(c=>!c.ok);
+ if(first?.front?.ok&&first?.back&&(!first.back.ok||first.drift))tag=s.k==='export'?'导出编号正确，提交名单有误':'勾选正确，提交名单有误';
+ if(first?.id==='restored'&&first.front?.count===0)tag='手动导出正常，恢复勾选后却是空表';
+ result.append(h('div','vtitle',icon(report.passed?'check':'x'),h('strong','',tag)));
+ if(report.issues.length)result.append(h('p','',report.issues.slice(0,3).join(' ')));
+ let details=0;
+ const extraBox=h('details','details extra-fail',h('summary','','展开其他未通过的用例'));
+ for(const row of report.cases){
+  if(row.ok)continue;
+  const name=r.req.cases.find(c=>c.id===row.id).name;
+  if(row.drift&&row.front?.ok&&row.back?.ok){result.append(h('p','why',name+' · 提交名单和界面不同。',h('strong','', '少了 '+(row.drift.lost.join('、')||'无')+'，多了 '+(row.drift.gained.join('、')||'无'))));}
+  for(const [key,t] of [['结果',row.front],['提交预览',row.back]]){
+   if(!t||t.ok)continue;
+   const show=a=>a.slice(0,4).map(id=>['this-list','restored'].includes(row.id)&&s.data.some(t=>t.id===id)?fullName(s,id)+' ('+id+')':short(id,12)).join('、')+(a.length>4?' 等 '+a.length+' 条':'');
+   const text=[t.missing.length?'漏了 '+show(t.missing):'',t.extra.length?'多出 '+show(t.extra):'',t.repeat.length?'重复 '+show(t.repeat):''].filter(Boolean).join('，');
+   (details?extraBox:result).append(h('p','why',name+' · '+key,h('strong','',text)));details++;
+  }
+ }
+ if(details>1)result.append(extraBox);
+ if(report.passed&&s.which==='open')result.append(h('p','',E.specs[s.k].other+'仍未决定。'));
+ const good=report.cases.filter(c=>c.ok).length;
+ result.append(h('p','footmsg','匹配 '+good+' / '+r.req.cases.length+' 例 · '+(report.submitted?'包含 '+report.submitted+' 份提交预览':report.status==='INCOMPLETE'?'未核实提交名单':'没有提交预览，只核对结果')));
+ return result;
+}
+function decided(s,m){
+ const r=s.decision,spec=E.specs[s.k],partial=s.which==='open';
+ const box=h('section','decision');
+ const back=button('back','plain back',icon('back'),'回到原句，重新选');
+ const badge=partial?'保留分歧':'已选 '+s.which;
+ box.append(h('div','decision-top',back,h('span','badgeline',icon('check'),badge)));
+ const first=r.expected.rules[0];
+ const title=partial?'只验两种做法都要满足的部分':spec[s.which];
+ box.append(heading(title,partial?'通过仅表示满足共同要求。'+spec.other+'，暂时不定。':spec.trigger+'。'+spec.fixed));
+ const left=h('section','sheet',h('div','sheet-top',h('h2','','第一条用例'),button('map','plain fine','对照编号',icon('right'))));
+ for(const [key,cap] of [['must','必须有'],['never','不能有'],['undecided','暂不限制']]){
+  if(!first[key].length&&key==='undecided')continue;
+  left.append(h('div','constraint '+key,h('span','',cap),h('strong','',names(s,first[key],7))));
+ }
+ left.append(caseCode(r));
+ const opt=h('div','tabrow');
+ const swap=Pack.demo(r,'swap');
+ for(const [key,cap] of [['pass',partial?'方案 A':'按约定'],['other',partial?'方案 B':'另一种'],['swap','同数换人'],['missing','故意出错'],['reported','只勾一条'],['restored','恢复后漏行']]){
+  if(key==='restored'&&s.k!=='export'||key==='reported'&&!s.caseNote)continue;
+  if(key==='swap'&&(!swap||s.caseNote||s.k==='export')||key==='missing'&&(s.caseNote||s.k==='export'||swap&&!partial))continue;
+  const b=button('test-'+key,'tab',cap);b.setAttribute('aria-pressed',String(s.checkName===key));opt.append(b);
+ }
+ const demoNote=s.checkName==='restored'?'同一名单，换一种勾选方式':s.checkName==='mine'?'正在核对你提供的结果':s.checkName==='reported'?'模拟故障 · 第二页只勾了一条，假设第一页保留':
+   s.k==='scope'&&s.checkName==='swap'&&s.which!=='B'?'报名表试跑 · 第一位移到队尾，仍按旧行号提交':
+   s.k==='scope'&&['pass','other'].includes(s.checkName)?'报名表试跑 · 顺序变了，按固定编号提交':'模拟回传 · 没有调用真实系统';
+ const right=h('section','sheet verify',h('div','sheet-top',h('h2','','验一次结果'),button('paste','plain fine',s.checkName==='mine'?'换一份回传':'用自己的结果',icon('right'))),
+   opt,h('div','fine stamp',demoNote),verdict(s));
+ box.append(h('div','pair final-pair',left,right));
+ const copy=button('copy','outline',icon('copy'),'复制给 Agent'),down=button('zip','solid',icon('download'),'下载验收包');
+ box.append(h('div','deliver',h('div','takeaway',h('strong','',r.req.cases.length+' 条用例和一个本地检查脚本'),h('span','sub','只保留编号和列表结构，省去原句与姓名。')),h('div','actions',copy,down)));
+ box.append(h('div','microhelp',button('instructions','link','下载后怎么跑？'),h('span','fine',s.k==='scope'?'内附报名表函数 · Node.js 18.18+':'Node.js 18.18+ · 无需安装依赖')));
+ return box;
+}
+function paint(focus=false){
+ const s=state;
+ origin(s);
+ let content;
+ if(s.k==='out'){
+  content=h('section','bench',heading('这句话还不适合直接出题',s.ctx.reason||'试试写一个名单操作。'),h('div','empty',
+   h('p','','如果你想比较成员范围，可以先选一个动作。其他需求不会自动生成测试。'),
+   h('div','actions',button('topics','solid','自己选动作',icon('arrow')),button('examples','outline','看看现成例子'))));
+ }else{
+  const m=E.model(s.k,s.data,s.size,s.page,{previousCount:s.previous});s.page=m.page;s.m=m;
+  content=s.which?decided(s,m):compare(s,m);
+ }
+ $('stage').replaceChildren(content);
+ if(focus){$('heading')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
+}
+g.UI={$,h,button,notify,icon,short,fullName,names,state,paint,origin,portrait};
+})(globalThis);
+
+</script>
+<script>
+(function(){
+'use strict';
+const {h,button,icon,$,state:s,paint,origin,notify,fullName,short,portrait}=UI,E=Scene,I=Intent;
+const dialog=$('modal'),body=$('mBody'),foot=$('mFoot');
+for(const elem of document.querySelectorAll('[data-ico]'))elem.replaceWith(icon(elem.dataset.ico));
+let sequence=0,timer=0,lastActive=null,dialogToken=0,waiting=false;
+function snack(t){
+ const n=$('snack');n.textContent=t;n.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{n.hidden=true;},3600);
+}
+function feedback(t){$('message').hidden=!t;$('message').textContent=t;}
+function open(title){
+ ++dialogToken;$('snack').hidden=true;
+ if(!dialog.open)lastActive=document.activeElement;
+ $('mTitle').textContent=title;body.replaceChildren();foot.replaceChildren();feedback('');
+ if(!dialog.open)dialog.showModal();body.scrollTop=0;
+}
+function close(){
+ ++dialogToken;if(dialog.open)dialog.close();
+ if(lastActive?.isConnected)lastActive.focus({preventScroll:true});
+}
+function finish(label,fn){
+ const b=button('submitModal','solid',label);b.onclick=fn;foot.append(button('close','outline','返回'),b);
+}
+function info(title,text){
+ open(title);for(const t of text)body.append(h('p','explain',t));
+ foot.append(button('close','solid','知道了'));
+}
+function resize(){
+ const field=$('sentence');field.style.height='auto';field.style.height=Math.min(field.scrollHeight,128)+'px';
+}
+function editText(t){$('sentence').value=t;resize();}
+function resetDecision(){s.which='';s.viewOnly=false;s.decision=null;s.actual=null;s.before=false;s.checkName='swap';$('snack').hidden=true;}
+function cancelJob(){sequence++;s.pending=false;waiting=false;$('compare').removeAttribute('aria-busy');}
+function apply(result,text,focus=true){
+ resetDecision();s.caseNote=null;s.ctx=result;
+ if(!s.custom){
+   const n={一:1,二:2,两:2,三:3,四:4,五:5};
+   const chosen=/(?:勾|圈|选|挑|打钩)(?:好|完|了|中)?\s*([一二两三四五1-5])\s*(?:个|人|条|名|位|份|行)/.exec(text)?.[1];
+   s.previous=chosen?Number(n[chosen]||chosen):result.k==='stack'?2:undefined;
+   s.size=['turn','stack','uncheck'].includes(result.k)?Math.max(2,s.previous||1):2;
+ }s.k=result.k;s.prompt=text;s.page=1;s.formEdited=false;editText(text);
+ paint(focus);resize();notify($('heading').textContent);
+}
+async function analyze(t,auto=false){
+ const text=t.trim();cancelJob();
+ const id=sequence;
+ if(text===s.prompt&&s.caseNote&&!auto){s.formEdited=false;paint(true);return;}
+ if(!text){snack('先写一句有关名单的需求。');$('sentence').focus();return;}
+ const need=globalThis.WITH_BGE&&I.hasHan(text)&&!I.guard(text);
+ const warmup=auto;
+ let v=null,fallback=false;
+ if(need){
+   s.pending=true;waiting=!auto;$('compare').setAttribute('aria-busy','true');origin(s);
+   if(!auto){$('stage').replaceChildren(h('div','thinking',icon('reset'),h('strong','','正在本机比较这句话…'),button('manualWait','link','直接选动作')));}
+   try{
+     await LocalHead.prepare(LocalBGE.embed);
+     if(id!==sequence)return;
+     v=(await LocalBGE.embed([text]))[0];
+   }
+   catch(e){fallback=true;}
+ }
+ if(id!==sequence)return;
+ s.pending=false;waiting=false;$('compare').removeAttribute('aria-busy');
+ const result=Policy.route(text,v);result.fallback=fallback;
+ if(warmup){
+   s.ctx=result.k===s.k?result:{k:'scope',choice:null,source:'example',fallback};origin(s);
+ }else{
+   apply(result,text);
+   if(fallback)snack('这次未载入语义模型，已用文字规则。可手动换动作。');
+ }
+}
+function samples(){
+ open('换一句话试试');
+ const list=h('div','scenario-list');
+ for(const [k,spec] of Object.entries(E.specs)){
+   const b=button('example-'+k,'scenario',h('span','tag',spec.short),h('span','',spec.example),icon('right'));
+   list.append(b);
+ }
+ list.append(button('publicCase','scenario original',h('span','tag','留一处待定'),h('span','','第 2 页只勾到一条。第 1 页怎么办？'),icon('right')));
+ body.append(list,h('p','fine','选例子会换回示例名单。所有操作都留在本机。'));
+}
+function topics(){
+ open('你想比较哪个动作？');
+ const list=h('div','scenario-list');
+ for(const [k,spec] of Object.entries(E.specs)){
+   const b=button('topic-'+k,'scenario',h('span','tag',spec.short),h('span','',spec.question),icon('right'));
+   list.append(b);
+ }
+ body.append(list,h('p','fine','这里只换动作，保留原句和当前名单。都不合适时可以返回重写。'));
+}
+function splitNames(text){return String(text).split(/[\n\r,，、;；\t]+/).map(x=>x.trim()).filter(Boolean);}
+function roster(){
+ open('换成我的名单');
+ const desc=h('p','sub','每行一条，也可用逗号分隔。重名会加编号。最多 60 条，下载时只带编号。');
+ const cols=h('div','groups'),draft=s.data;
+ const fields=['符合筛选，可选','筛选外','符合筛选，不可选'].map((cap,i)=>{
+  const key='names'+i,box=h('textarea','names');box.id=key;box.spellcheck=false;box.setAttribute('maxlength','4000');
+  box.placeholder=['D 号，E 号，C 号','F 号','已锁定的记录'][i];
+  box.value=draft.filter(x=>i===0?x.match&&!x.locked:i===1?!x.match:x.locked).map(x=>x.name).join('\n');
+  const label=h('label','field',h('span','',cap),box);label.htmlFor=key;cols.append(label);return box;
+ });
+ const num=h('input','digit');num.type='number';num.min='1';num.max='60';num.value=s.size;num.id='newSize';
+ const toPage=h('select','digit');toPage.id='newPage';
+ const previous=h('input','digit');previous.id='previous';previous.type='number';previous.min=1;previous.max=60;previous.value=s.previous??(s.k==='export'?2:1);
+ const withOld=['turn','stack','uncheck','export'].includes(s.k);
+ const oldLabel=h('label','inner-field',s.k==='export'?'先勾前':'第一页先勾前',previous,'条');
+ const pageLabel=h('label','inner-field','查看第',toPage,'页');
+ const row=h('div','options',h('label','inner-field','每页',num,'条'),s.k==='scope'?pageLabel:withOld?oldLabel:null);
+ const note=h('p','sub');
+ const count=()=>{
+  const lists=fields.map(t=>splitNames(t.value)),total=lists[0].length+lists[2].length;
+  const pages=Math.min(60,Math.max(1,Math.ceil(total/Math.max(1,Number(num.value)||1)))),p=+(toPage.value||s.page);
+  toPage.replaceChildren(...Array.from({length:pages},(_,q)=>new Option(String(q+1),String(q+1))));
+  toPage.value=String(Math.min(p,pages));
+  note.textContent=lists[0].length+' 条可选 · '+lists[1].length+' 条被筛掉 · '+lists[2].length+' 条不可选。不可选项排在最后，仍占一格。';
+ };
+ const clear=button('clearDraft','link','清空示例');
+ clear.onclick=()=>{for(const t of fields)t.value='';count();fields[0].focus();};
+ const sample=button('draftDemo','link','恢复示例');sample.onclick=()=>{
+   fields[0].value='A 号\nB 号\nC 号\nD 号\nE 号';fields[1].value='F 号';fields[2].value='G 号';num.value=2;previous.value=s.k==='export'?2:1;toPage.value='1';count();
+ };
+ const input=h('input');input.type='file';input.accept='.txt,.csv';input.hidden=true;input.id='namesFile';
+ const choose=button('attach','link',icon('folder'),'读入单列文件');choose.onclick=()=>input.click();
+ const token=dialogToken;
+ input.onchange=async()=>{
+   const f=input.files[0];if(!f)return;
+   try{
+    if(f.size>64000||!/\.(csv|txt)$/i.test(f.name))throw Error('请选 64 KB 以下的单列 UTF-8 纯文本或 CSV。');
+    const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+    if(token!==dialogToken)return;
+    if(/[,;\t"]/.test(raw))throw Error('只读单列、无表头的文本。多列文件请把名称列复制过来。');
+    const vals=splitNames(raw);E.rows([vals]);fields[0].value=vals.join('\n');fields[1].value='';fields[2].value='';feedback('已载入 '+vals.length+' 条，应用前可以再改。');count();
+   }catch(e){if(token===dialogToken)feedback(e instanceof TypeError?'读不到 UTF-8 文本。':e.message);}
+   input.value='';
+ };
+ for(const f of [...fields,num])f.addEventListener('input',count);
+ count();body.append(desc,h('div','tools',choose,clear,sample,input),cols,row,note);
+ finish('应用到当前动作',()=>{
+  try{
+   const data=E.rows(fields.map(x=>splitNames(x.value))),size=Number(num.value),page=s.k==='scope'?Number(toPage.value):1;
+   const old=+previous.value;
+   if(withOld&&(!Number.isInteger(old)||old<1||old>(s.k==='export'?60:size)))throw Error('请填一个实际可以勾选的正整数，翻页前的勾选不能超过一页。');
+   E.model(s.k,data,size,page,{previousCount:old});
+   close();cancelJob();resetDecision();s.custom=true;s.caseNote=null;s.previous=withOld?old:undefined;s.data=data;s.size=size;s.page=page;
+   if(s.ctx.source==='loading')s.ctx={source:'example'};
+   paint(true);notify('已应用 '+data.length+' 条记录。');
+  }catch(e){feedback(e.message);}
+ });
+}
+function showList(k){
+ const m=s.m,spec=E.specs[s.k],ids=k==='map'?null:s.before?m.initial.checked:m[k];
+ open(k==='map'?'编号与当前名单':(s.before?'操作前':spec[k])+' · '+ids.length+' 条');
+ const list=h('div','whole-list');
+ for(const [i,t] of s.data.entries()){
+  const included=ids?ids.includes(t.id):null;
+  const status=k==='map'?(s.decision.expected.rules[0].must.includes(t.id)?'必须有':s.decision.expected.rules[0].never.includes(t.id)?'不能有':'待决定'):(included?'在名单里':'不在名单里');
+  const loc=t.locked?'不可选':t.match?'筛选后第 '+(Math.floor(m.data.filter(r=>r.match).indexOf(t)/s.size)+1)+' 页':'筛选外';
+  list.append(h('div','line-item',portrait(i),h('span','',fullName(m,t.id)),h('code','',t.id),h('small','',loc),h('strong',included?'blue':'',status)));
+ }
+ body.append(list);foot.append(button('close','solid','关闭'));
+}
+function partial(){
+ const m=s.m;open('暂时不定这一点');
+ body.append(h('p','explain',E.specs[s.k].fixed),h('p','sub','两种做法都要满足的部分先写成测试。下面的待定项无论出现与否都能通过。'),
+  h('div','preview-partial',...[[m.common,'必须有'],[m.forbidden,'不能有'],[m.diff,'待决定']].map(([ids,text])=>h('p','',h('strong','',text),h('span','',UI.names(m,ids,8))))));
+ finish('只验共同要求',()=>{close();pick('open');});
+}
+function pick(side){
+ if(s.formEdited){snack('原句改过了。先点“找出分歧”更新这次比较。');$('sentence').focus();return;}
+ if(!s.m?.valid)return;
+ cancelJob();
+ s.decision=E.contract(s.m,side);s.which=side;s.before=false;
+ s.checkName=s.caseNote?'reported':s.k==='export'?'restored':side==='open'?'missing':Pack.demo(s.decision,'swap')?'swap':'missing';
+ paint(true);notify('已生成 '+s.decision.req.cases.length+' 个验收用例。下面是故意给错的模拟结果。');
+}
+function trace(){
+ const r=s.ctx,title=k=>E.specs[k]?.short||'范围外';
+ if(s.formEdited){info('当前比较还没更新',['原句有改动。点“找出分歧”或按回车，再看新句子的匹配依据。']);return;}
+ if(s.pending){info('正在本机读取中文模型',['首次使用会载入本机模型，并用自编例句训练动作分类器。你可以直接看示例，或自己选动作。']);return;}
+ const manual=r.source==='manual'||r.source==='example';
+ const result=s.k==='out'?'这次请手动选一个动作。':(manual?'本次演示用的是':'本次匹配到')+'“'+title(s.k)+'”。'+(r.choice?'原话里找到了范围，先复述给你确认。':'你可以比较两种做法。');
+ const lines=[result];
+ if(r.reason)lines.push(r.reason);
+ if(r.neural){
+   const suggest=k=>k==='out'?'暂时不提问':'建议比较“'+title(k)+'”';
+   lines.push('只用动作规则，'+suggest(I.run(s.prompt,null,'guard-rule').k)+'。只按例句用词匹配，'+suggest(I.run(s.prompt,null,'guard-lex').k)+'。语义模型的第一候选是“'+title(r.neural)+'”。');
+ }
+ if(!manual){
+   lines.push(r.source==='action'?'原句里有明确的操作，优先采用这个动作。':r.source==='hybrid'?'本机用 BGE 读中文，再结合例句用词和动作规则选题。模型只负责找问题。':r.fallback?'这次没有载入模型，沿用动作规则。':'本次使用字面规则或例句相似度，英文不调用中文模型。');
+ }
+ lines.push('只有你确认的范围才会写进验收包。'+(globalThis.WITH_BGE?'模型读自编例句和这句需求，名单留在表格里。':'当前版本按文字和动作规则匹配，可手动换动作。'));
+ info('为什么比较这个动作？',lines);
+}
+function paste(){
+ open('核对你的结果');
+ const field=h('textarea','json-area');field.id='actual';field.spellcheck=false;field.setAttribute('aria-label','粘贴实际结果 JSON');
+ field.placeholder=JSON.stringify({cases:s.decision.req.cases.map(q=>({id:q.id,ids:[],submitted:[]}))},null,2);
+ if(s.actual)field.value=JSON.stringify(s.actual,null,2);
+ const file=h('input');file.type='file';file.hidden=true;file.accept='.json,application/json';file.id='resultFile';
+ const select=button('chooseResult','link',icon('folder'),'读入 JSON 文件');
+ select.onclick=()=>file.click();
+ const example=button('exampleResult','link','填入示例格式');
+ example.onclick=()=>{field.value=field.placeholder;field.focus();feedback('这是空名单，换成你实际收到的编号再核对。');};
+ const token=dialogToken;let edits=0;field.oninput=()=>{edits++;feedback('');};
+ file.onchange=async()=>{
+   const f=file.files[0],rev=++edits;if(!f)return;
+   try{
+    if(f.size>512*1024)throw Error('too big');
+    const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+    if(token!==dialogToken||rev!==edits)return;
+    field.value=raw;feedback('已读取文件，点下方按钮开始核对。');
+   }catch(e){if(token===dialogToken)feedback('请使用 512 KB 以内的 UTF-8 JSON。');}
+   file.value='';
+ };
+ const viewOnly=h('input');viewOnly.type='checkbox';viewOnly.id='viewOnly';viewOnly.checked=!!s.viewOnly;
+ body.append(h('p','sub','ids 是勾选或导出的编号。submitted 是实际提交函数产生的名单。请在测试环境拦截，勿真实发送。'),
+  h('label','viewOnly',viewOnly,' 这次只验界面，允许缺少提交名单'),
+  h('div','tools',select,example,file),field);
+ finish('核对结果',()=>{
+   const raw=field.value.trim();let data;
+   if(new TextEncoder().encode(raw).length>512*1024){feedback('请缩小到 512 KB 以内。');return;}
+   try{data=JSON.parse(raw);}catch(e){feedback('无法读取 JSON。可以先看示例格式，检查双引号和逗号。');return;}
+   if(!data||!Array.isArray(data.cases)||data.cases.length>24){feedback('需要包含 cases 的 JSON 对象。请查看示例格式。');return;}
+   s.actual=data;s.viewOnly=viewOnly.checked;s.checkName='mine';close();checkAgain();
+ });
+ field.focus();
+}
+function checkAgain(){
+ paint();
+ const v=document.querySelector('.verdict');if(!v)return;
+ v.tabIndex=-1;v.focus({preventScroll:true});notify(v.textContent);
+ v.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+async function copy(){
+ const text=Pack.handoff(s.decision);
+ try{await navigator.clipboard.writeText(text);snack('已复制第一条例子和接入说明。完整用例可随验收包交给 Agent。');}
+ catch(e){
+  open('复制给开发 Agent');
+  const field=h('textarea','json-area');field.readOnly=true;field.value=text;field.setAttribute('aria-label','待复制内容');
+  body.append(h('p','sub','浏览器未允许直接复制。下面的内容已选中，可用 Ctrl+C 或长按复制。'),field);
+  foot.append(button('close','solid','完成'));field.focus();field.select();
+ }
+}
+function usage(){
+ open('下载后怎么跑？');
+ body.append(h('p','explain','解压后在该文件夹打开终端。装有 Node.js 18.18 或更高版本即可运行。'),
+ h('pre','','node check.cjs demo/pass.json\nnode check.cjs demo/fail.json'),
+ h('p','sub','第一条应该通过。第二条故意给出错误名单，看检查器能否发现。'),
+ h('p','explain','把 request.json 交给开发 Agent。每一例都用实际组件或业务函数重做一次，再照 actual.template.json 的格式返回编号。'),
+ h('pre','','node check.cjs actual.json'),
+ h('p','sub','也能在这个页面点“用自己的结果”。默认还核对提交名单。若只验界面，可用 node check.cjs actual.json --view-only。请勿真的发消息。'));
+ if(s.k==='scope')body.append(h('p','explain','试跑附带的报名表。第一条用旧位置找人，第二条按固定编号。选了“只勾本页”时先失败再通过。'),h('pre','','node demo/signup.cjs page position | node check.cjs -\nnode demo/signup.cjs page id | node check.cjs -'));
+ foot.append(button('close','solid','知道了'));
+}
+function resetList(){s.data=E.example();s.size=2;s.page=1;s.custom=false;s.previous=undefined;s.caseNote=null;}
+function flip(before){
+ s.before=before;paint();
+ const el=document.querySelector('.seg[aria-pressed="true"]');el?.focus({preventScroll:true});notify(document.querySelector('.difference')?.textContent||'');
+}
+function handpick(k){
+ if(!E.cases.includes(k))return;
+ const t=$('sentence').value.trim();
+ close();cancelJob();apply({source:'manual',k,choice:null},t||E.specs[k].example);
+}
+document.addEventListener('click',e=>{
+ const node=e.target.closest('button[data-act]');if(!node||node.disabled)return;
+ const a=node.dataset.act;
+ if(a==='close'){close();return;}
+ if(a==='help'){info('先看两份名单，再决定一件事',[
+  '把第一行改成你的需求，按回车。比如“给报名表加个全选”。也可以从“换个例子”开始。',
+  '点“操作前”看看原来勾了谁，再试一次动作。点人数能看完整名单。识别错了可换动作，也能用自己的名单。',
+  '选定后，用模拟回传找出多选或漏选的人。还没想清楚时，先验共同要求。验收包可以拿去测自己的代码。',
+  '这页只在本机运行，刷新后清空。需要留存决定时请先下载验收包。']);return;}
+ if(a==='policy'){info('这里只比较名单范围',[
+  '适合带筛选和分页的平面列表。可以比较全选、翻页、追加选择、收窄筛选、取消全选、导出的成员变化。',
+  '例如“全选只勾本页”，会先复述范围让你确认。“表头应该显示半选吗”涉及样式，当前用例无法验证。',
+  '演示最多 60 条，按顺序先筛选再分页，不可选的行占一格。默认按文字匹配，安装本地模型后可按中文语义匹配。每句只比较一个动作。',
+  '页面不连接应用或调用外部服务。验收包保存编号和列表结构，不带姓名与原句。']);return;}
+ if(a==='origin'){trace();return;}
+ if(a==='examples'){samples();return;}
+ if(a.startsWith('example-')){
+  const k=a.slice(8);if(!E.cases.includes(k))return;
+  close();resetList();
+  if(k==='turn'){s.size=3;s.previous=3;}
+  if(k==='stack'){s.previous=2;}
+  editText(E.specs[k].example);analyze($('sentence').value);return;
+ }
+ if(a==='publicCase'){
+  close();cancelJob();resetList();resetDecision();
+  s.k='stack';s.custom=true;s.ctx={source:'example'};s.formEdited=false;s.size=10;s.previous=10;
+  s.prompt='先在第一页全选，翻到第二页再次全选。第二页必须勾满。';
+  s.data=E.rows([Array.from({length:20},(_,i)=>'第'+(i+1)+'项')]);
+  s.caseNote='示例每页 10 条。第二页必须全勾上，第一页是否保留尚未说明。';
+  editText(s.prompt);paint(true);return;
+ }
+ if(a==='topics'||a==='manualWait'){topics();return;}
+ if(a.startsWith('topic-')){handpick(a.slice(6));return;}
+ if(a==='roster'){roster();return;}
+ if(a==='sampleData'){resetList();paint(true);return;}
+ if(a==='before'||a==='after'){flip(a==='before');return;}
+ if(a==='reopen'){s.ctx={...s.ctx,choice:null};paint(true);notify('两种做法都已展开。');return;}
+ if(a==='partial'){partial();return;}
+ if(a==='map'||a==='list-A'||a==='list-B'){showList(a==='map'?'map':a.slice(-1));return;}
+ if(a==='pick-A'||a==='pick-B'){pick(a.slice(-1));return;}
+ if(a==='back'){resetDecision();paint(true);resize();return;}
+ if(!s.decision)return;
+ if(a.startsWith('test-')){s.checkName=a.slice(5);checkAgain();return;}
+ if(a==='paste'){paste();return;}
+ if(a==='zip'){
+  try{Pack.download(s.decision);snack('已请求下载。解压后从 README.md 开始。');}
+  catch(e){snack('浏览器未能生成文件。可以先复制给 Agent。');}return;
+ }
+ if(a==='copy'){copy();return;}
+ if(a==='instructions'){usage();return;}
+});
+dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close();});
+$('edit').onsubmit=e=>{e.preventDefault();analyze($('sentence').value);};
+$('sentence').addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$('edit').requestSubmit();}
+});
+$('sentence').addEventListener('input',()=>{
+ const restore=waiting;cancelJob();s.formEdited=$('sentence').value.trim()!==s.prompt;
+ if(s.ctx.source==='loading')s.ctx={source:'example'};
+ if(restore)paint();else origin(s);
+ resize();
+});
+for(const event of ['dragover','drop'])window.addEventListener(event,e=>{if(e.dataTransfer?.files.length||e.dataTransfer?.types.includes('Files'))e.preventDefault();});
+window.addEventListener('resize',resize);
+editText(s.prompt);paint();analyze(s.prompt,true);
+})();
+
+</script></body></html>

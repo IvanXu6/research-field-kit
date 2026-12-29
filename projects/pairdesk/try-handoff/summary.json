@@ -1,0 +1,14 @@
+{
+  "version": "0.1.0",
+  "mode": "handoff",
+  "dataset_sha256": "67b9693bd6db2616100f2a4a35c7462aabbac3be1b8bfa91b196e986bcd85ecc",
+  "counts": {
+    "loss": 2,
+    "gain": 1,
+    "keep": 1,
+    "miss": 1,
+    "unscored": 1
+  },
+  "groups": 2,
+  "cases": 6
+}

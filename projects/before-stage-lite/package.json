@@ -1,0 +1,12 @@
+{
+  "name": "before-stage-lite",
+  "version": "0.1.0",
+  "description": "Compare two timed subtitle tracks against rehearsal goals, locally.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/stage.test.cjs"
+  }
+}

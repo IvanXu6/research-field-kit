@@ -1,0 +1,4 @@
+interface:
+  display_name: "LastLook ZIP · 过目"
+  short_description: "Check whether the ZIP handed over matches a reviewed file"
+  default_prompt: "Use $lastlook-zip to compare my two selected ZIPs without extracting, executing or sending their contents."

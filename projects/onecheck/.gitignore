@@ -1,0 +1,23 @@
+# Keep local inputs, outputs and optional dependencies out of source control.
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*.zip
+*.log
+.env*
+/local/
+/work/
+/results/
+/out/
+/data/
+/private/
+/assets/
+/cases/
+/by-id/
+/by-position/
+/open-cases/
+/keep/
+/replace/
+/actual.json
+/report.json

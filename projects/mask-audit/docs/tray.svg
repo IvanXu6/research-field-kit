@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1136" height="510" viewBox="0 0 1136 510" role="img" aria-labelledby="title description">
+<title id="title">Two correct image labels can hide two wrong locations</title>
+<desc id="description">A 6 by 5 example. ID 1 is a crack at (1,3). ID 2 is a chipped corner at (5,0). Both maps pass the image check. Only manual agrees with both named points.</desc>
+<rect x="0" y="0" width="1136" height="510" rx="24" fill="#f4f6f9"/>
+<rect x="16" y="16" width="412" height="478" rx="17" fill="#ffffff"/>
+<text x="49" y="60" text-anchor="start" font-size="27" font-family="Arial, Microsoft YaHei, sans-serif" font-weight="700" fill="#172b44">Pixel IDs</text>
+<text x="388" y="60" text-anchor="end" font-size="20" font-family="Arial, Microsoft YaHei, sans-serif" font-weight="500" fill="#526781">像素编号</text>
+<text x="51" y="94" text-anchor="start" font-size="19" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">6 × 5</text>
+<text x="109" y="132" text-anchor="middle" font-size="18" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">0</text>
+<text x="159" y="132" text-anchor="middle" font-size="18" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">1</text>
+<text x="209" y="132" text-anchor="middle" font-size="18" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">2</text>
+<text x="259" y="132" text-anchor="middle" font-size="18" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">3</text>
+<text x="309" y="132" text-anchor="middle" font-size="18" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">4</text>
+<text x="359" y="132" text-anchor="middle" font-size="18" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">5</text>
+<text x="66" y="175" text-anchor="middle" font-size="18" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">0</text>
+<rect x="87" y="146" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="109" cy="168" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="137" y="146" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="159" cy="168" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="187" y="146" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="209" cy="168" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="237" y="146" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="259" cy="168" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="287" y="146" width="44" height="44" rx="6" fill="#2a60c8"/>
+<text x="309" y="175" text-anchor="middle" font-size="21" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#ffffff">2</text>
+<rect x="337" y="146" width="44" height="44" rx="6" fill="#2a60c8"/>
+<circle cx="359" cy="168" r="17" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+<text x="359" y="175" text-anchor="middle" font-size="21" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#ffffff">2</text>
+<text x="66" y="225" text-anchor="middle" font-size="18" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">1</text>
+<rect x="87" y="196" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="109" cy="218" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="137" y="196" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="159" cy="218" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="187" y="196" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="209" cy="218" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="237" y="196" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="259" cy="218" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="287" y="196" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="309" cy="218" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="337" y="196" width="44" height="44" rx="6" fill="#2a60c8"/>
+<text x="359" y="225" text-anchor="middle" font-size="21" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#ffffff">2</text>
+<text x="66" y="275" text-anchor="middle" font-size="18" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">2</text>
+<rect x="87" y="246" width="44" height="44" rx="6" fill="#d2443b"/>
+<text x="109" y="275" text-anchor="middle" font-size="21" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#ffffff">1</text>
+<rect x="137" y="246" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="159" cy="268" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="187" y="246" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="209" cy="268" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="237" y="246" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="259" cy="268" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="287" y="246" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="309" cy="268" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="337" y="246" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="359" cy="268" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<text x="66" y="325" text-anchor="middle" font-size="18" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">3</text>
+<rect x="87" y="296" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="109" cy="318" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="137" y="296" width="44" height="44" rx="6" fill="#d2443b"/>
+<circle cx="159" cy="318" r="17" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+<text x="159" y="325" text-anchor="middle" font-size="21" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#ffffff">1</text>
+<rect x="187" y="296" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="209" cy="318" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="237" y="296" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="259" cy="318" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="287" y="296" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="309" cy="318" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="337" y="296" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="359" cy="318" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<text x="66" y="375" text-anchor="middle" font-size="18" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">4</text>
+<rect x="87" y="346" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="109" cy="368" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="137" y="346" width="44" height="44" rx="6" fill="#d2443b"/>
+<text x="159" y="375" text-anchor="middle" font-size="21" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#ffffff">1</text>
+<rect x="187" y="346" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="209" cy="368" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="237" y="346" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="259" cy="368" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="287" y="346" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="309" cy="368" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<rect x="337" y="346" width="44" height="44" rx="6" fill="#e9eef4"/>
+<circle cx="359" cy="368" r="2.35" fill="#bbc9db" stroke="none" stroke-width="0"/>
+<circle cx="63" cy="447" r="11" fill="none" stroke="#526781" stroke-width="2"/>
+<text x="88" y="454" text-anchor="start" font-size="20" font-family="Arial, Microsoft YaHei, sans-serif" font-weight="500" fill="#526781">Checked point  /  核对点</text>
+<text x="464" y="62" text-anchor="start" font-size="32" font-family="Arial, Microsoft YaHei, sans-serif" font-weight="700" fill="#172b44">Same two labels, different places</text>
+<text x="465" y="99" text-anchor="start" font-size="23" font-family="Arial, Microsoft YaHei, sans-serif" font-weight="500" fill="#526781">整图都对，两个位置却可能全反</text>
+<rect x="462" y="141" width="646" height="230" rx="14" fill="#ffffff"/>
+<rect x="462" y="207" width="646" height="1" rx="0" fill="#dbe3ec"/>
+<rect x="462" y="288" width="646" height="1" rx="0" fill="#dbe3ec"/>
+<text x="486" y="167" text-anchor="start" font-size="19" font-family="Arial, Microsoft YaHei, sans-serif" font-weight="700" fill="#526781">Map</text>
+<text x="486" y="192" text-anchor="start" font-size="17" font-family="Arial, Microsoft YaHei, sans-serif" font-weight="500" fill="#526781">名称表</text>
+<text x="778" y="167" text-anchor="middle" font-size="19" font-family="Arial, Microsoft YaHei, sans-serif" font-weight="700" fill="#526781">Image</text>
+<text x="778" y="192" text-anchor="middle" font-size="17" font-family="Arial, Microsoft YaHei, sans-serif" font-weight="500" fill="#526781">整图</text>
+<text x="993" y="167" text-anchor="middle" font-size="19" font-family="Arial, Microsoft YaHei, sans-serif" font-weight="700" fill="#526781">Points</text>
+<text x="993" y="192" text-anchor="middle" font-size="17" font-family="Arial, Microsoft YaHei, sans-serif" font-weight="500" fill="#526781">核对点</text>
+<text x="486" y="257" text-anchor="start" font-size="24" font-family="ui-monospace, Consolas, monospace" font-weight="600" fill="#172b44">manual</text>
+<rect x="714" y="227" width="128" height="44" rx="12" fill="#e3f4ec"/>
+<text x="778" y="257" text-anchor="middle" font-size="24" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#146048">1 / 1</text>
+<rect x="929" y="227" width="128" height="44" rx="12" fill="#e3f4ec"/>
+<text x="993" y="257" text-anchor="middle" font-size="24" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#146048">2 / 2</text>
+<text x="486" y="338" text-anchor="start" font-size="24" font-family="ui-monospace, Consolas, monospace" font-weight="600" fill="#172b44">reversed</text>
+<rect x="714" y="308" width="128" height="44" rx="12" fill="#e3f4ec"/>
+<text x="778" y="338" text-anchor="middle" font-size="24" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#146048">1 / 1</text>
+<rect x="929" y="308" width="128" height="44" rx="12" fill="#ffebe6"/>
+<text x="993" y="338" text-anchor="middle" font-size="24" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#992f25">0 / 2</text>
+<rect x="464" y="392" width="32" height="32" rx="6" fill="#d2443b"/>
+<text x="480" y="415" text-anchor="middle" font-size="19" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#fff">1</text>
+<text x="516" y="415" text-anchor="start" font-size="21" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">(1, 3)</text>
+<text x="633" y="415" text-anchor="start" font-size="22" font-family="Arial, Microsoft YaHei, sans-serif" font-weight="600" fill="#172b44">Crack   /   裂纹</text>
+<rect x="464" y="440" width="32" height="32" rx="6" fill="#2a60c8"/>
+<text x="480" y="463" text-anchor="middle" font-size="19" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#fff">2</text>
+<text x="516" y="463" text-anchor="start" font-size="21" font-family="ui-monospace, Consolas, monospace" font-weight="500" fill="#526781">(5, 0)</text>
+<text x="633" y="463" text-anchor="start" font-size="22" font-family="Arial, Microsoft YaHei, sans-serif" font-weight="600" fill="#172b44">Chipped corner   /   缺角</text>
+</svg>

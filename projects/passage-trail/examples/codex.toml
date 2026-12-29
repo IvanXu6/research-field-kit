@@ -1,0 +1,4 @@
+# Replace both paths. Windows users can use forward slashes and .venv/Scripts/python.exe.
+[mcp_servers.passage_trail]
+command = "/absolute/path/to/.venv/bin/python"
+args = ["-B", "-m", "passage_trail", "--root", "/absolute/path/to/selected-notes", "serve"]

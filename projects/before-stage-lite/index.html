@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>上台之前 · 字幕版</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%2315322e'/%3E%3Cpath d='M10 21v6m7-13v20m7-26v32m7-23v14m7-10v6' stroke='%23dfefa8' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="src/compare.js"></script>
+  <script defer src="src/stage.js"></script>
+  <script defer src="examples/sample.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="shell bar">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#153c35"/><path d="M8 18v5m6-12v18m6-22v26m6-19v12m6-9v6" stroke="#dff38e" stroke-width="3" stroke-linecap="round"/></svg>
+        上台之前 <span>字幕版</span>
+      </div>
+      <div class="actions">
+        <button id="upload" class="primary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>
+          用我的字幕
+        </button>
+        <button id="export" disabled>导出</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <noscript>请开启 JavaScript 后再打开完整解压的 index.html。</noscript>
+    <p id="error" role="alert" hidden></p>
+    <div id="desk" hidden>
+      <div class="heading">
+        <div class="eyebrow">
+          <span id="source"></span><span id="scope"></span>
+          <div class="arrows"><button id="prev" aria-label="上一项">←</button><span id="position"></span><button id="next" aria-label="下一项">→</button></div>
+        </div>
+        <h1 id="question" tabindex="-1"></h1>
+        <div id="delta" aria-live="polite"></div>
+      </div>
+      <div id="pair"></div>
+      <section class="goals">
+        <div class="row">
+          <h2>想讲清的事</h2>
+          <button id="edit" class="subtle">编辑要点</button>
+        </div>
+        <div id="nav"></div>
+      </section>
+      <footer>
+        <p>字幕只在本机处理。找到相同的词，也要看清是谁做的、和谁比。</p>
+        <button class="subtle" id="sample" hidden>回到示例</button>
+      </footer>
+    </div>
+  </main>
+  <dialog id="setup" aria-labelledby="setup-title">
+    <form id="inputs" autocomplete="off" novalidate>
+      <div class="row">
+        <h2 id="setup-title">用我的字幕</h2>
+        <button class="close" aria-label="取消" type="button">×</button>
+      </div>
+      <p class="meta" id="file-tip">选择或拖入 UTF-8 的 SRT、VTT 字幕，每份最长 10 分钟、2 MiB。只有一遍也可以。</p>
+      <div class="pickers">
+        <label class="picker">
+          <b>第一遍</b><span id="nameA">选择字幕</span>
+          <input id="takeA" type="file" accept=".srt,.vtt" aria-label="第一遍字幕">
+        </label>
+        <label class="picker">
+          <b>第二遍 <small>可选</small></b><span id="nameB">选择字幕</span>
+          <input id="takeB" type="file" accept=".srt,.vtt" aria-label="第二遍字幕">
+        </label>
+      </div>
+      <button id="clearB" class="subtle" type="button" hidden>移除第二遍</button>
+      <div class="row editor-header">
+        <h3>想讲清什么？</h3>
+        <label class="load">导入要点 JSON<input type="file" id="goalFile" accept=".json" aria-label="导入要点 JSON"></label>
+      </div>
+      <p class="meta">先写问题，再列出想找的词。顿号分隔不同的词，斜杠分隔同义说法。</p>
+      <div id="editor"></div>
+      <button type="button" id="add" class="subtle">＋ 添加要点</button>
+      <label id="scope-box" hidden>第二遍讲了多少？<select id="mode"></select></label>
+      <div class="sticky">
+        <p role="alert" id="problem" hidden></p>
+        <div class="row">
+          <small>不用账号，不上传文件</small>
+          <button class="primary" id="run" type="submit">对照字幕 →</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="save" aria-labelledby="save-title">
+    <div class="row"><h2 id="save-title">保存到本机</h2><button class="close" aria-label="关闭">×</button></div>
+    <p class="meta">报告含提问和原句，VTT 含完整字幕。转发前请核对内容。</p>
+    <div id="downloads"></div>
+    <p role="status" id="download-note"></p>
+  </dialog>
+  <dialog id="reading" aria-labelledby="read-title">
+    <div class="row"><h2 id="read-title">完整字幕</h2><button class="close" aria-label="关闭">×</button></div>
+    <div id="all-lines" tabindex="0" aria-label="逐句字幕"></div>
+  </dialog>
+</body>
+</html>
+

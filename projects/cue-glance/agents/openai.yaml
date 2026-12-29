@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cue Glance · 余光"
+  short_description: "Find brief off-camera replies before accepting any cut"
+  default_prompt: "Use $cue-glance to locate short replies in my footage and return a draft. Wait for my choice before applying a close-up."

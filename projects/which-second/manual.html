@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data:; connect-src 'none'; base-uri 'none'">
+<title>哪一秒 · 手动选段</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101315;color:#f2f4f6;font:15px/1.68 "Segoe UI","Microsoft YaHei",sans-serif;color-scheme:dark}
+main{max-width:1190px;width:93%;margin:24px auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:17px;border-bottom:1px solid #34383c}strong{font-size:21px;letter-spacing:.06em}
+button,label.open{border-radius:9px;cursor:pointer;background:#282d31;color:white;border:1px solid #42474d;display:inline-block;padding:9px 15px;font:inherit}
+button:hover,.open:hover{border-color:#ffcb66}button:disabled{opacity:.45;cursor:default}button.primary,label.open{background:#ffca62;color:#211a0f;border:0;font-weight:610}
+small,footer,p{color:#b2bac2}main>p{margin:12px 0}span.mini{font-size:13px;margin-left:14px;color:#b2bac2}
+h1{font-size:23px;margin:0 0 11px}h2{font-size:16px;margin:0}aside{padding:22px;background:#1b1e21;border:1px solid #34383e;border-radius:14px}
+article{margin-top:22px;display:grid;grid-template-columns:1fr 350px;gap:20px;align-items:start}
+section{min-width:0}video{display:block;background:#050607;width:100%;border-radius:11px;object-fit:contain;aspect-ratio:16/9;max-height:70vh}input{width:100%;border:1px solid #40464c;border-radius:8px;padding:9px 10px;background:#101214;font:inherit;color:inherit}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:13px}.cols input{font:17px/1.4 Consolas,monospace;margin:6px auto}
+.cols button,aside>button{width:100%}aside>button{margin-top:11px}p{margin:10px 0 16px}footer{font-size:14px;margin-top:20px}details{border-top:1px solid #34383e;padding-top:13px}summary{cursor:pointer;color:#fcdfa0}code{font-family:Consolas,monospace;display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#1d2225;padding:10px;margin:8px auto;border-radius:8px}
+#note{font-size:14px;color:#9ce3cb;overflow-wrap:anywhere;min-height:40px}#file{display:none}#clock{font:18px Consolas,monospace;color:#ffcd75}
+a{color:#ffe2a7}#tag{font-size:12px;font-weight:600;color:#ffcb66;margin:0 0 6px;letter-spacing:.1em}.tools{margin-top:12px}
+@media(max-width:850px){article{grid-template-columns:1fr}main{max-width:710px}aside{padding:17px}.mini{display:none}}
+@media(max-width:470px){.row{gap:6px}button{padding:8px 10px;font-size:14px}#clock{font-size:15px}header strong{font-size:18px}main{margin:14px auto}.tools{justify-content:start}}
+</style></head>
+<body><main><header><div><strong>哪一秒</strong><span class="mini">手动选段 · 文件留在浏览器</span></div>
+<button id="open" class="primary">打开我的录屏</button><input type="file" id="file" accept="video/*"></header>
+<article><section>
+<video controls muted playsinline id="player"></video>
+<div class="row tools"><span id="clock">00:00.0</span><div class="row"><button id="earlier" disabled>− 0.1 秒</button><button id="later" disabled>＋ 0.1 秒</button><button id="picture" disabled>保存这一帧</button></div></div>
+<p id="note" role="status">先打开一个本机文件。也可试随附的 examples/desk.mp4。</p>
+</section>
+<aside><div id="tag">无需安装 · 手选时刻</div><h1>留下操作前后的画面</h1><p>找到操作，往前留一点时间设为起点。等结果出现后再设终点。</p>
+<div class="cols"><label>起点（秒）<input type="number" id="start" value="0" min="0" step="0.1" disabled><button id="first" disabled>取当前时间</button></label>
+<label>终点（秒）<input type="number" id="end" value="0" min="0" step="0.1" disabled><button id="last" disabled>取当前时间</button></label></div>
+<h2 id="len">请选择录像</h2><button id="watch" disabled>播放选段</button><button id="save" disabled class="primary">下载时间记录 JSON</button>
+<p><small>支持浏览器能播放的短片，最大 160 MiB。只导出时间与校验值，不记录文件路径。导出视频见下方说明。</small></p>
+</aside></article><footer><details><summary>把时间记录转为无声 MP4，或让模型帮我找</summary>
+<p>在项目目录执行。将 source.mp4 换成原片路径，把 selection.json 放到当前目录。校验值不符时会停止。</p>
+<code>python install.py cut
+python run.py cut source.mp4 --selection selection.json --out clip.mp4 --record clip.json</code>
+<p>希望输入一句话定位操作时，安装完整版，打开工作台。</p>
+<code>python install.py full
+python run.py serve</code></details></footer></main>
+<script>
+const $=id=>document.getElementById(id),v=$('player'),a=$('start'),z=$('end');
+let selected=null,href='',limit=null,identity='',sequence=0;
+const num=t=>Math.round(t*10000)/10000;
+const seconds=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60).toFixed(2).padStart(5,'0');
+const note=t=>$('note').textContent=t;
+function range(){
+ const start=a.valueAsNumber,end=z.valueAsNumber;
+ const valid=Number.isFinite(start)&&start>=0&&end<=v.duration+.00004&&end-start>=.25&&end-start<=180;
+ $('len').textContent=valid?'已选 '+num(end-start)+' 秒':'请在片内选取 0.25 至 180 秒';
+ $('watch').disabled=!valid;$('save').disabled=!valid||!identity;return valid
+}
+function enable(ok){for(const k of ['start','end','first','last','earlier','later','picture','watch','save'])$(k).disabled=!ok}
+function seek(t){limit=null;v.pause();v.currentTime=Math.max(0,Math.min(v.duration-.001,t))}
+function download(blob,name){
+ const link=document.createElement('a');link.download=name;link.href=URL.createObjectURL(blob);
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),12000)
+}
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(!f.size||f.size>160*1024*1024){note('请选择小于 160 MiB 的非空录像。大文件可用命令行。');return}
+ const token=++sequence;
+ enable(false);identity='';selected=f;v.pause();limit=null;
+ if(href)URL.revokeObjectURL(href);
+ href=URL.createObjectURL(f);
+ v.onerror=()=>{enable(false);note('浏览器无法读取，请试 H.264 MP4。')};
+ v.onloadedmetadata=()=>{
+  if(!Number.isFinite(v.duration)||v.duration<=0){note('没有读到视频长度。');return}
+  a.value=0;z.value=Math.min(10,Math.floor(v.duration*1e4)/1e4);a.max=z.max=v.duration;
+  enable(true);range()
+ };
+ v.src=href;note('正在本机核对文件…');
+ try{
+  const hash=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());if(sequence!==token||v.error)return;
+  identity=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+  note('已打开 '+f.name+'。选好时间后可保存记录。');range()
+ }catch{if(sequence===token)note('浏览器不支持本机校验。可记录起止秒数，用命令行裁剪。')}
+};
+$('first').onclick=()=>{a.value=num(v.currentTime);range()};
+$('last').onclick=()=>{z.value=num(v.currentTime);range()};
+$('earlier').onclick=()=>seek(v.currentTime-.1);$('later').onclick=()=>seek(v.currentTime+.1);
+a.oninput=z.oninput=range;
+$('watch').onclick=()=>{if(!range())return;v.currentTime=a.valueAsNumber;limit=z.valueAsNumber;v.play().catch(()=>note('请点播放器继续。'))};
+function tick(){
+ if(limit!==null&&v.currentTime>=limit){const t=limit;limit=null;v.pause();v.currentTime=Math.max(0,t-.001)}
+ $('clock').textContent=seconds(v.currentTime);if(!v.paused)requestAnimationFrame(tick)
+}
+v.onplay=tick;v.onseeked=()=>{$('clock').textContent=seconds(v.currentTime)};
+v.onpause=()=>limit=null;
+$('save').onclick=()=>{
+ if(!range()||!identity)return;
+ const body={schema:'which-second/record/1',source:{sha256:identity,bytes:selected.size,duration:v.duration},method:'manual',interval:{start:a.valueAsNumber,end:z.valueAsNumber}};
+ download(new Blob([JSON.stringify(body,null,2)],{type:'application/json'}),'selection.json');note('已导出手选时间。下方有转成 MP4 的命令。')
+};
+$('picture').onclick=()=>{
+ if(v.readyState<2||v.seeking){note('请等画面出现后再试。');return}
+ const c=document.createElement('canvas'),t=num(v.currentTime);c.width=v.videoWidth;c.height=v.videoHeight;
+ c.getContext('2d').drawImage(v,0,0);c.toBlob(blob=>{if(blob)download(blob,'frame-'+t+'.png')},'image/png')
+};
+</script></body></html>

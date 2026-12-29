@@ -1,0 +1,17 @@
+.venv/
+.downloads/
+.work/
+assets/
+dist/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+user-output/
+*.json
+!dependencies.json
+!release.json
+*.png
+!examples/*.png
+!docs/review.png
+board.html
+learned.html

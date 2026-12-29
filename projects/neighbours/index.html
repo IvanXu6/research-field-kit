@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Neighbours · Reading desk</title>
+<style>
+:root{--sea:#135b50;--ink:#152e2a;--text:#506861;--line:#ccd8cf;--white:#fff;--page:#f2f4ed;--focus:#da642b}
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,'Microsoft YaHei',sans-serif;margin:0;color:var(--ink);background:var(--page)}
+main{max-width:1230px;padding:0 4% 42px;margin:auto}
+header,nav,.tools,.legend,h2,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,nav,h2{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font:italic bold 26px Georgia,serif;display:flex;align-items:center;gap:12px}.brand svg{width:38px}
+button{border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink);background:transparent;padding:10px 16px;font:600 14px/1.38 system-ui}button:hover{background:#dce9e0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#open,button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}
+#open:hover,button[aria-pressed=true]:hover{background:#10372c}
+h1{font:normal clamp(35px,4.4vw,57px)/1.18 Georgia,'Microsoft YaHei',serif;letter-spacing:-.03em;margin:9px 0}
+:lang(zh) h1{font-weight:650;font-size:clamp(31px,3.7vw,48px)}
+.hero{padding:34px 0 8px}p{margin:0;color:var(--text)}.mono,small,.rank,.badge{font:600 12px/1.55 ui-monospace,Consolas,monospace;letter-spacing:.035em}
+.mono{color:var(--sea)}nav{margin:19px 0 12px}.legend{gap:20px;color:var(--text);font-size:14px}
+.legend span{display:flex;gap:7px;align-items:center}.legend span:before{content:"";width:9px;height:9px;background:#2a8276;border-radius:50%}.legend span+span:before{background:#c76429}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}.cols>*{min-width:0}
+h2{margin:0 0 13px;padding:14px 0 10px;font:normal 25px/1.4 Georgia,'Microsoft YaHei',serif;border-bottom:2px solid var(--ink)}
+article{background:white;padding:16px 17px 18px;display:grid;grid-template-columns:29px 1fr;gap:7px;margin-bottom:10px;border-radius:9px;border:1px solid #dce3db}
+.rank{color:var(--text);padding-top:3px}.line{gap:8px;margin-top:8px}
+h3{font-size:16px;line-height:1.35;margin:0;font-weight:610;overflow-wrap:anywhere}a{color:var(--sea);text-underline-offset:4px}
+small{color:var(--text);letter-spacing:0}.badge{color:#14594b;background:#e0eee6;padding:3px 8px;border-radius:5px;letter-spacing:0}.warn{color:#834111;background:#fff0da}footer{padding:18px 0;color:var(--text);font-size:14px}
+@media(max-width:780px){.cols{grid-template-columns:1fr;gap:7px}main{padding:0 5% 32px}.hero{padding-top:24px}header{padding:15px 0}.tools{gap:6px}button{padding:10px}.brand{font-size:22px}.legend{gap:12px}nav{gap:18px}.brand svg{width:30px}}
+</style></head>
+<body><main><header><div class="brand"><svg viewBox="0 0 40 34" aria-hidden="true"><path d="M1 7Q12 2 19 8V32Q9 25 1 30Z" fill="#1b6559"/><path d="M22 8Q31 2 39 7V30Q30 25 22 32Z" fill="#599282"/><circle fill="#d67340" cx="30" cy="6" r="5"/></svg>Neighbours</div>
+<div class="tools"><button id="lang">中文</button><button id="reset">Sample</button><button id="open">Open shortlist.json</button><input type="file" accept=".json" id="file" hidden></div></header>
+<section class="hero"><span id="source" class="mono"></span><h1 id="title"></h1><p id="stats" aria-live="polite"></p></section>
+<nav><div class="tools"><button id="all"></button><button id="one"></button><button id="flag"></button></div><div class="legend"><span id="shared"></span><span id="ambiguous"></span></div></nav>
+<section class="cols"><div id="search"></div><div id="links"></div></section><footer id="note"></footer>
+</main>
+<script>
+'use strict'
+const sample={"picks":{"search":[{"id":"W001","title":"Color recovery in a field camera","doi":"","publication_year":null,"is_retracted":null,"cited_by_count":30,"type":"fixture"},{"id":"W002","title":"Chart readings on a rotating platform","doi":"","publication_year":null,"is_retracted":null,"cited_by_count":16,"type":"fixture"},{"id":"W003","title":"Picking the correct lamp under changing lights","doi":"","publication_year":null,"is_retracted":null,"cited_by_count":7,"type":"fixture"}],"links":[{"id":"W001","title":"Color recovery in a field camera","doi":"","publication_year":null,"is_retracted":null,"cited_by_count":30,"type":"fixture"},{"id":"W005","title":"Color Recovery in a Field Camera!","doi":"","publication_year":null,"is_retracted":null,"cited_by_count":12,"type":"fixture"},{"id":"W004","title":"When a calibrated camera stabilizes a wrong decision","doi":"","publication_year":null,"is_retracted":null,"cited_by_count":2,"type":"fixture"},{"id":"W003","title":"Picking the correct lamp under changing lights","doi":"","publication_year":null,"is_retracted":null,"cited_by_count":7,"type":"fixture"}]},"title_alerts":[["W001","W005"]],"fictional":true,"records":7,"unique":5};
+const el=id=>document.getElementById(id),str=(a,b)=>zh?b:a,make=(tag,text,cn='')=>{let e=document.createElement(tag);e.textContent=text;e.className=cn;return e}
+let zh=navigator.language.startsWith('zh'),model=sample,mode='all';
+const id=r=>r.doi||r.id
+function draw(){
+ document.documentElement.lang=zh?'zh-CN':'en'
+ const words={lang:str('中文','English'),reset:str('Sample','样例'),open:str('Open shortlist.json','打开 shortlist.json'),title:str('What did one search miss?','只用一种找法，会漏掉什么？'),source:model.fictional?str('READING DESK   /   FICTIONAL EXAMPLE','阅读台   /   虚构样例'):str('READING DESK   /   LOCAL FILE','阅读台   /   本地文件'),all:str('All','全部'),one:str('One route only','只在一边'),flag:str('Check titles','核对同名'),shared:str('In both lists','两边都有'),ambiguous:str('Similar title','标题相近'),note:str('The numbers cover the full snapshot. The two lists show the shortlist. Check the publisher before you cite. Opening a paper link visits OpenAlex.','统计涵盖整个快照。下方只列两组入选记录。引用前请查原文。点真实文献标题会访问 OpenAlex。')}
+ for(let k in words)el(k).textContent=words[k]
+ for(let k of ['all','one','flag'])el(k).setAttribute('aria-pressed',String(k===mode))
+ const {search,links}=model.picks,shared=new Set(search.map(id).filter(v=>links.some(x=>id(x)===v))),alerts=new Set(model.title_alerts.flat())
+ el('stats').textContent=str(model.records+' records, '+model.unique+' distinct IDs. '+shared.size+' appear on both shortlists.',model.records+' 条记录，'+model.unique+' 个不同标识。两份清单里有 '+shared.size+' 个标识相同。')
+ for(const [k,head] of [['search',str('Keyword results','关键词检索')],['links',str('References & citations','参考文献与后续引用')]]){
+  const list=el(k),title=make('h2',head);list.replaceChildren(title);let n=0
+  model.picks[k].forEach((r,i)=>{
+   const both=shared.has(id(r)),warn=alerts.has(id(r))
+   if(mode==='one'&&both||mode==='flag'&&!warn)return
+   let card=make('article',''),body=make('div',''),h=make('h3',''),meta=make('div','','line')
+   const t=r.title||str('Untitled','无题名')
+   if(model.fictional)h.textContent=t
+   else{let a=make('a',t);a.href='https://openalex.org/'+r.id;a.rel='noreferrer noopener';a.target='_blank';h.append(a)}
+   meta.append(make('small',r.id+(Number.isInteger(r.publication_year)?' · '+r.publication_year:'')))
+   if(both)meta.append(make('span',words.shared,'badge'))
+   if(warn)meta.append(make('span',words.ambiguous,'badge warn'))
+   if(r.is_retracted)meta.append(make('span',str('Retracted','撤稿'),'badge warn'))
+   if(r.doi_check)meta.append(make('span',str('Check DOI','核对 DOI'),'badge warn'))
+   body.append(h,meta);card.append(make('span',String(i+1).padStart(2,'0'),'rank'),body)
+   list.append(card);n++
+  })
+  title.append(make('small',n+' / '+model.picks[k].length));if(!n)list.append(make('p',str('No matches here.','这边没有符合条件的条目。')))
+ }
+}
+el('lang').onclick=()=>{zh=!zh;draw()}
+el('reset').onclick=()=>{mode='all';model=sample;draw()}
+for(const v of ['all','one','flag'])el(v).onclick=()=>{mode=v;draw()}
+el('open').onclick=()=>el('file').click()
+el('file').onchange=async()=>{
+ const file=el('file').files[0];el('file').value='';if(!file)return
+ try{
+  if(file.size>2000000)throw Error()
+  const m=JSON.parse(await file.text())
+  if(!Number.isInteger(m.records)||!Number.isInteger(m.unique)||!Array.isArray(m.title_alerts)||typeof m.fictional!=='boolean')throw Error()
+  for(let k of ['search','links']){
+   const r=m.picks[k];if(!Array.isArray(r)||r.length>100||!r.every(x=>typeof x.id==='string'&&/^W\d+$/.test(x.id)&&(!x.title||typeof x.title==='string')&&(!x.doi||typeof x.doi==='string')))throw Error()
+  }
+  model=m;mode='all';draw()
+ }catch(e){el('stats').textContent=str('Choose a shortlist.json under 2 MB. Previous results are still shown.','请选小于 2 MB 的 shortlist.json。下方保留上次结果。')}
+}
+draw()
+</script></body></html>

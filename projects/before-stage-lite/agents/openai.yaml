@@ -1,0 +1,4 @@
+interface:
+  display_name: "Before Stage Lite · 上台之前 · 字幕版"
+  short_description: "Compare rehearsal captions and locate changed claims"
+  default_prompt: "Use $before-stage-lite to compare my two subtitle files and show the relevant time spans for missing or added terms."

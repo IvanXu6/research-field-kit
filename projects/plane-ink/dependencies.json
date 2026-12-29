@@ -1,0 +1,133 @@
+{
+  "platform": "CPython 3.12 / Windows x64",
+  "profiles": {
+    "geometry": {
+      "wheels": [
+        "numpy-2.2.5-cp312-cp312-win_amd64.whl",
+        "opencv_python_headless-4.11.0.86-cp37-abi3-win_amd64.whl",
+        "pillow-11.3.0-cp312-cp312-win_amd64.whl"
+      ],
+      "assets": []
+    },
+    "full": {
+      "wheels": [
+        "filelock-4.7.0-py3-none-any.whl",
+        "fsspec-2026.9.0-py3-none-any.whl",
+        "jinja2-3.1.6-py3-none-any.whl",
+        "markupsafe-3.0.4-cp312-cp312-win_amd64.whl",
+        "mpmath-1.3.0-py3-none-any.whl",
+        "networkx-3.7-py3-none-any.whl",
+        "numpy-2.2.5-cp312-cp312-win_amd64.whl",
+        "opencv_python_headless-4.11.0.86-cp37-abi3-win_amd64.whl",
+        "pillow-11.3.0-cp312-cp312-win_amd64.whl",
+        "setuptools-84.2.1-py3-none-any.whl",
+        "sympy-1.14.0-py3-none-any.whl",
+        "torch-2.9.1-cp312-cp312-win_amd64.whl",
+        "typing_extensions-4.16.0-py3-none-any.whl"
+      ],
+      "assets": [
+        "xfeat.pt"
+      ]
+    }
+  },
+  "wheels": {
+    "numpy-2.2.5-cp312-cp312-win_amd64.whl": {
+      "name": "numpy",
+      "version": "2.2.5",
+      "url": "https://files.pythonhosted.org/packages/8b/09/4ffb4d6cfe7ca6707336187951992bd8a8b9142cf345d87ab858d2d7636a/numpy-2.2.5-cp312-cp312-win_amd64.whl",
+      "size": 12645715,
+      "sha256": "ced69262a8278547e63409b2653b372bf4baff0870c57efa76c5703fd6543282"
+    },
+    "opencv_python_headless-4.11.0.86-cp37-abi3-win_amd64.whl": {
+      "name": "opencv-python-headless",
+      "version": "4.11.0.86",
+      "url": "https://files.pythonhosted.org/packages/86/8a/69176a64335aed183529207ba8bc3d329c2999d852b4f3818027203f50e6/opencv_python_headless-4.11.0.86-cp37-abi3-win_amd64.whl",
+      "size": 39402386,
+      "sha256": "6c304df9caa7a6a5710b91709dd4786bf20a74d57672b3c31f7033cc638174ca"
+    },
+    "pillow-11.3.0-cp312-cp312-win_amd64.whl": {
+      "name": "pillow",
+      "version": "11.3.0",
+      "url": "https://files.pythonhosted.org/packages/8c/ce/e7dfc873bdd9828f3b6e5c2bbb74e47a98ec23cc5c74fc4e54462f0d9204/pillow-11.3.0-cp312-cp312-win_amd64.whl",
+      "size": 6986324,
+      "sha256": "a6444696fce635783440b7f7a9fc24b3ad10a9ea3f0ab66c5905be1c19ccf17d"
+    },
+    "filelock-4.7.0-py3-none-any.whl": {
+      "name": "filelock",
+      "version": "4.7.0",
+      "url": "https://files.pythonhosted.org/packages/98/67/9a25620cfe8714d1cbc824dfa137726f51c3f96907d03481d59dc4b9a826/filelock-4.7.0-py3-none-any.whl",
+      "size": 250968,
+      "sha256": "4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b"
+    },
+    "fsspec-2026.9.0-py3-none-any.whl": {
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+      "size": 221738,
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+    },
+    "jinja2-3.1.6-py3-none-any.whl": {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+      "size": 134899,
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+    },
+    "markupsafe-3.0.4-cp312-cp312-win_amd64.whl": {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "url": "https://files.pythonhosted.org/packages/3f/bf/62495e180b7000aaf30000fff849e933f74264638057176cf46852500adc/markupsafe-3.0.4-cp312-cp312-win_amd64.whl",
+      "size": 14303,
+      "sha256": "11935df9bf455ed0c04eb87bcd720f02b1fe5e02128a9430f23aed6f93336fc7"
+    },
+    "mpmath-1.3.0-py3-none-any.whl": {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+      "size": 536198,
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+    },
+    "networkx-3.7-py3-none-any.whl": {
+      "name": "networkx",
+      "version": "3.7",
+      "url": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+      "size": 2142205,
+      "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0"
+    },
+    "setuptools-84.2.1-py3-none-any.whl": {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "url": "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl",
+      "size": 876263,
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2"
+    },
+    "sympy-1.14.0-py3-none-any.whl": {
+      "name": "sympy",
+      "version": "1.14.0",
+      "url": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "size": 6299353,
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    "torch-2.9.1-cp312-cp312-win_amd64.whl": {
+      "name": "torch",
+      "version": "2.9.1",
+      "url": "https://files.pythonhosted.org/packages/b1/1a/64f5769025db846a82567fa5b7d21dba4558a7234ee631712ee4771c436c/torch-2.9.1-cp312-cp312-win_amd64.whl",
+      "size": 110940568,
+      "sha256": "81a285002d7b8cfd3fdf1b98aa8df138d41f1a8334fd9ea37511517cedf43083"
+    },
+    "typing_extensions-4.16.0-py3-none-any.whl": {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "size": 45571,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    }
+  },
+  "assets": {
+    "xfeat.pt": {
+      "url": "https://raw.githubusercontent.com/verlab/accelerated_features/e92685f57f8318b18725c5c8c0bd28c7fe188d9a/weights/xfeat.pt",
+      "size": 6247949,
+      "sha256": "0f5187fd7bedd26c7fe6acc9685444493a165a35ecc087b33c2db3627f3ea10b"
+    }
+  }
+}

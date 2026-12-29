@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cut Cues · 别切"
+  short_description: "Preview which shots a camera lesson would also change"
+  default_prompt: "Use $cut-cues to make a rough cut from my speaker-labeled SRT. Show me any other shots affected by a lesson before I accept it."

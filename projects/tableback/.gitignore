@@ -1,0 +1,11 @@
+.venv/
+.weights/
+.setup-*/
+.read-*/
+.session-*/
+.smoke-*/
+__pycache__/
+*.pyc
+sheet.png
+first/
+trial/

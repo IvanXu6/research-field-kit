@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>回到原格 · Tableback</title>
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h26M3 19h26M12 5v22M21 5v22" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="11" height="9" rx="1" fill="#e97339"/></svg>回到原格 <small>Tableback</small></div>
+  <nav><span id="mode">离线复核</span><button id="back" hidden>重新框表</button><button id="choose" hidden>换 PDF</button><button id="stop" hidden>结束</button></nav>
+</div></header>
+<main class="wrap">
+<section id="start" hidden>
+  <div class="intro"><p class="eyebrow">从论文到数据表</p><h1>下次还能找到这个数吗？</h1>
+  <p>框住一张表，点出要引用的数字。把行名、列名和原图一起存下来。</p></div>
+  <div id="drop">
+    <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M14 4h22l11 11v40H14z M36 4v12h11M20 24h20M20 33h20M20 42h20M28 24v18" fill="none" stroke="currentColor" stroke-width="2"/><rect x="27" y="32" width="14" height="11" fill="#ea793e"/></svg>
+    <button class="primary big" id="open">打开本机 PDF</button>
+    <span>或把文件拖到这里 · 上限 120 MiB</span>
+    <button class="link" id="example">没有论文？试试两处 63.8 →</button>
+  </div>
+  <p class="sub centered">文件只交给这台电脑的解析服务。结束会话后，服务会释放原文件。</p>
+</section>
+<input id="file" type="file" accept="application/pdf,.pdf" hidden>
+<section id="frame" hidden>
+  <div class="heading"><div><p class="eyebrow" id="filename"></p><h1>在原页上框住一张表</h1></div>
+  <div class="pager"><button id="prev" aria-label="上一页">←</button><label>第 <input type="number" min="1" id="page" aria-label="物理页码"> / <span id="pages"></span> 页</label><button id="next" aria-label="下一页">→</button></div></div>
+  <div class="layout">
+    <div class="sheet pad"><div class="surface" id="draw"><img alt="原始 PDF 页面" id="pageImg" draggable="false"><div id="rectangle" hidden></div></div></div>
+    <aside class="controls sheet">
+      <h2>把表头也框进来</h2><p class="sub">按住拖动，或点选左上角和右下角。尽量避开图注与相邻段落。</p>
+      <label>抽取方式<select id="engine"></select></label><p class="hint" id="hint"></p>
+      <details id="coords"><summary>调整坐标 · 单位 pt</summary><div class="group">
+        <label>左<input id="l" type="number" step="any"></label><label>上<input id="t" type="number" step="any"></label>
+        <label>右<input id="r" type="number" step="any"></label><label>下<input id="b" type="number" step="any"></label>
+      </div></details>
+      <div class="actions"><button id="reset">重选</button><button class="primary grow" id="read">读取表格 →</button></div>
+      <p class="hint" id="cropHelp">可在下方手动输入坐标。</p>
+    </aside>
+  </div>
+</section>
+<section id="review" hidden>
+  <div class="heading">
+    <div><p class="eyebrow" id="source"></p><h1 id="title">把数字和出处放在一起</h1><p class="subtitle" id="task"></p></div>
+    <div class="tools"><button id="matrix">原始表格 CSV</button><button id="save" class="primary">另存复核页</button></div>
+  </div>
+  <div class="layout">
+    <div class="maincol">
+      <section class="sheet proof">
+        <div class="bar"><h2>原文局部</h2>
+          <div class="tools"><button id="toggle" aria-pressed="false">显示格线</button><button id="zoom" aria-pressed="false">放大</button></div>
+        </div>
+        <div class="viewport" id="viewport"><div class="surface" id="paper"><img alt="原表截图，选择要核对的单元格" id="pic"><div id="map"></div></div></div>
+        <div class="foot">
+          <span id="instructions">点数字选格</span><button class="link" id="same"></button>
+        </div>
+      </section>
+      <section class="sheet collection">
+        <div class="bar"><h2>已选读数 <span id="count">0</span></h2><div class="tools"><button id="picks">选中项 CSV</button><button id="json">导出 JSON</button></div></div>
+        <div id="list"></div>
+      </section>
+      <details class="technical"><summary>核对原文件与坐标</summary>
+        <p id="position"></p><p id="sha"></p>
+        <p>复核页和 JSON 含选区内的整表读数，可能包括隐藏文字。分享前请检查表格与手写备注。CSV 仅供制表，复查请保留 JSON 和原 PDF。</p>
+      </details>
+    </div>
+    <aside class="sheet controls edit">
+      <div class="bar"><h2>这一格</h2><span class="id" id="cellNo"></span></div>
+      <p id="raw"></p>
+      <div id="warning" hidden></div>
+      <div class="field"><div class="bar"><label for="value">引用值</label><div class="tools"><button id="adopt" class="link" hidden>采用图像读数</button><button id="undo" class="link">恢复原值</button></div></div>
+        <input id="value" maxlength="2000" autocomplete="off"></div>
+      <div class="field"><div class="bar"><label for="row">行名</label><button class="link" id="refRow">点选行名</button></div><input id="row" placeholder="如 Rewrite" maxlength="2000"><div class="refs" id="rows"></div></div>
+      <div class="field"><div class="bar"><label for="column">列名与分组</label><button class="link" id="refCol">点选表头</button></div><input id="column" placeholder="如 Live / Recall (%)" maxlength="2000"><div class="refs" id="cols"></div></div>
+      <label for="note">条件或更正理由</label><textarea id="note" placeholder="如表 1，取前 5 个结果" rows="2" maxlength="4000"></textarea>
+      <div class="actions"><button id="cancel">还原</button><button class="primary grow" id="add">加入已选</button></div>
+      <p class="hint" id="editHint">请对照原图补齐行列。改完点「加入已选」。</p>
+    </aside>
+  </div>
+</section>
+<section id="done" hidden><div class="intro"><h1>这次复核已结束</h1><p>本机解析服务已关闭。可以直接关闭此页。</p></div></section>
+</main>
+<div id="message" role="status" aria-live="polite" hidden></div>
+<footer class="wrap">Tableback &nbsp; / &nbsp; 本机处理 <span>核对读数后，再判断实验条件能否比较。</span></footer>
+<script id="payload" type="application/json"><!--PAYLOAD--></script>
+<script>/*APP*/</script>
+</body>
+</html>

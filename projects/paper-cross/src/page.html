@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data: blob:;connect-src 'none';form-action 'none';base-uri 'none'">
+<title>借光 · 十字插片纸样</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div class="wrap mast">
+<div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect fill="#98432d" width="42" height="42" rx="12"/><path fill="none" stroke="#fff9e8" stroke-width="1.6" d="M6 21Q21 21 21 6Q21 21 36 21Q21 21 21 36Q21 21 6 21M7 21H35M21 7V35"/></svg>借光<span>十字插片纸样</span></div>
+<nav><button id="help">怎么剪</button><button id="open" class="border">导入设计</button><input hidden id="file" type="file" accept=".json,application/json"></nav>
+</div></header>
+<main class="wrap">
+<div class="heading"><div><h1>一张纸，剪出一对插片</h1><p>拖动小圆点改轮廓。沿两条相反的缝剪到一半，就能插在一起。</p></div>
+<label>从这里开始<select id="example"><option value="pines">松树与花瓶</option><option value="peaks">一对山峰</option><option value="blank">自己画一对</option><option value="file" disabled>已导入设计</option></select></label></div>
+<div class="layout">
+<section class="work">
+<div class="top"><div class="switch"><button id="pieceA">A 片</button><button id="pieceB">B 片</button></div><label>名字 <input class="name" id="pieceName" maxlength="6"></label></div>
+<div class="board">
+<svg id="shape" viewBox="0 0 170 116" role="group" aria-label="轮廓编辑区，选中控制点后可用方向键左右移动"></svg>
+<span id="measure"></span>
+</div>
+<div class="selectrow"><label>当前位置<select id="level"></select></label>
+<div><button id="add" class="border">加一层</button><button id="remove">删一层</button></div></div>
+<div class="sliders"><label for="left">向左 <output id="leftV"></output></label><input id="left" type="range" min="4" max="73" step=".1"><label for="right">向右 <output id="rightV"></output></label><input id="right" type="range" min="4" max="73" step=".1"></div>
+<div class="edit"><label>距顶部 %<input type="number" id="position" step=".1" min="0" max="100"></label><button id="mirror">左右对称</button><button id="undo" class="border">撤销</button></div>
+<p id="status" role="status">选圆点或切换「当前位置」。整页预览会同步更新。</p>
+</section>
+<aside>
+<div class="top"><h2>整页预览</h2><span class="stock">A4 &nbsp;·&nbsp; 210 × 297 mm</span></div>
+<div class="preview" id="preview"></div>
+<div class="options">
+<label class="wide">纸样标题<input id="title" maxlength="16"></label>
+<label>每片高度 mm<input id="height" type="number" min="60" max="92" step=".1"></label>
+<label>缝宽 mm<input id="slot" type="number" min="0" max="2" step=".05"></label>
+<label class="grid wide"><input type="checkbox" id="grid">加入 5 毫米方格，方便照着描</label>
+</div>
+<p id="advice"></p>
+<div class="buttons"><button id="save" class="border">存设计</button><button id="download" class="border">存 SVG</button><button id="print" class="fill">打印 / PDF</button></div>
+<p id="saved" role="status">缝宽填 0 只剪一刀。打印时选实际大小，先量校准线。</p>
+</aside>
+</div>
+<footer>只在本机处理。保存的 JSON 可再次导入，SVG 可交给排版软件。</footer>
+</main>
+<dialog id="tips"><div class="top"><h2>剪开，再插起来</h2><button class="close" aria-label="关闭">×</button></div>
+<ol>
+<li>先调整 A、B 两片。每个圆点控制这一层从中线向外的距离，选「加一层」可以多折一个角。点「存设计」留一份可再编辑的 JSON。</li>
+<li>普通卡纸先用单刀，缝宽填 0。厚纸可以填 0.25 到 2 毫米。先用边角料试一下，合适后再剪成品。</li>
+<li>用 A4、实际大小或 100% 打印。关掉页眉页脚和缩放。量右上角黑线，应为 50 毫米。没有打印机时，打开 5 毫米方格，逐格照描。最后一行可能不足一格。</li>
+<li>剪下外沿。A 从下往上剪，B 从上往下剪。两片交成直角，B 放在下方，把 A 插入，底边对齐。站不稳时用短胶带固定在硬纸板上。</li>
+</ol></dialog>
+<noscript>请用支持 JavaScript 的浏览器打开。</noscript>
+<script>/*JS*/</script></body></html>

@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data: blob:;connect-src 'none';form-action 'none';base-uri 'none'">
+<title>双台回看 · 32 秒观测复查</title>
+<style>*{box-sizing:border-box}
+:root{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:#122f3d;background:#f3f6f5;--mint:#80edda;--orange:#ffc18a;--ink:#143642;--line:#dce6e3;--dim:#546c75;--green:#076857;--mono:"Cascadia Mono",Consolas,monospace}
+body,h1,h2,p{margin:0}button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;font-size:14px;padding:8px 14px;font-weight:600;border-radius:10px;transition:background .14s,border-color .14s}button:hover{background:#e7efed}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #398fdf;outline-offset:2px}
+button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+[hidden]{display:none!important}.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}.frame{width:min(1220px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}.bar,.logo,nav,.intro,.topline,.legend,.timebox,.exports,footer,.source{display:flex;align-items:center;gap:12px}
+.bar,.intro,.topline,footer{justify-content:space-between}.bar{height:70px}.logo{font-size:21px;font-weight:780;letter-spacing:.03em;gap:11px}.logo svg{width:38px}.logo span{font-size:13px;border-left:1px solid #d0ddda;padding-left:14px;margin-left:4px;color:var(--dim);font-weight:400}
+.primary{background:var(--green);color:white}.primary:hover{background:#045347}.outline{border:1px solid #bbcfca}.intro{margin:27px 0 20px}.intro p,.sub,.muted,.source label,footer,#saved,#clock,.reason,dialog p,.modelbox p{color:var(--dim);font-size:13px;line-height:1.65}
+.intro p{font-size:14px}.source{flex-shrink:0}.source select{max-width:260px}
+h1{font-size:clamp(23px,2.1vw,29px);font-weight:700;letter-spacing:.01em;margin-bottom:5px}h2{font-weight:680;font-size:17px;letter-spacing:.015em}
+select,.field,textarea,.stack input{background:white;border:1px solid #cbd9d5;border-radius:9px;padding:10px 12px;font-size:14px;max-width:100%}textarea{width:100%;min-height:56px;display:block;margin:8px 0 12px;resize:vertical;line-height:1.45}textarea::placeholder{color:#617780}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 354px;gap:20px}.rank,.save,.modelbox{border:1px solid var(--line);border-radius:18px;background:white;padding:20px 21px;box-shadow:0 4px 9px #103c2903}.chart{min-width:0;color:#f4fcff;background:#0c2331;border-radius:19px;padding:20px 24px 17px;display:flex;flex-direction:column;justify-content:space-between}
+.seg{display:flex;gap:3px;background:#081c28;border-radius:11px;padding:4px}.seg button,.adjust button{color:#c8d9de;font-size:13px;min-height:32px;padding:7px 11px;border-radius:8px}.seg [aria-pressed=true],.seg button:hover,.adjust button:hover{background:#244551;color:#fff}
+canvas{width:100%;display:block}#map{height:263px;cursor:crosshair;touch-action:pan-y;margin:5px 0 2px}#trace{height:109px;margin:4px 0}.legend{font-size:12px;color:#c0d4da;gap:19px}.dot:before,.choice i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:7px;content:""}.dot.l:before{background:var(--orange)}
+.scale{margin-left:auto;display:flex;gap:7px;align-items:center}.scale i{width:66px;height:7px;border-radius:8px;background:linear-gradient(90deg,#0b2e43,#307672,#76c0a8,#fff4c3)}
+.divider{border-top:1px solid #2c4855;margin:17px 0 14px}
+.detail h2,.detail #readout{font-size:15px}.detail h2 span,.hint{font-size:12px;color:#b7cdd3;font-weight:400}.detail h2 span{padding-left:5px}#readout,#delayMs,.choice strong,#clock,.field{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#readout{color:var(--mint)}.adjust{display:grid;grid-template-columns:146px minmax(0,1fr) auto auto;align-items:center;gap:10px}.adjust label{font-size:13px}.adjust output{color:var(--orange);margin-left:4px}.adjust button{border:1px solid #3d5c69}.adjust #align{background:#c5f3e7;color:#103e39;border-color:transparent}.adjust #align:hover{background:white}
+#delay{accent-color:var(--mint);width:100%;margin:0;height:33px;cursor:pointer}.hint{line-height:1.7;margin-top:9px}
+aside{display:flex;flex-direction:column;gap:15px;min-width:0}.rank{flex:1}.sub{margin:4px 0 13px}.choice{display:block;width:100%;text-align:left;border:1px solid var(--line);padding:12px 14px;border-radius:12px;line-height:1.45;font-size:14px;margin-bottom:9px}.choice[aria-pressed=true]{background:#edf8f5;border-color:#459884;box-shadow:inset 0 0 0 .5px #459884}.choice span{display:flex;align-items:center}.choice i{background:#168e78}.choice strong{margin-left:auto;font-size:17px;font-weight:630}.choice small{color:var(--dim);font-size:12px;display:block;margin-top:5px;font-weight:430}.choice.warm i{background:#d47831}.choice.warm[aria-pressed=true]{background:#fff6ec;border-color:#cd7b36;box-shadow:none}
+.choice.model i{background:#7964ae}.choice.model[aria-pressed=true]{background:#f6f2ff;border-color:#775ba5;box-shadow:none}.reason{margin-top:10px}#clock,.muted,#saved{font-size:12px;overflow-wrap:anywhere}
+.timebox{margin:13px 0 2px;gap:7px;font-size:13px}.timebox input{min-width:0;flex:1;width:92px;padding:8px 9px}.timebox button{min-height:35px;background:#edf3f2;color:var(--green);padding:6px 11px;font-size:13px}.exports button{flex:1}#saved{margin-top:8px}.modelbox{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-top:16px}.modelbox h2{margin-bottom:10px}.modelbox p{line-height:1.9}#curve{height:136px}#curveLabel{text-align:center}footer{padding:14px 0 26px;font-size:12px;flex-wrap:wrap;gap:5px}
+#busy{position:fixed;top:12px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#153e49;color:white;border-radius:30px;z-index:99;box-shadow:0 6px 28px #071e2845;max-width:90vw;width:max-content;font-size:14px}
+dialog{border:none;border-radius:20px;padding:23px 26px;color:var(--ink);width:min(470px,92vw);max-height:88vh}dialog::backdrop{background:#08242f80;backdrop-filter:blur(3px)}dialog h2{font-size:20px}.close{font-size:24px;padding:0 8px;font-weight:400;line-height:1}dialog p{font-size:14px;line-height:1.75;margin-top:14px}dialog b{color:var(--ink)}.stack{display:flex;flex-direction:column;gap:7px;font-size:14px;margin:15px 0}.link{color:var(--green);text-decoration:underline;padding:0;min-height:32px}#analyze{width:100%}#error,#saved.error{color:#a8361b}#error:not(:empty){margin:10px 0}
+@media(max-width:1050px){.workspace{grid-template-columns:minmax(0,1fr) 322px;gap:12px}.rank,.save{padding:17px}.chart{padding:18px}.source label{display:none}.frame{width:94%}.adjust{grid-template-columns:135px minmax(0,1fr) auto auto;gap:6px}}
+@media(max-width:865px){.workspace{grid-template-columns:1fr}.intro{flex-wrap:wrap}.intro p{font-size:13px}.source label{display:inline}.frame{width:92%}.legend,.hint{margin-top:8px}.rank,.save,.chart{padding:18px}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modelbox{grid-template-columns:1fr}#map{height:245px}}
+@media(max-width:670px){.bar{height:62px}.logo{font-size:19px;gap:8px}.logo svg{width:33px}.logo span{display:none}nav{gap:3px}button{min-height:42px;padding:8px 11px}h2{font-size:16px}.intro{margin:16px 0 13px;gap:11px}.source{width:100%;justify-content:space-between;gap:6px}.source select{font-size:14px;max-width:80%;padding:8px 7px}
+aside{display:flex}.chart{padding:15px 13px;border-radius:15px}.rank,.save{padding:16px}.topline{gap:5px}.seg button,.adjust button{min-height:36px;padding:6px 8px;font-size:12px}.chart h2{font-size:15px}.seg{padding:2px}.legend{font-size:11px;gap:10px}.scale i{width:45px}.hint{font-size:12px}.divider{margin:13px 0}.adjust{grid-template-columns:1fr auto auto;gap:4px 8px}.adjust input{grid-area:2/1/3/4}.adjust label{font-size:13px}.detail h2 span{display:none}#map{height:208px;margin:3px 0 0}#trace{height:92px}.timebox input,.stack input,.stack select,textarea{font-size:16px}#readout{font-size:14px}dialog{padding:17px}footer{font-size:12px;line-height:1.6}.choice strong{font-size:16px}.choice small{font-size:13px}.choice span{font-size:15px}}
+@media(max-width:370px){.logo{font-size:16px}.frame{width:94%}.chart{padding:12px 10px}.seg button{padding:5px}.plain{padding:4px}.chart h2{font-size:14px}.source label{display:none}.source select{width:100%;max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="frame bar">
+<div class="logo"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#102c39"/><path d="M6 24h6l4-7 6 14 6-21 4 14h6" fill="none" stroke="#7ce6cf" stroke-width="2.4" stroke-linejoin="round"/><circle cx="28" cy="10" r="2.5" fill="#ffba79"/></svg>双台回看<span>32 秒复查</span></div>
+<nav><button class="plain" id="info">怎么读</button><button class="primary" id="open"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3V6Zm9 11v-6m-3 3 3-3 3 3"/></svg>打开文件</button></nav>
+</div></header>
+<main class="frame">
+<div class="intro"><div><h1>这两处波动，有什么不同？</h1><p id="lead">从 32 秒里找出值得重看的瞬间。选一个时间点，再平移第二台的波形。</p></div>
+<div class="source"><label for="source">当前输入</label><select id="source"><option value="mix">模拟 · 两台波动与单台突发</option><option value="quiet">对照 · 只有独立噪声</option><option value="pair">模拟 · 只有双台波动</option><option value="single">模拟 · 只有单台突发</option></select></div></div>
+<div class="workspace" id="workspace">
+<section class="chart" aria-label="时频图和局部波形">
+<div class="topline"><h2>两地的时频图</h2><div class="seg"><button id="tight" aria-pressed="true">中间 8 秒</button><button id="full" aria-pressed="false">全部 32 秒</button></div></div>
+<canvas id="map" tabindex="0" role="slider" aria-valuemin="0.125" aria-valuemax="31.875" aria-label="选取时刻，左右键移动，按住 Shift 每次移动一秒"></canvas>
+<div class="legend"><span class="dot h">H1 汉福德</span><span class="dot l">L1 利文斯顿</span><span class="scale">弱<i></i>强</span></div>
+<div class="divider"></div>
+<div class="topline detail"><h2>局部波形 <span>约 160 毫秒</span></h2><span id="readout"></span></div>
+<canvas id="trace" aria-label="白化后的 H1 和平移后的 L1 波形"></canvas>
+<div class="adjust"><label for="delay">平移 L1 <output id="delayMs"></output></label><input type="range" min="-40" max="40" step="1" id="delay" value="0" aria-label="L1 平移采样点"><button id="reset">归零</button><button id="align">对齐</button></div>
+<p class="hint" id="hint"></p>
+</section>
+<aside>
+<section class="rank">
+<h2>先看哪一段？</h2><p class="sub">在第 12 至 20 秒里各找一个峰</p>
+<button class="choice" id="both" aria-pressed="true"><span><i></i>两台最相似<strong id="tp"></strong></span><small id="bothText"></small></button>
+<button class="choice warm" id="one" aria-pressed="false"><span><i></i>单台更突出<strong id="tw"></strong></span><small id="oneText"></small></button>
+<button id="modelPeak" class="choice model" hidden><span><i></i>模型峰<strong id="tm"></strong></span><small id="modelText"></small></button>
+<p class="reason" id="why"></p>
+</section>
+<section class="save">
+<div class="topline"><h2>留下复查记录</h2><span class="muted">本机保存</span></div>
+<div class="timebox"><label for="second">中心时刻</label><input class="field" id="second" type="number" inputmode="decimal" min="0.125" max="31.875" step="any" value="16"><span>秒</span><button id="seek">转到</button></div>
+<p id="clock"></p>
+<label for="note" class="sr">复查备注</label><textarea rows="2" id="note" maxlength="800" placeholder="写下疑点，如「核对 L1 原始通道」"></textarea>
+<div class="exports"><button class="primary" id="json">导出记录</button><button class="outline" id="clip">截取 CSV</button></div>
+<p id="saved" role="status">记录含备注和数值。CSV 保留原始的 0.25 秒。</p>
+</section>
+</aside></div>
+<section class="modelbox" id="modelbox" hidden>
+<div><h2>Aframe 对时差有多敏感？</h2><p id="explainModel"></p></div>
+<div><canvas id="curve" aria-label="选定单窗的模型分数随 L1 额外时移变化"></canvas><p id="curveLabel"></p></div>
+</section>
+<footer><span id="meta"></span><span>峰值只指示回看位置。需另查时间同步、仪器状态和质量记录。</span></footer>
+</main>
+<div id="busy" role="status">正在计算两台的时频图…</div>
+<dialog id="load" aria-labelledby="loadTitle"><div class="topline"><h2 id="loadTitle">打开本机材料</h2><button class="close" aria-label="关闭">×</button></div>
+<p>选取同一时刻开始的两列数据。CSV 要有表头 <code>H1,L1</code>，其后正好 32 秒。也可打开带 Aframe 曲线的 JSON。</p>
+<label class="stack">数据文件<input type="file" id="data" accept=".csv,.json,text/csv,application/json"></label>
+<div id="csvSettings">
+<label class="stack">原始采样率（Hz）<select id="hz"><option>1024</option><option selected>2048</option><option>4096</option><option>8192</option><option>16384</option></select></label>
+<label class="stack">起始 GPS 秒（可选）<input type="number" step="any" id="gps" min="0" placeholder="留空使用相对秒"></label>
+</div>
+<p id="error" role="alert"></p><button class="primary" id="analyze">计算两个回看点</button>
+<p>想先看格式？<button id="example" class="link">下载 2048 Hz 模拟 CSV</button></p>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle"><div class="topline"><h2 id="helpTitle">用一段波形复查两个问题</h2><button class="close" aria-label="关闭">×</button></div>
+<p><b>两地有相似的变化吗？</b> 横轴是秒，纵轴是频率。较亮的区域表示该频段的波动更突出。选择「两台最相似」，试试归零和对齐。波形朝向相反也可能有关联。相关系数越接近 −1 或 +1，形状越相似。</p>
+<p><b>有没有只在一地突出的部分？</b> 选择「单台更突出」。看同一时刻、同一频率附近另一台有没有响应。切到「全部 32 秒」，还可以点选图上其他时刻。方向键每次移动约 16 毫秒，按住 Shift 则移动一秒。</p>
+<p><b>纯噪声也有最高点。</b> 将输入换成「对照」，两个候选依旧存在。两项排名只搜索中央 8 秒，不能据此计算误报率或剔除信号。记录只含数值和备注，重看需要保留输入文件。</p>
+<p><b>需要神经网络曲线？</b> 用文件夹中的 <code>model/README.md</code> 处理 96 秒双台 CSV，再打开生成的 JSON。它包含最后 32 秒波形。网页读取其中的模型分数，重新计算时频图与两种基础排名。</p>
+</dialog>
+<noscript>请在启用 JavaScript 的浏览器中打开本页。</noscript>
+<script>/* Two-site contrast. The same FFT, background estimator and filters run in the CLI and browser. */
+var ReviewDSP=(()=>{
+'use strict';
+const RATE=1024,N=16384,HALF=8192,A=4096,B=12288,W=64,M=128;
+const K0=384,K1=6912,K=K1-K0;
+const TAU=Math.PI*2, d=n=>new Float64Array(n), table=new Map();
+function fft(re,im,inv=false){
+    const n=re.length;
+    let plan=table.get(n);
+    if(!plan){
+        if(n!==im.length || n&(n-1))throw Error('FFT length');
+        let rev=new Int32Array(n),cs=d(n/2),sn=d(n/2);
+        for(let i=1;i<n;i++)rev[i]=(rev[i>>1]>>1)|((i&1)*(n>>1));
+        for(let i=0;i<n/2;i++){cs[i]=Math.cos(TAU*i/n);sn[i]=Math.sin(TAU*i/n);}
+        plan={rev,cs,sn}; table.set(n,plan);
+    }
+    const {rev,cs,sn}=plan;
+    for(let i=0;i<n;i++){
+        let j=rev[i]; if(i>=j)continue;
+        let x=re[i],y=im[i]; re[i]=re[j];im[i]=im[j];re[j]=x;im[j]=y;
+    }
+    const sign=inv?1:-1;
+    for(let b=1;b<n;b*=2){
+        const step=n/(b*2);
+        for(let k=0;k<n;k+=b*2){
+            for(let i=k,h=0;i<k+b;i++,h+=step){
+                const j=i+b, co=cs[h], si=sn[h]*sign;
+                const vr=co*re[j]-si*im[j], vi=co*im[j]+si*re[j], ur=re[i],ui=im[i];
+                re[i]=ur+vr; im[i]=ui+vi; re[j]=ur-vr; im[j]=ui-vi;
+            }
+        }
+    }
+    // Both directions are unnormalised. All inverse sums below use this convention.
+}
+function posmax(a,start=0,stop=a.length){
+    let ix=start;
+    for(let i=start+1;i<stop;i++)if(a[i]>a[ix])ix=i;
+    return ix;
+}
+function windowPeak(a,i,w){
+    return a[posmax(a,Math.max(0,i-w),Math.min(a.length,i+w+1))];
+}
+function noise(x){
+    const L=2048, n=18, window=d(L), tmp=d(L),im=d(L), power=d(n*(L/2+1)), median=d(L/2+1);
+    let bias=1, norm=0;
+    for(let i=0;i<L;i++) {window[i]=.5-.5*Math.cos(TAU*i/L);norm+=window[i]**2;}
+    for(let i=1;i<=8;i++)bias+=1/(2*i+1)-1/(2*i);
+    for(let t=0;t<n;t++){
+        const start=(t<9?t:t+13)*RATE;
+        let mu=0;
+        for(let i=0;i<L;i++)mu+=x[i+start]; mu/=L;
+        for(let i=0;i<L;i++)tmp[i]=(x[i+start]-mu)*window[i];
+        im.fill(0); fft(tmp,im);
+        for(let i=0;i<=L/2;i++)power[i*n+t]=tmp[i]**2+im[i]**2;
+    }
+    for(let i=0;i<=L/2;i++){
+        const p=power.subarray(i*n,i*n+n); p.sort();
+        median[i]=(p[8]+p[9])/(norm*RATE*bias);
+    }
+    return median;
+}
+function check(x){
+    if(!x||x.length!==RATE*32)throw Error('需要两台各 32 秒的完整数据。');
+    let mx=0;
+    for(let i=0;i<x.length;i++){
+        if(!Number.isFinite(x[i]))throw Error('应变中有缺失值。请改选两台都在采集的连续 32 秒。');
+        mx=Math.max(mx,Math.abs(x[i]));
+    }
+    if(!(mx>1e-90 && mx<1e60))throw Error('这段没有可分析的波动，或数值超出范围。');
+}
+function whiten(x){
+    check(x);
+    const spec=noise(x), re=d(N), im=d(N), sd=d(K);
+    let mu=0, a=0;
+    for(let i=0;i<N;i++)mu+=x[HALF+i]; mu/=N;
+    for(let i=0;i<N;i++){
+        const t=Math.min(i,N-1-i)/RATE;
+        re[i]=(x[HALF+i]-mu)*(t>=1?1:.5-.5*Math.cos(t*Math.PI));
+    }
+    fft(re,im);
+    for(let k=K0;k<K1;k++){
+        let j=k>>3, r=(k&7)/8;
+        const p=spec[j]*(1-r)+spec[j+1]*r;
+        if(!(p>0))throw Error('外侧背景不足，无法估计噪声。请检查补零或缺数。');
+        sd[k-K0]=1/Math.sqrt(p);
+        const s=sd[k-K0]*.5/RATE; // sqrt(4 df) / fs
+        re[k]*=s; im[k]*=s;
+        a+=re[k]**2+im[k]**2;
+    }
+    re.fill(0,0,K0); im.fill(0,0,K0);re.fill(0,K1);im.fill(0,K1);
+    if(!Number.isFinite(a)||a<1e-6)throw Error('中心频带没有有效信号，请检查数据。');
+    const wr=re.slice(),wi=im.slice();
+    for(let k=K0;k<K1;k++){
+        let w=Math.min((k-K0)/128,(K1-k)/512,1);
+        w=(.5-.5*Math.cos(w*Math.PI))/Math.sqrt(K);
+        wr[k]*=w;wi[k]*=w;
+    }
+    fft(wr,wi,true);
+    return {re,im,sd,spec,white:wr};
+}
+const atoms=[];
+function wavelets(){
+    if(atoms.length)return atoms;
+    for(const q of [5,13,30]){
+        for(let i=0;i<21;i++){
+            const f=30*Math.pow(12,i/20), sigma=f/q;
+            const start=Math.max(K0,Math.floor((f-4*sigma)*16));
+            const stop=Math.min(K1,Math.ceil((f+4*sigma)*16));
+            let w=d(stop-start), n=0;
+            for(let k=start;k<stop;k++){
+                const u=(k/16-f)/sigma;
+                w[k-start]=Math.exp(-.5*u*u);n+=w[k-start]**2;
+            }
+            for(let j=0;j<w.length;j++)w[j]/=Math.sqrt(n);
+            atoms.push({q,f,start,w});
+        }
+    }
+    return atoms;
+}
+function gauss(s,atom,tmp,out){
+    const {r,i}=tmp,{start,w}=atom;
+    r.fill(0);i.fill(0);
+    for(let j=0;j<w.length;j++){
+        let k=start+j;
+        r[k]=s.re[k]*w[j]; i[k]=s.im[k]*w[j];
+    }
+    fft(r,i,true);
+    for(let j=A-64;j<B+64;j++)out[j]=Math.sqrt(r[j]**2+i[j]**2);
+}
+
+function contrast(streams) {
+  const tmp={r:d(N),i:d(N)},spec=[d(N),d(N)];
+  const rows=Array.from({length:2},()=>Array.from({length:M},()=>({score:-1})));
+  // Maximum over 63 Gaussian filters. Compare the peer inside ±24 samples.
+  for(const atom of wavelets()){
+    for(let m=0;m<2;m++)gauss(streams[m],atom,tmp,spec[m]);
+    for(let m=0;m<2;m++)for(let b=0;b<M;b++){
+      const start=A+b*W;
+      const peak=posmax(spec[m],start,start+W),raw=spec[m][peak];
+      const other=windowPeak(spec[1-m],peak,24);
+      const score=Math.sqrt(Math.max(0,raw*raw-Math.max(0,other*other-4)));
+      if(score>rows[m][b].score)rows[m][b]={
+        site:m===0?'H1':'L1',sec:8+peak/RATE,score,raw,other,hz:atom.f,q:atom.q
+      };
+    }
+  }
+  return rows;
+}
+function reviewContext(channels){
+    const fs=1024,n=32768,fmin=8,fmax=432,lo=fmin*32,hi=fmax*32;
+    const spec=[],white=[],cols=2048,bands=75;
+    for(const x of channels){
+        const med=noise(x),d=new Float64Array(n),e=new Float64Array(n);
+        let mu=0;for(const v of x)mu+=v/n;
+        for(let j=0;j<n;j++){
+            const t=Math.min(j,n-1-j)/fs;
+            d[j]=(x[j]-mu)*(t>=.5?1:.5-.5*Math.cos(Math.PI*2*t));
+        }
+        fft(d,e);
+        for(let k=lo;k<hi;k++){
+            const u=k>>4,t=(k%16)/16,p=med[u]*(1-t)+med[u+1]*t;
+            const s=p>0?Math.sqrt(4/32/p)/fs:0;
+            d[k]*=s;e[k]*=s;
+        }
+        const a=new Float64Array(n),b=new Float64Array(n);
+        const map=new Uint8Array(cols*bands);
+        for(let h=0;h<bands;h++){
+            const f=10*Math.pow(36,h/(bands-1)),sigma=f/8;
+            const start=Math.max(lo,Math.floor(32*(f-4*sigma)));
+            const end=Math.min(hi,Math.ceil(32*(f+4*sigma)));
+            let norm=0;a.fill(0);b.fill(0);
+            for(let k=start;k<end;k++){
+                const w=Math.exp(-.5*((k/32-f)/sigma)**2);
+                norm+=w*w; a[k]=w*d[k];b[k]=w*e[k];
+            }
+            fft(a,b,true);
+            for(let i=0;i<cols;i++){
+                let strongest=0;
+                for(let j=i*16;j<(i+1)*16;j++)strongest=Math.max(strongest,a[j]*a[j]+b[j]*b[j]);
+                map[h*cols+i]=Math.min(255,Math.round(24*Math.sqrt(strongest/norm)));
+            }
+        }
+        a.fill(0);b.fill(0);
+        for(let k=lo;k<hi;k++){
+            const t=Math.min((k-lo)/128,(hi-k)/1024,1),w=(.5-.5*Math.cos(Math.PI*t))/Math.sqrt(hi-lo);
+            a[k]=d[k]*w;b[k]=e[k]*w;
+        }
+        fft(a,b,true);
+        white.push(Float32Array.from(a));spec.push({cols,bands,map});
+    }
+    return {white,spec};
+}
+
+return {fft,noise,whiten,contrast,reviewContext};
+})();
+if(typeof module!=='undefined')module.exports=ReviewDSP;
+
+'use strict';
+const PairInput=(()=>{
+ const FS=1024,MAX=32*1024*1024;
+ const numeric=/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i;
+ function requireOK(ok,why){if(!ok)throw new Error(why);}
+ function assertData(x,n){
+   requireOK(x&&x.length===2,'需要 H1 和 L1 两列。');
+   for(const z of x){
+     requireOK(z.length===n,'两列必须是同一采样率的完整记录。');
+     let max=0,min=Infinity,hi=-Infinity,zeros=0;
+     for(const y of z){
+       requireOK(Number.isFinite(y),'两列都需要有限数值。');
+       max=Math.max(max,Math.abs(y));min=Math.min(min,y);hi=Math.max(hi,y);
+       zeros=y===0?zeros+1:0;
+       requireOK(zeros<Math.ceil(n/32/4),'连续 0 达到 0.25 秒，请检查缺数或补零。');
+     }
+     requireOK(max>1e-90&&max<1e60&&hi>min,'有一列恒定或量级不适合分析。');
+   }
+ }
+ function kaiser(step){
+   // Symmetric low-pass, 20 * step + 1 taps, beta 5, unity DC gain.
+   function i0(z){
+     let y=1,term=1;
+     for(let k=1;k<22;k++){term*=z*z/(4*k*k);y+=term;}
+     return y;
+   }
+   const n=10*step,coef=new Float64Array(2*n+1);
+   let norm=0;
+   for(let j=-n;j<=n;j++){
+     const t=Math.PI*j/step;
+     const v=(j?Math.sin(t)/t:1)*i0(5*Math.sqrt(1-(j/n)**2));
+     coef[j+n]=v;norm+=v;
+   }
+   return coef.map(x=>x/norm);
+ }
+ function down(raw,fs){
+   const step=fs/FS;
+   if(step===1)return Float64Array.from(raw);
+   const taps=kaiser(step),n=10*step,out=new Float64Array(32*FS);
+   for(let i=0;i<out.length;i++){
+     const center=i*step;
+     for(let j=Math.max(-n,-center);j<=Math.min(n,raw.length-1-center);j++)
+       out[i]+=raw[center+j]*taps[n+j];
+   }
+   return out;
+ }
+ function fromChannels(raw,fs,gps=null,model=null,kind='csv'){
+    requireOK([1024,2048,4096,8192,16384].includes(fs),'采样率须为 1024、2048、4096、8192 或 16384 Hz。');
+    requireOK(gps===null||Number.isFinite(gps)&&gps>=0&&gps<=1e10,'起点 GPS 秒无效。');
+    assertData(raw,32*fs);
+    return {raw,fs,x:raw.map(v=>down(v,fs)),gps,model,kind};
+ }
+ function csv(s,fs,gps=null){
+   const lines=s.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+   const hdr=lines[0].toUpperCase().split(',').map(x=>x.trim());
+   requireOK(hdr.length===2&&hdr.includes('H1')&&hdr.includes('L1'),'表头应为 H1,L1，两列同步值。请先移除时间列。');
+   requireOK([1024,2048,4096,8192,16384].includes(fs),'请选择源文件的采样率。');
+   requireOK(lines.length-1===32*fs,'读到 '+(lines.length-1)+' 行。'+fs+' Hz 数据需要 '+(32*fs)+' 行（32 秒）。请核对采样率。');
+   const raw=[new Float64Array(32*fs),new Float64Array(32*fs)];
+   for(let i=1;i<lines.length;i++){
+      const fields=lines[i].split(',');
+      requireOK(fields.length===2,'第 '+(i+1)+' 行需要两个数。');
+      for(let m=0;m<2;m++){
+        const t=fields[m].trim();
+        requireOK(t&&numeric.test(t)&&Number.isFinite(+t),'第 '+(i+1)+' 行有缺失值或非法数字。不要用 0 补齐。');
+        raw[hdr[m]==='H1'?0:1][i-1]=+t;
+      }
+   }
+   return fromChannels(raw,fs,gps);
+ }
+ function bundle(text){
+   const b=JSON.parse(text);
+   requireOK(b?.format==='pair-aframe-v1'&&b.rate===2048&&Array.isArray(b.channels)&&b.channels.length===2&&b.channels.every(Array.isArray),
+       '请选择由 model/aframe.py 导出的记录。复查摘要不包含原始波形。');
+   const m=b.model;
+   const list=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(i=>Number.isFinite(i)&&Math.abs(i)<1e6);
+   requireOK(m&&list(m.track,2048)&&list(m.shifts,11)&&list(m.scores,11)&&m.shifts.join(',')==='-204,-123,-41,-20,-10,0,10,20,41,123,204'
+      &&m.hash==='ee1d1b47d622b008ec4fce39476239876af175fbfe3c3526819ad976b9699d3e'
+      &&Number.isFinite(m.probeSec)&&m.probeSec>=7&&m.probeSec<=25,'模型曲线、版本标记或时间轴不完整。');
+   const data={track:m.track,probeSec:m.probeSec,shifts:m.shifts,scores:m.scores,hash:m.hash};
+   return fromChannels(b.channels,b.rate,b.gps,data,'aframe-record');
+ }
+ function encode(pair,start=0,end=pair.raw[0].length/pair.fs,withTime=false){
+   const n=pair.raw[0].length,a=Math.max(0,Math.ceil(pair.fs*start)),b=Math.min(n,Math.ceil(pair.fs*end));
+   requireOK(a<b&&b<=n,'导出的区间为空。');
+   const rows=[withTime?'seconds,H1,L1':'H1,L1'];
+   for(let i=a;i<b;i++)rows.push((withTime?i/pair.fs+',':'')+pair.raw[0][i]+','+pair.raw[1][i]);
+   return rows.join('\n')+'\n';
+ }
+ return {csv,bundle,fromChannels,encode,down,kaiser,MAX};
+})();
+if(typeof module!=='undefined')module.exports=PairInput;
+
+'use strict';
+// A delayed, inverted rising tone in two independent streams. No astrophysical template.
+const PairSample=(()=>{
+ function generator(seed){
+   let a=seed>>>0;
+   function rand(){
+     a=(a+0x6D2B79F5)>>>0;let t=a;
+     t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61);
+     return ((t^t>>>14)>>>0)/4294967296;
+   }
+   return ()=>Math.sqrt(-2*Math.log(1-rand()))*Math.cos(2*Math.PI*rand());
+ }
+ function sample({seed=617,mode='mix',fs=2048,seconds=32}={}){
+   if(!['mix','quiet','pair','single'].includes(mode)||![1024,2048,4096,8192,16384].includes(fs)||![32,96].includes(seconds)
+        ||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error('请检查模拟参数。');
+   if(seconds===96&&fs!==2048)throw Error('96 秒示例固定为 2048 Hz。');
+   const noise=generator(seed),raw=[new Float64Array(fs*seconds),new Float64Array(fs*seconds)];
+   const delay=7/1024,ta=16.375,tb=13.625,scale=1e-21,tau=2*Math.PI;
+   function chirp(t){
+     return 3.8*Math.exp(-.5*(t/.058)**2)*Math.sin(tau*(150*t+335*t*t));
+   }
+   for(let i=0;i<fs*seconds;i++){
+     const t=i/fs-(seconds-32);
+     let a=noise(),b=noise();
+     if(mode==='mix'||mode==='pair'){
+       a+=chirp(t-ta);
+       b-=.9*chirp(t-ta+delay);
+     }
+     if(mode==='mix'||mode==='single'){
+       b+=9*Math.exp(-.5*((t-tb)/.023)**2)*Math.sin(tau*86*(t-tb));
+       a+=4*Math.exp(-.5*((t-27.25)/.18)**2)*Math.sin(tau*18*(t-27.25));
+     }
+     raw[0][i]=scale*a;raw[1][i]=scale*b;
+   }
+   return {raw,fs};
+ }
+ return {sample};
+})();
+if(typeof module!=='undefined')module.exports=PairSample;
+
+'use strict';
+const StationReview = (function (input,dsp,sim) {
+ const fs=1024, half=82, maxLag=10;
+ const positions=Array.from({length:2*maxLag+1},(_,k)=>k-maxLag);
+ const finite=(v,n)=>{if(!Number.isFinite(v))throw Error(n+' 不是有限数值。');return v;};
+ const hi=a=>a.reduce((x,y)=>x.score>=y.score?x:y);
+ function source(text,options={}){
+   if(typeof text!=='string'||text.length>input.MAX)throw Error('文件需为 32 MiB 以内的文本。');
+   const s=text.replace(/^\uFEFF/,'').trim();
+   if(s.startsWith('{')){
+      if(options.gps!=null||options.rate!=null)throw Error('模型记录自带采样率与起点，请移除外部设置。');
+      return input.bundle(s);
+   }
+   return input.csv(s,options.rate,options.gps);
+ }
+ function example(opts={}){
+   const sample=sim.sample(opts);
+   if(sample.raw[0].length!==32*sample.fs)throw Error('复查页只显示 32 秒的示例。');
+   return input.fromChannels(sample.raw,sample.fs,null,null,'synthetic-'+(opts.mode||'mix'));
+ }
+ // Positive lag means that the L1 trace must be moved right to agree with H1.
+ function correlation(white,j,lag){
+   const [h,l]=white;
+   let a=0,b=0,ab=0,aa=0,bb=0;
+   for(let k=j-half;k<j+half;k++){
+     const x=h[k],y=l[k-lag];
+     a+=x;b+=y;ab+=x*y;aa+=x*x;bb+=y*y;
+   }
+   const n=half*2,den=(aa-a*a/n)*(bb-b*b/n);
+   return den>1e-20?Math.max(-1,Math.min(1,(ab-a*b/n)/Math.sqrt(den))):0;
+ }
+ function probe(white,j) {
+   const curve=positions.map(lag=>{
+     const r=correlation(white,j,lag);
+     return {lag,ms:1000*lag/fs,r,score:Math.abs(r)};
+   });
+   const best=hi(curve);
+   return {sec:j/fs,...best,curve};
+ }
+ function scan(pair){
+   const streams=pair.x.map(dsp.whiten);
+   const cells=dsp.contrast(streams);
+   const warnings=hi(cells.flat());
+   const {white,spec}=dsp.reviewContext(pair.x);
+   // 12 s inclusive through 20 s exclusive. Use the same 32 s traces as the detail view.
+   const common=[];
+   for(let j=12*fs;j<20*fs;j+=4){
+     const best=probe(white,j);
+     common.push({sec:best.sec,lag:best.lag,ms:best.ms,r:best.r,score:best.score});
+   }
+   const best=hi(common);
+   const raw=[0,1].map(m=>{
+     let peak={score:-1};
+     for(let j=12*fs;j<20*fs;j++)if(Math.abs(white[m][j])>peak.score)
+       peak={site:m?'L1':'H1',sec:j/fs,score:Math.abs(white[m][j])};
+     return peak;
+   });
+   const model=pair.model?{
+     hash:pair.model.hash,mean193:Math.max(...pair.model.track),
+     peakSec:8+pair.model.track.indexOf(Math.max(...pair.model.track))/128,
+     probeSec:pair.model.probeSec,
+     shifts:pair.model.shifts.map((d,k)=>({samples:d,ms:d*1000/2048,score:pair.model.scores[k]}))
+   }:null;
+   for(const v of [warnings.score,best.score,raw[0].score,raw[1].score])finite(v,'峰值');
+   return {pair,cells,white,spec,common,summary:{paired:best,contrast:warnings,amplitude:hi(raw),model}};
+ }
+ function focus(result,sec,lag=null){
+   finite(sec,'当前秒数');
+   if(sec<.125||sec>31.875)throw Error('中心时刻应在 0.125 到 31.875 秒之间。');
+   const j=Math.round(sec*fs);
+   const p=probe(result.white,j);
+   const selected=lag==null?p.lag:lag;
+   if(!Number.isInteger(selected)||Math.abs(selected)>40)throw Error('平移范围为 −40 到 40 个采样点。');
+   const r=correlation(result.white,j,selected);
+   return {sec:j/fs,start:(j-128)/fs,end:(j+128)/fs,lag:selected,ms:1000*selected/fs,
+     r,zero:correlation(result.white,j,0),best:p};
+ }
+ function report(result,view,note=''){
+   if(typeof note!=='string'||note.length>800)throw Error('备注最多 800 字。');
+   const {pair,summary}=result;
+   const stamp=v=>pair.gps==null?null:pair.gps+v;
+   return {format:'pair-review-v1',version:'0.1.0',
+     source:{kind:pair.kind,seconds:32,hz:pair.fs,gps:pair.gps},
+     settings:{rate:fs,window:[12,20],contrastHz:[24,432],correlationHz:[8,432],
+       lagSamples:[-10,10],windowSamples:2*half,stepSamples:4,
+       sign:'Positive means L1 shifted right, comparing H1[j] with L1[j-lag].'},
+     peaks:summary,
+     selection:{...view,startGPS:stamp(view.start),endGPS:stamp(view.end),note},
+     caution:'Rankings only. No false-alarm estimate, data-quality flags, veto or detection decision.'};
+ }
+ function clip(result,view){return input.encode(result.pair,view.start,view.end,true);}
+ return {source,example,scan,focus,report,clip,encode:input.encode,simulate:sim.sample,maxBytes:input.MAX};
+})(...(typeof module!=='undefined'?[require('./input.js'),require('./dsp.js'),require('./sample.js')]:[PairInput,ReviewDSP,PairSample]));
+if(typeof module!=='undefined')module.exports=StationReview;
+
+'use strict';
+const ReviewPlots=(()=>{
+ const mint='#79ebd3',amber='#ffbb7e',muted='#b0c9d5',violet='#dbbcff';
+ const mono='12px Consolas,monospace';
+ const stops=[[0,5,22,34],[1.15,9,31,46],[1.75,15,47,62],[2.4,29,77,88],[3.2,53,122,122],[4.3,96,184,166],[5.5,204,224,189],[7.1,255,244,195]];
+ const colors=Array.from({length:256},(_,k)=>{
+   const v=k/24;
+   const j=stops.findIndex(x=>x[0]>=v);
+   if(j<=0)return stops[j<0?stops.length-1:0].slice(1);
+   const a=stops[j-1],b=stops[j];
+   return a.slice(1).map((x,i)=>Math.round(x+(b[i+1]-x)*(v-a[0])/(b[0]-a[0])));
+ });
+ const cache=new WeakMap();
+ function raster(s,width){
+   // Pool to the target pixel width for small displays. Keep a narrow peak visible.
+   const n=Math.min(s.cols,width),t=cache.get(s);
+   if(t&&t.width===n)return t;
+   const cv=document.createElement('canvas');cv.width=n;cv.height=s.bands;
+   const c=cv.getContext('2d'),img=c.createImageData(n,s.bands);
+   for(let y=0;y<s.bands;y++)for(let x=0;x<n;x++){
+     let high=0,offset=(s.bands-1-y)*s.cols;
+     for(let j=Math.floor(x*s.cols/n);j<Math.floor((x+1)*s.cols/n);j++)high=Math.max(high,s.map[offset+j]);
+     const i=(y*n+x)*4,col=colors[high];
+     img.data[i]=col[0];img.data[i+1]=col[1];img.data[i+2]=col[2];img.data[i+3]=255;
+   }
+   c.putImageData(img,0,0);cache.set(s,cv);return cv;
+ }
+ function prepare(canvas){
+   const w=canvas.clientWidth,h=canvas.clientHeight,scale=Math.min(window.devicePixelRatio||1,2);
+   canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+   const c=canvas.getContext('2d');c.scale(scale,scale);c.font=mono;c.textBaseline='middle';
+   return {w,h,c,scale};
+ }
+ function line(c,x,y,u,v,col,width=1){
+   c.beginPath();c.strokeStyle=col;c.lineWidth=width;c.moveTo(x,y);c.lineTo(u,v);c.stroke();
+ }
+ function label(c,text,x,y,col=muted,align='left'){
+   c.fillStyle=col;c.textAlign=align;c.fillText(text,x,y);
+ }
+ function bounds(canvas,full){
+   const w=canvas.clientWidth;return {x0:36,x1:w-13,t0:full?0:12,span:full?32:8};
+ }
+ function timeAt(canvas,clientX,full){
+   const {x0,x1,t0,span}=bounds(canvas,full);
+   const x=clientX-canvas.getBoundingClientRect().left;
+   return t0+Math.max(0,Math.min(1,(x-x0)/(x1-x0)))*span;
+ }
+ function map(canvas,result,focus,full){
+   const {w,h,c,scale}=prepare(canvas),{x0,x1,t0,span}=bounds(canvas,full);
+   const width=x1-x0,y0=24,bottom=h-22,gap=9,bh=(bottom-y0-gap)/2;
+   const x=t=>x0+(t-t0)/span*width;
+   const {paired,contrast,model}=result.summary;
+   const n=w>460?8:4;
+   for(let m=0;m<2;m++){
+     const y=y0+(bh+gap)*m;
+     const source=raster(result.spec[m],Math.ceil(width*scale*32/span));
+     c.drawImage(source,source.width*t0/32,0,source.width*span/32,source.height,x0,y,width,bh);
+     label(c,m?'L1':'H1',0,y+bh/2,m?amber:mint);
+     label(c,'360',30,y+5,muted,'right');label(c,'10',30,y+bh-6,muted,'right');
+     for(let k=0;k<=n;k++)line(c,x(t0+span*k/n),y,x(t0+span*k/n),y+bh,'#b2d5e02a');
+     if(full){
+       line(c,x(12),y,x(12),y+bh,'#d4fbff80');
+       line(c,x(20),y,x(20),y+bh,'#d4fbff80');
+     }
+   }
+   label(c,'Hz',2,10);
+   for(let k=0;k<=n;k++){
+     const t=t0+span*k/n;
+     label(c,k===n?t+'s':String(t),x(t),h-7,muted,'center');
+   }
+   const marks=[[paired.sec,mint,'双'],[contrast.sec,amber,'单']];
+   if(model)marks.push([model.peakSec,violet,'模']);
+   const cx=x(focus.sec),box=Math.max(x0+29,Math.min(x1-29,cx));
+   for(const [sec,color,name] of marks){
+      if(sec<t0||sec>t0+span)continue;
+      const col=x(sec);
+      c.setLineDash([3,4]);line(c,col,y0,col,bottom,color,1.25);c.setLineDash([]);
+      if(Math.abs(col-box)>39)label(c,name,col,11,color,'center');
+   }
+   c.fillStyle='#e6fff31e';c.fillRect(Math.max(x0,x(focus.start)),y0,Math.min(x1,x(focus.end))-Math.max(x0,x(focus.start)),bottom-y0);
+   line(c,cx,y0,cx,bottom,'#f7ffff',1.5);
+   c.fillStyle='#e1f6f1';c.beginPath();c.roundRect(box-29,0,58,20,5);c.fill();
+   label(c,focus.sec.toFixed(3)+'s',box,10,'#123642','center');
+ }
+ function trace(canvas,result,focus){
+   const {w,h,c}=prepare(canvas),middle=Math.round(focus.sec*1024);
+   const channels=[0,1].map(m=>result.white[m].slice(middle-82-(m?focus.lag:0),middle+82-(m?focus.lag:0)));
+   const max=Math.max(1,...channels.flatMap(z=>Array.from(z,Math.abs)));
+   for(let j=0;j<9;j++)line(c,w*j/8,3,w*j/8,h-3,'#36566177');
+   line(c,0,h/2,w,h/2,'#5a7380');
+   for(let m=0;m<2;m++){
+     c.strokeStyle=m?amber:mint;c.lineWidth=w<480?1.3:1.65;c.beginPath();
+     channels[m].forEach((z,i)=>{
+       const x=i*w/(2*82-1),y=h/2-z*(h/2-5)/max;
+       if(!i)c.moveTo(x,y);else c.lineTo(x,y);
+     });
+     c.stroke();
+   }
+ }
+ function curve(canvas,model){
+   const {w,h,c}=prepare(canvas),values=model.shifts.map(k=>k.score),min=Math.min(...values),max=Math.max(...values);
+   const x=k=>48+(w-65)*(k.ms+100)/200,y=k=>14+(h-43)*(max-k.score)/Math.max(.01,max-min);
+   for(const v of [-100,-50,0,50,100]){
+     const a=x({ms:v});line(c,a,12,a,h-27,'#d7e6e6');label(c,''+v,a,h-10,'#446271','center');
+   }
+   for(const v of [max,min])label(c,v.toFixed(2),42,y({score:v}),'#446271','right');
+   let prev;
+   for(const k of model.shifts){
+     if(prev)line(c,x(prev),y(prev),x(k),y(k),'#8761ad',1.8);
+     c.fillStyle=k.samples===0?'#bb5618':'#734e99';c.beginPath();c.arc(x(k),y(k),3.3,0,Math.PI*2);c.fill();prev=k;
+   }
+ }
+ return {map,trace,timeAt,curve};
+})();
+
+'use strict';
+const engine=StationReview,plots=ReviewPlots,el=id=>document.getElementById(id);
+let data,point,full=false,chosen='both',active='mix',external=null,loading=false;
+const set=(name,text)=>el(name).textContent=text,round=x=>x.toFixed(3);
+const press=(id,yes)=>el(id).setAttribute('aria-pressed',String(yes));
+function status(message,bad=false){set('saved',message);el('saved').classList.toggle('error',bad);}
+function paint(){
+  if(!data||!point)return;
+  plots.map(el('map'),data,point,full);
+  plots.trace(el('trace'),data,point);
+  if(data.summary.model)plots.curve(el('curve'),data.summary.model);
+}
+function update(){
+  const {pair,summary:{paired,contrast,model}}=data;
+  const v=point;
+  press('tight',!full);press('full',full);
+  press('both',chosen==='both');press('one',chosen==='one');press('modelPeak',chosen==='modelPeak');
+  el('second').value=String(v.sec);el('delay').value=v.lag;
+  set('delayMs',(v.ms>0?'+':'')+v.ms.toFixed(2)+' ms');
+  set('readout','相关系数 '+round(v.r));
+  const shape=v.r<-.5?'两条线的起伏方向相反。':v.r>.5?'两条线的起伏方向相同。':'比较两条线的起伏形状。';
+  set('hint',shape+' 不平移时为 '+round(v.zero)+'。对齐会在 ±9.77 毫秒内寻找绝对相关最高的位置。');
+  set('tp',round(paired.sec)+' s');
+  set('tw',round(contrast.sec)+' s');
+  set('bothText','平移 '+paired.ms.toFixed(2)+' ms 后，相关系数 '+round(paired.r));
+  set('oneText',contrast.site+' · 约 '+Math.round(contrast.hz)+' Hz　两地强度 '+contrast.raw.toFixed(1)+' / '+contrast.other.toFixed(1));
+  set('clock',pair.gps==null?'截取 '+round(v.start)+' – '+round(v.end)+' 秒':'中心 GPS '+(pair.gps+v.sec).toFixed(6));
+  el('map').setAttribute('aria-valuenow',v.sec);
+  el('map').setAttribute('aria-valuetext',round(v.sec)+' 秒');
+  el('map').setAttribute('aria-valuemin',full?.125:12);
+  el('map').setAttribute('aria-valuemax',full?31.875:20);
+  const desc=chosen==='one'?'先比同一频带。第一项是突出的一台，第二项是另一台在附近的最大响应。':
+    chosen==='both'?'试试「归零」再「对齐」。波形的方向相反时，相关系数接近 −1 也值得看。':
+    chosen==='modelPeak'?'此时刻来自 193 窗平均。下方曲线另选附近一窗，观察移动 L1 对分数的影响。':
+    '当前时刻由你选定。图上方是高频，下方是低频。亮点越明显，该频段的响应越突出。';
+  set('why',active==='quiet'?'这段只有独立噪声，两种方法仍能各找到一个峰。排名本身不能证明有信号。':desc);
+  el('modelPeak').hidden=el('modelbox').hidden=!model;
+  if(model){
+    set('tm',round(model.peakSec)+' s');set('modelText','193 窗平均 '+model.mean193.toFixed(3)+' · 搜索 8 至 24 秒');
+    set('explainModel','导入的记录中，193 个相邻窗口的平均峰值为 '+model.mean193.toFixed(3)+'。单看 '+round(model.probeSec)+' 秒附近一窗，原得分 '+model.shifts[5].score.toFixed(3)+'，额外推迟 L1 约 20 毫秒后为 '+model.shifts[8].score.toFixed(3)+'。这些是原始分数，不代表发现概率。');
+    set('curveLabel','单窗分数随 L1 额外时移（毫秒）变化 · 11 次推理');
+  }
+  set('meta',pair.fs+' Hz 输入　/　1024 Hz 分析　/　'+(pair.model?'含外部模型记录':'基础复查'));
+  paint();
+}
+function jump(sec,button='',lag=null){
+  point=engine.focus(data,sec,lag);
+  if(point.sec<12||point.sec>20)full=true;
+  chosen=button;update();
+}
+function jumpFrom(k){
+  const s=data.summary;
+  jump(k==='both'?s.paired.sec:k==='one'?s.contrast.sec:s.model.peakSec,k);
+}
+function move(seconds){
+  const [low,high]=full?[.125,31.875]:[12,20];
+  jump(Math.max(low,Math.min(high,seconds)),'',0);
+}
+function download(name,text,type){
+  const url=URL.createObjectURL(new Blob([text],{type}));
+  const a=document.createElement('a');a.href=url;a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+async function change(mode,reader){
+  if(loading)return;
+  loading=true;
+  el('busy').hidden=false;el('analyze').disabled=el('source').disabled=true;
+  el('workspace').inert=true;
+  set('error','');set('analyze','正在计算…');
+  try{
+    await new Promise(resolve=>setTimeout(resolve,35));
+    const pair=await reader(),next=engine.scan(pair);
+    if(mode==='file'){
+      external=next;
+      if(!el('source').querySelector('[value="file"]'))el('source').add(new Option('我的文件','file'));
+      el('source').querySelector('[value="file"]').textContent=pair.model?'我的文件 · Aframe 记录':'我的文件 · 双台 CSV';
+    }
+    activate(mode,next);
+  }catch(e){
+    el('source').value=active;
+    if(el('load').open)set('error',e.message);
+    else status(e.message,true);
+  }finally{
+    el('busy').hidden=true;
+    el('workspace').inert=false;
+    el('analyze').disabled=el('source').disabled=false;
+    set('analyze','计算两个回看点');
+    loading=false;
+  }
+}
+function activate(mode,next){
+  data=next;full=false;active=mode;
+  el('source').value=mode;
+  if(el('load').open)el('load').close();
+  el('note').value='';
+  set('lead',mode==='quiet'?'两台都只有独立噪声，为什么仍然有两个回看点？':
+     mode==='file'?'已载入双台数据。选回看点，核对原始波形和两台的相对时刻。':
+     '从 32 秒里找出值得重看的瞬间。选一个时间点，再平移第二台的波形。');
+  status('记录含备注和数值。CSV 保留原始的 0.25 秒。');jumpFrom('both');
+}
+const notes=new Map();
+function swap(mode){
+  notes.set(active,el('note').value);
+  const restore=()=>{el('note').value=notes.get(active)||'';};
+  if(mode==='file'&&external){activate(mode,external);restore();}
+  else change(mode,()=>engine.example({mode})).then(restore);
+}
+el('source').onchange=e=>swap(e.target.value);
+el('open').onclick=()=>{set('error','');el('load').showModal();};
+el('info').onclick=()=>el('help').showModal();
+document.querySelectorAll('.close').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+el('data').onchange=()=>{
+  const name=el('data').files[0]?.name||'';
+  el('csvSettings').hidden=/\.json$/i.test(name);set('error','');
+};
+el('analyze').onclick=()=>{
+  const file=el('data').files[0];
+  if(!file)return set('error','请先选择一个文件。');
+  if(file.size>engine.maxBytes)return set('error','文件超过 32 MiB，请先截取需要的 32 秒。');
+  const gps=el('gps').value.trim(),rate=Number(el('hz').value);
+  if(!el('csvSettings').hidden&&(!el('gps').validity.valid||gps&&!Number.isFinite(+gps)))return set('error','请检查 GPS 秒。');
+  if(active==='file'&&el('note').value&&!confirm('打开新文件会清除当前文件的备注。继续吗？'))return;
+  const previous=active;
+  change('file',async()=>{
+    const s=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    if(!/\.json$/i.test(file.name)&&s.trim().startsWith('{'))throw Error('模型记录请使用 .json 后缀。');
+    const pair=engine.source(s,/\.json$/i.test(file.name)?{}:{gps:gps?+gps:null,rate});
+    notes.set(previous,el('note').value);notes.delete('file');
+    return pair;
+  });
+};
+el('example').onclick=()=>download('example-2048.csv',engine.encode(engine.example()),'text/csv');
+for(const id of ['both','one','modelPeak'])el(id).onclick=()=>jumpFrom(id);
+el('full').onclick=()=>{full=true;update();};
+el('tight').onclick=()=>{full=false;if(point.sec<12||point.sec>20)jumpFrom('both');else update();};
+el('map').onclick=e=>move(plots.timeAt(e.currentTarget,e.clientX,full));
+el('map').onkeydown=e=>{
+  if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  const delta=(e.shiftKey?1:1/64)*(['ArrowRight','ArrowUp'].includes(e.key)?1:-1);
+  move(e.key==='Home'?0:e.key==='End'?32:point.sec+delta);
+};
+el('delay').oninput=e=>jump(point.sec,chosen,Number(e.target.value));
+el('reset').onclick=()=>jump(point.sec,chosen,0);
+el('align').onclick=()=>jump(point.sec,chosen);
+el('seek').onclick=()=>{
+  try{jump(el('second').valueAsNumber,'',0);status('已定位到 '+round(point.sec)+' 秒。');}
+  catch(e){status(e.message,true);}
+};
+el('second').onkeydown=e=>{if(e.key==='Enter')el('seek').click();};
+el('json').onclick=()=>{
+  const payload=engine.report(data,point,el('note').value);
+  download('review-'+round(point.sec)+'.json',JSON.stringify(payload,null,2)+'\n','application/json');
+  status('已请求下载记录。重看波形时请保留原文件。');
+};
+el('clip').onclick=()=>{
+  download('raw-'+round(point.sec)+'.csv',engine.clip(data,point),'text/csv');
+  status('已请求下载两列原始值和相对秒。未对波形做平移。');
+};
+new ResizeObserver(()=>paint()).observe(el('map'));
+change('mix',()=>engine.example());
+</script>
+</body></html>

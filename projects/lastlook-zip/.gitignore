@@ -1,0 +1,20 @@
+# Track sources, authored fixtures and documentation only.
+/*
+!/.gitattributes
+!/.gitignore
+!/LICENSE
+!/README.md
+!/README.zh-CN.md
+!/SKILL.md
+!/archive.py
+!/fixtures.py
+!/index.html
+!/lastlook.py
+!/review.html.in
+!/test_lastlook.py
+!/agents/
+/agents/*
+!/agents/openai.yaml
+!/docs/
+/docs/*
+!/docs/workflow.png

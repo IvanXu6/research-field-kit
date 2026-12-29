@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>留哪份 · Markdown 副本核对</title>
+<style>/* APP_CSS */</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+<symbol id="sheet" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 13h6M9 17h4"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 17V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v2M5 20H3l3-9h16l-3 9z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/></symbol>
+<symbol id="fork" viewBox="0 0 24 24"><path d="M12 20v-6Q12 7 4 7m8 7q0-7 8-7M7 4 4 7l3 3M17 4l3 3-3 3"/></symbol>
+<symbol id="diff" viewBox="0 0 24 24"><path d="M4 6h6m4 0h6M4 12h4m4 0h8M4 18h6m4 0h6"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 6 8 11 8-5 8-11V5zM8.5 11l2.5 2.5 5-5"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+</svg>
+<header>
+ <div class="bar">
+  <div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="23" height="28" rx="3" fill="#ec9069" transform="rotate(-12 15 21)"/><rect x="12" y="3" width="24" height="30" rx="3" fill="#155854" stroke="#fafaf7" stroke-width="2"/><path d="M18 12h12M18 17h8M18 23l3 3 7-7" stroke="white" fill="none" stroke-width="1.9" stroke-linecap="round"/></svg>留哪份</div>
+  <div class="tagline"><a href="repair.html" target="_blank" rel="noopener">直接补图 ↗</a></div>
+  <div class="actions">
+    <button class="plain" id="about" aria-label="说明与限制"><svg class="ico"><use href="#info"/></svg><span class="wide">使用说明</span></button>
+    <button class="outline" id="report" aria-label="查看核对单"><svg class="ico"><use href="#list"/></svg>核对单<span id="count">0</span></button>
+    <button class="primary" id="open"><svg class="ico"><use href="#folder"/></svg>打开<span class="wide">文件夹</span></button>
+  </div>
+ </div>
+</header>
+<main>
+ <div id="notice" hidden></div>
+ <nav aria-label="候选组">
+  <div class="navhead"><div class="kicker" id="library"></div><div class="navrow"><h2>笔记分组</h2><span id="progress"></span></div></div>
+  <input type="search" hidden id="find" aria-label="按路径筛选" placeholder="按路径筛选"><div id="groups"></div>
+  <div class="navfoot"><button id="manual" class="plain"><svg class="ico"><use href="#plus"/></svg>手选笔记比较</button><button id="tryPhoto" class="plain" hidden>附件对照</button><button id="restore" class="plain" hidden>返回样例</button></div>
+ </nav>
+ <section class="workspace" id="work" aria-label="核对详情"></section>
+</main>
+<footer><span><svg class="ico"><use href="#shield"/></svg>本机只读 · 不上传，不改文件</span><span>刷新页面后，勾选和核对单会清空。</span></footer>
+<dialog id="modal" aria-labelledby="heading"><div class="dialogHead"><h2 id="heading"></h2><button class="plain" aria-label="关闭" id="dismiss"><svg class="ico"><use href="#close"/></svg></button></div><div id="body"></div></dialog>
+<input hidden type="file" id="directory" webkitdirectory multiple>
+<input hidden type="file" id="files" accept=".md" multiple>
+<div id="toast" role="status" hidden></div>
+<script>
+/* ENGINE_JS */
+const demo=(/* SAMPLE_JSON */[]).map(row=>({...row,mtime:Date.parse(row.mtime)}));
+const photoCase=/* PHOTO_CASE */{};
+photoCase.mtime=Date.parse(photoCase.mtime);
+/* UI_JS */
+</script>
+</body>
+</html>

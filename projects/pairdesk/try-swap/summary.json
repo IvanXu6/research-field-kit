@@ -1,0 +1,14 @@
+{
+  "version": "0.1.0",
+  "mode": "swap",
+  "dataset_sha256": "88e1c52d5011b0e503f3c1e8d36e14be5f91fdc1c0e8a38546da52777557d952",
+  "counts": {
+    "flip": 2,
+    "steady": 2,
+    "one_tie": 1,
+    "both_tie": 1,
+    "missing": 1
+  },
+  "groups": 2,
+  "cases": 7
+}

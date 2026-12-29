@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>对一下 · 两张照片，核对位置</title>
+<link rel="stylesheet" href="app/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' fill='%23243830' rx='6'/%3E%3Cpath d='M5 10h19l-5-5M25 20H6l5 5' fill='none' stroke='%23e0fd83' stroke-width='3'/%3E%3C/svg%3E">
+<script defer src="app/core.js"></script>
+<script defer src="app/work.js"></script>
+<script defer src="app/fixtures.js"></script>
+<script defer src="app/board.js"></script>
+<script defer src="app/main.js"></script>
+<script defer src="app/upload.js"></script>
+<script defer src="app/report.js"></script>
+<script defer src="app/projects.js"></script>
+</head>
+<body>
+<header><div class="bar shell">
+ <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#203f32"/><path d="M7 13h21l-6-6m7 16H8l6 6" stroke="#dcfc82" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>对一下</div>
+ <span class="tagline">样品换位核对</span>
+ <nav>
+ <button aria-label="怎么拍" id="help" class="plain" data-icon="help">怎么拍</button>
+ <button id="openWork" aria-label="打开工作单" data-icon="file">打开工作单</button>
+ <input id="inputWork" type="file" accept=".json,application/json" hidden>
+ <button aria-label="保存记录" id="save" data-icon="down" disabled>保存记录</button>
+ <button id="new" class="primary" data-icon="plus">用我的照片</button>
+ </nav>
+</div></header>
+<main class="shell">
+ <div id="rounds" hidden>
+    <button id="rename" class="textbutton">给工作单命名</button>
+    <div id="timeline"></div>
+    <button id="again" data-icon="plus">再核一张</button>
+ </div>
+ <div id="loading" role="status">正在读取本地示例…</div>
+ <section id="workspace" class="review-grid" hidden>
+   <div class="title">
+    <div class="heading"><h1 id="title"></h1><span id="source"></span></div>
+    <p id="description"></p>
+   </div>
+   <div class="scope">
+    <button id="align" data-icon="corners">调整取样点</button>
+    <div id="switch" class="switch" aria-label="核对方式">
+       <button data-mode="flat">纯色</button><button data-mode="pattern">颜色与纹理</button>
+    </div>
+   </div>
+   <div class="work">
+     <div class="views">
+       <div class="view" id="side0"></div><div class="view" id="side1"></div>
+     </div>
+     <div class="under"><span id="hint"></span><button class="textbutton" id="toggleMarks" data-icon="eye">隐藏标记</button></div>
+   </div>
+   <aside id="verdict" class="detail" aria-live="polite"></aside>
+   <div class="actions">
+     <div class="caption"><h2>换个例子</h2><span id="credit"></span></div>
+     <div class="picks" id="picks"></div>
+   </div>
+ </section>
+ <section id="further" hidden>
+   <details id="order"><summary>如果只能翻看一张背签，先查哪一张？</summary><div id="condition"></div></details>
+   <details id="why"><summary>查看取样读数和不同方法的意见</summary><div id="methods"></div></details>
+   <details id="proof"><summary>什么时候需要重拍？</summary>
+    <div class="explain">
+     <article><h3>确认点在同一面</h3><p>点编号，在原图中切换参照和待核。取样框碰到边缘、阴影或反光时，请先调整。两图物件数量不同，请先清点。</p></article>
+     <article><h3>先恢复灯的位置</h3><p>表面有纹理时，侧光会把凹凸处变成阴影。尽量还原光线、角度和曝光，再按「再核一张」保留上次记录。</p></article>
+     <article><h3>选单独的证据</h3><p>同色同纹的两件物品可以留下相同的照片。背签、批号、边缘缺口都能提供额外线索。没有提示时也值得查一眼。</p></article>
+    </div></details>
+ </section>
+ <footer><span>仅在本机处理。关页前请下载工作单，含照片。</span><span>对一下　/　PairCheck 1.0.2</span></footer>
+</main>
+<dialog id="pop"></dialog>
+<dialog id="lens"></dialog>
+<dialog id="setup"></dialog>
+<div id="notice" role="status" hidden></div>
+<noscript>请用支持 JavaScript 的浏览器打开本页。</noscript>
+</body></html>

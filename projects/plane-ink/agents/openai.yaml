@@ -1,0 +1,4 @@
+interface:
+  display_name: "隔空画"
+  short_description: "把正面图的标记带到斜拍图，核对后保存坐标和标注图"
+  default_prompt: "用 $plane-ink 对齐这两张指示牌照片，把指定位置标在第二张上，给我可修正的双图页面。"

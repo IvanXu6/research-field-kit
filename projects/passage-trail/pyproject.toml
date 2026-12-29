@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passage-trail"
+version = "0.1.0"
+description = "Revisit the exact lines behind a claim in a small, local Markdown library."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+keywords = ["evidence", "markdown", "retrieval", "mcp"]
+
+[project.optional-dependencies]
+mcp = ["mcp==2.4.1"]
+
+[project.scripts]
+passage-trail = "passage_trail.cli:main"
+
+[tool.setuptools]
+packages = ["passage_trail"]

@@ -1,0 +1,1 @@
+window.pairedExample="input,group,truth,before,show_before,after,show_after\ngate-west,route,left,left,0,left,1\ngate-east,route,right,right,1,right,1\nstation,route,right,right,0,right,1\nplatform,route,left,right,0,right,1\nparcel,locker,B,A,1,B,1\nreturn,locker,C,C,1,B,0\ncourier,locker,A,A,1,A,1\nreceipt,locker,D,D,0,D,1\n";

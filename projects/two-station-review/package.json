@@ -1,0 +1,17 @@
+{
+  "name": "two-station-review",
+  "version": "0.1.0",
+  "description": "Review two synchronized sensor traces and export original data around a chosen time.",
+  "license": "MIT",
+  "main": "./src/review.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "two-station-review": "./bin/review.cjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node tests/run.cjs"
+  }
+}

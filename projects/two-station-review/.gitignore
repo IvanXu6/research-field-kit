@@ -1,0 +1,16 @@
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.DS_Store
+Thumbs.db
+*.zip
+local/
+*.hdf5
+*.pt
+*.csv
+pair-deps/
+record.json
+session.json

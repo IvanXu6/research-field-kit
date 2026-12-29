@@ -1,0 +1,93 @@
+{
+  "fictional": true,
+  "version": "0.1.0",
+  "when": "synthetic data",
+  "query": "camera color decision",
+  "seed": {
+    "id": "W000",
+    "title": "Which plate should the technician check?",
+    "doi": "",
+    "publication_year": null,
+    "is_retracted": null,
+    "cited_by_count": 0,
+    "type": "fixture"
+  },
+  "sizes": {
+    "search": 3,
+    "references": 3,
+    "citations": 1
+  },
+  "unresolved_references": [],
+  "lists": {
+    "search": [
+      {
+        "id": "W001",
+        "title": "Color recovery in a field camera",
+        "doi": "",
+        "publication_year": null,
+        "is_retracted": null,
+        "cited_by_count": 30,
+        "type": "fixture"
+      },
+      {
+        "id": "W002",
+        "title": "Chart readings on a rotating platform",
+        "doi": "",
+        "publication_year": null,
+        "is_retracted": null,
+        "cited_by_count": 16,
+        "type": "fixture"
+      },
+      {
+        "id": "W003",
+        "title": "Picking the correct lamp under changing lights",
+        "doi": "",
+        "publication_year": null,
+        "is_retracted": null,
+        "cited_by_count": 7,
+        "type": "fixture"
+      }
+    ],
+    "references": [
+      {
+        "id": "W001",
+        "title": "Color recovery in a field camera",
+        "doi": "",
+        "publication_year": null,
+        "is_retracted": null,
+        "cited_by_count": 30,
+        "type": "fixture"
+      },
+      {
+        "id": "W003",
+        "title": "Picking the correct lamp under changing lights",
+        "doi": "",
+        "publication_year": null,
+        "is_retracted": null,
+        "cited_by_count": 7,
+        "type": "fixture"
+      },
+      {
+        "id": "W005",
+        "title": "Color Recovery in a Field Camera!",
+        "doi": "",
+        "publication_year": null,
+        "is_retracted": null,
+        "cited_by_count": 12,
+        "type": "fixture"
+      }
+    ],
+    "citations": [
+      {
+        "id": "W004",
+        "title": "When a calibrated camera stabilizes a wrong decision",
+        "doi": "",
+        "publication_year": null,
+        "is_retracted": null,
+        "cited_by_count": 2,
+        "type": "fixture"
+      }
+    ]
+  },
+  "requests": []
+}

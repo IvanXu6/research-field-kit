@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; connect-src 'none'; img-src data: blob:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>这一勾 · 让名单替你说清需求</title>
+<style>/*SKIN*/</style></head>
+<body><div class="paper">
+<header class="bar">
+ <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="2" width="30" height="30" rx="9" fill="#254ddb"/><path d="M8 16l6.2 6.2 11.4-12" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="5.5" r="4.5" fill="#ffc650" stroke="#fbfbf8" stroke-width="1.8"/></svg><strong>这一勾</strong><span>把需求变成验收样例</span></div>
+ <nav><button type="button" data-act="examples" class="plain"><i data-ico="swap"></i>换个例子</button><button type="button" data-act="help" class="plain help" aria-label="怎么用"><i data-ico="help"></i><span>怎么用</span></button></nav>
+</header>
+<main>
+ <form id="edit" autocomplete="off" spellcheck="false">
+  <label for="sentence" class="quote">“</label><textarea aria-label="写一句关于勾选、翻页或导出的需求" id="sentence" maxlength="300" rows="1" placeholder="写一句名单需求，例如，换页以后刚勾选的人还在吗？"></textarea>
+  <button id="compare" class="solid compare" type="submit"><span class="long">找出分歧</span><span class="short">比较</span><i data-ico="arrow"></i></button>
+ </form>
+ <div class="under" id="under"><button id="origin" class="plain fine" data-act="origin"></button><button data-act="topics" id="fix" class="plain fine">换个动作<i data-ico="down"></i></button></div>
+ <div id="stage"></div>
+</main>
+<footer><span><i data-ico="lock"></i>只处理本机数据，不会发送消息</span><button data-act="policy" class="plain fine">支持哪些需求？</button></footer>
+</div>
+<div id="live" aria-live="polite" class="sr"></div>
+<div id="snack" role="status" hidden></div>
+<dialog id="modal" aria-labelledby="mTitle"><div class="modal-top"><h2 id="mTitle"></h2><button data-act="close" class="icon" aria-label="关闭"><i data-ico="x"></i></button></div><div id="mBody"></div><div id="message" role="status" hidden></div><div id="mFoot"></div></dialog>
+<noscript>请使用支持 JavaScript 的桌面浏览器打开这一勾。</noscript>
+<!--LIBS--></body></html>

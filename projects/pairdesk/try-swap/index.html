@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>翻一对 · 本地复查</title>
+<style>
+:root{--ink:#142f30;--muted:#506563;--line:#d5ded8;--paper:#fafbf7;--out:#eef1eb;--tint:#e1f3eb;--deep:#096954;--ember:#9c4220;--hot:#faeee5;--warm:#fff7eb;--serif:"Times New Roman",STSong,"Songti SC","SimSun",serif;font:15px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--out);font-synthesis:none}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--deep)}button,input,select,textarea,.btn{padding:9px 13px;border-radius:8px;border:1px solid #becdc7;background:#fff;max-width:100%}button,.btn,select{font-weight:600;cursor:pointer;line-height:1.5;font-size:14px}button:hover,.btn:hover{background:#f1f9f2;border-color:#598b7d}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #cf6b3f;outline-offset:2px}button.solid{color:#fff;background:var(--deep);border-color:var(--deep)}button.solid:hover{background:#074b3c}
+[hidden]{display:none!important}.wrap{width:min(1260px,94%);margin-inline:auto}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}
+header{background:var(--paper);border-bottom:1px solid var(--line)}header .wrap{min-height:73px;padding-block:12px}.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:21px;letter-spacing:.03em}.logo{height:36px;width:40px}header small{font-size:13px;font-weight:400;color:var(--muted);border-left:1px solid var(--line);padding-left:14px;letter-spacing:.01em}
+main{padding:34px 0 28px}.eyebrow{font:700 11px/1.6 "Segoe UI",sans-serif;letter-spacing:.17em;color:var(--deep);text-transform:uppercase}h1{font-size:clamp(26px,2.55vw,36px);font-weight:700;line-height:1.3;letter-spacing:-.035em;margin:3px 0 8px}p,.sub{font-size:14px;color:var(--muted)}.sub{line-height:1.65}#title{overflow-wrap:anywhere}#stat{font:20px var(--serif);letter-spacing:.02em}#stat b{font-size:36px;font-weight:400}.stage{display:grid;grid-template-columns:306px minmax(0,1fr);border:1px solid #ced8d2;border-radius:16px;overflow:hidden;margin-top:24px;background:#fff;box-shadow:0 4px 8px #233a3210}
+aside{background:var(--paper);min-width:0;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.filters{display:grid;gap:10px;padding:20px;border-bottom:1px solid var(--line)}.filters input,.filters select{min-width:0;width:100%;border-color:var(--line);background:#fff;padding:9px 11px;font-size:14px;font-weight:400}
+.filterrow{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters .tick{color:var(--muted);font-size:13px;cursor:pointer;display:flex;gap:6px;align-items:center}.tick input{width:16px;height:16px;margin:0}
+.micro,.micro button{font-size:12px;font-weight:500;color:var(--muted)}button.link{color:var(--deep);border:0;background:none;padding:2px 0;font-size:13px;cursor:pointer}button.link:hover{text-decoration:underline;text-underline-offset:3px}
+#cases{max-height:454px;overflow:auto;background:inherit;min-height:80px;scrollbar-width:thin}.entry{display:grid;gap:3px;width:100%;border:0;border-radius:0;text-align:left;background:none;border-bottom:1px solid #dfe5df;padding:14px 20px;box-shadow:inset 3px 0 0 transparent}.entry:focus-visible{outline-offset:-3px}.entry[aria-current=true]{box-shadow:inset 4px 0 0 var(--deep);background:var(--tint)}.entry .q{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.entry span{min-width:0}.entry caption,small{font-size:12px}.entry .sub{font-size:12px;line-height:1.35;overflow-wrap:anywhere}.tag{padding:3px 8px;border-radius:5px;color:var(--deep);background:var(--tint);font-size:12px;font-weight:600}.tag.hot{color:var(--ember);background:var(--hot)}.tag.gray{background:#edf0ec;color:#475c58}.entry .tag{padding:0;background:transparent}.navi{padding:12px 18px;margin-top:auto;border-top:1px solid var(--line)}
+article{min-width:0;padding:24px 30px 30px;overflow-wrap:anywhere}.nav{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}.nav button,.navi button{padding:5px 11px;font-size:13px}.nav .meter,.navi span{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+h2{font-size:clamp(18px,1.55vw,22px);line-height:1.42;font-weight:650;letter-spacing:-.02em;margin:8px 0 18px}h3{font-size:15px;margin:0 0 5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ans{border:1px solid #c9ded8;background:#f7fcf9;padding:15px 17px;border-radius:12px;min-width:0;border-top:3px solid #1b8773}.ans.other{border-color:#e8d9c3;background:#fffcf6;border-top:3px solid #c27739}.ans h3{color:#086553;font-size:13px;margin-bottom:8px}.ans.other h3{color:#98521c}.material,.quote,.proof{white-space:pre-wrap;overflow-wrap:anywhere}.material{font:18px/1.52 var(--serif)}.quote{font:15px/1.56 var(--serif);padding-top:10px;border-top:1px solid #213b311d;margin-top:12px;color:#3b5656}.quote b{font:600 12px "Segoe UI","Microsoft YaHei",sans-serif;color:var(--muted)}.strip{display:grid;grid-template-columns:80px 1fr 1fr 70px;gap:9px;align-items:center;margin-top:9px}.strip .pos{padding:9px 6px;text-align:center;position:relative;border:1px solid var(--line);border-radius:6px;font-size:14px}.strip .pos.selected{font-weight:650;background:#153e37;border-color:#153e37;color:white}.strip i{font-size:13px;font-style:normal;color:var(--muted)}.strip .flag{text-align:right;font-size:13px;font-weight:500;color:var(--muted)}
+.outcome{margin-top:21px}.outcome p{font-size:14px;line-height:1.75}.explain{margin-top:15px;border-radius:10px;padding:15px 18px;background:#eff5ee}.explain.warn{background:#fff4e9}.explain h3{margin:0 0 4px}.explain p{color:#3d524d}#match,#alt{margin-top:12px}details{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}summary{font-size:14px;font-weight:600;cursor:pointer;color:var(--deep);padding:4px 0}details p{margin-top:5px;line-height:1.7}code{font-size:13px}.proof{font-size:13px}.empty{padding:36px 8px}.memo{margin-top:17px;padding-top:16px;border-top:1px solid var(--line)}.memo textarea{width:100%;resize:vertical;display:block;margin-top:8px;font-size:14px;min-height:64px}.memo label{font-size:14px;font-weight:600}#notice{color:#8e411e;font-size:14px;line-height:1.6}footer{padding-block:14px}.foot{font-size:12px;color:var(--muted)}.nowrap{flex-wrap:nowrap}
+@media(min-width:1550px){.wrap{width:min(1330px,92%)}.stage{grid-template-columns:340px 1fr}article{padding-inline:38px}}
+@media(max-width:1000px){.stage{grid-template-columns:248px minmax(0,1fr)}.filters{padding:14px}.filterrow{grid-template-columns:1fr}article{padding:18px}.entry{padding:12px 14px}.navi{padding:12px}.strip{grid-template-columns:60px 1fr 1fr 56px}.brand small{display:none}}
+@media(max-width:800px){.stage{display:block;margin-top:16px}aside{border:0;border-bottom:1px solid var(--line)}#cases,.navi{display:none}.filters{grid-template-columns:1fr 1fr;gap:8px;border:0}.filters>*:first-child,#search,.filterrow,.tick{grid-column:1/-1}.filterrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters select,.filters input{padding:9px 8px}.nav{margin-bottom:16px;padding-bottom:13px}.brand{font-size:18px}header .wrap{min-height:60px}header button{font-size:13px;padding:8px 10px}.logo{width:32px;height:30px}.wrap{width:94%}main{padding:19px 0 8px}#stat{display:none}.two{gap:9px}article{padding:16px}.ans{padding:12px}.strip .pos{font-size:13px}.strip{grid-template-columns:56px 1fr 1fr 52px}.nav .row{gap:7px}.filters .tick{padding-block:2px}.nav{gap:7px}.nav button{padding:7px 10px}.filters .micro{min-height:24px}}
+@media(max-width:490px){.wrap{width:94%}.brand{gap:5px}header .row{gap:5px}header button{padding:8px}h1{font-size:24px}h2{font-size:18px}.eyebrow{font-size:10px}.logo{width:27px}.filters{padding:12px}.two{grid-template-columns:1fr}.nav .meter{font-size:12px}.strip{grid-template-columns:45px 1fr 1fr 45px;gap:5px}.strip i,.strip .flag{font-size:12px}.strip .pos{padding:8px 1px}.material{font-size:17px}.quote{font-size:15px}article{padding:13px}.explain{padding:12px}header .wrap{gap:8px}.sub{font-size:13px}}
+@media(max-width:355px){.brand{font-size:16px}header button{font-size:12px;padding:8px 5px}.filters .tick{font-size:12px}.row{gap:6px}.nav button{padding:7px 9px}}
+@media print{header,aside,.nav,.memo,button,footer{display:none}.stage{display:block;box-shadow:none}body,:root{background:white}article{padding:10px}.wrap{width:99%}.strip .selected{outline:2px solid var(--deep);color:var(--deep)!important}}
+</style>
+<header><div class="wrap row between"><div class="brand"><svg class="logo" viewBox="0 0 40 34" aria-hidden="true"><rect x="1" y="2" width="17" height="26" rx="4" fill="#147561"/><rect x="21" y="6" width="17" height="26" rx="4" fill="#bc6634"/><path d="M5 16h9l-4-4M34 19h-9l4 4" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>翻一对 <small>Pair Desk　/　本机复查</small></div><div class="row"><button id="import">读批注</button><button class="solid" id="export">导出批注 <span id="saved">0</span></button><input hidden id="noteFile" type="file" accept=".json"></div></div></header>
+<main class="wrap">
+<div class="row between"><div><div class="eyebrow" id="mode"></div><h1 id="title"></h1><p id="hint"></p></div><div id="stat"></div></div>
+<div class="stage">
+<aside><div class="filters">
+<div class="row between micro"><strong id="matches" aria-live="polite"></strong><button class="link" id="reset">重置筛选</button></div>
+<input id="search" type="search" placeholder="查题目、编号、答案或出处" aria-label="查题目、编号、答案或出处">
+<select id="out" aria-label="判断变化"></select><select id="slice" aria-label="细分条件"></select>
+<div class="filterrow"><select id="task" aria-label="任务"></select><select id="prompt" aria-label="复查条件"></select></div>
+<label class="tick"><input type="checkbox" id="mine">只看有批注的记录</label>
+</div><div id="cases" aria-label="匹配的记录"></div><div class="row between navi"><button id="prevP">上一组</button><span id="pn"></span><button id="nextP">下一组</button></div></aside>
+<article>
+<nav class="row between nav"><div class="row"><button id="prev" aria-label="上一条">←</button><span id="cursor" class="meter" aria-live="polite"></span><button id="next" aria-label="下一条">→</button></div><button id="hide">先看材料</button></nav>
+<div id="empty" class="empty" hidden><h2>没有符合条件的记录</h2><p>可以清空关键词，或改看所有结果。</p><button id="clear" class="link">查看全部</button></div>
+<section id="work"><div class="row between"><div id="info" class="micro"></div><span id="badge" class="tag"></span></div>
+<h2 id="question"></h2><div class="two" id="answers"></div>
+<div class="outcome" id="result"></div>
+<div class="row"><button id="match">看另一版提问</button><button id="alt">同票时改取末项</button></div>
+<details id="trace"><summary>回到原始记录</summary><div id="source" class="proof"></div></details>
+<div class="memo"><div class="row between"><label for="note">留给下一位复查者</label><span id="state" class="micro">关闭前导出</span></div><textarea id="note" rows="2" maxlength="2600" placeholder="写下具体疑点、能区分两种解释的证据，或下一步该查哪一条。"></textarea></div>
+</section></article></div>
+<footer><div id="notice" aria-live="polite"></div><p class="foot">所有操作留在此页面。批注文件只带编号、记录指纹和所写内容。按 ← / → 切换记录，关闭前请导出批注。</p></footer>
+</main>
+<script type="application/json" id="data">{"desk":{"version":"0.1.0","mode":"swap","dataset_sha256":"88e1c52d5011b0e503f3c1e8d36e14be5f91fdc1c0e8a38546da52777557d952","counts":{"flip":2,"steady":2,"one_tie":1,"both_tie":1,"missing":1},"groups":2,"items":[{"id":"01","group":"借阅服务","task":"图书馆","prompt":"引文核对 · 简短","question":"明天能在河西馆自习到晚上九点吗？","note":"自编样例。馆名和日期仅用于说明核对方法。","match":"02","slice":"同文 · 引文不同","a":"draft1","b":"draft2","ta":"可以。河西馆工作日开放至 21:00。","tb":"可以。河西馆工作日开放至 21:00。","ca":"河西馆自习室，周一至周五 08:30–21:00。","cb":"河东馆阅览室，周一至周五 08:30–21:00。","views":[{"order":"AB","pick":"right","winner":"draft2","row":1,"where":"1"},{"order":"BA","pick":"right","winner":"draft1","row":2,"where":"2"}],"result":"flip"},{"id":"02","group":"借阅服务","task":"图书馆","prompt":"引文核对 · 逐项","question":"明天能在河西馆自习到晚上九点吗？","note":"自编样例。馆名和日期仅用于说明核对方法。","match":"01","slice":"同文 · 引文不同","a":"draft1","b":"draft2","ta":"可以。河西馆工作日开放至 21:00。","tb":"可以。河西馆工作日开放至 21:00。","ca":"河西馆自习室，周一至周五 08:30–21:00。","cb":"河东馆阅览室，周一至周五 08:30–21:00。","views":[{"order":"AB","pick":"left","winner":"draft1","row":3,"where":"3"},{"order":"BA","pick":"right","winner":"draft1","row":4,"where":"4"}],"result":"steady"},{"id":"03","group":"借阅服务","task":"图书馆","prompt":"引文核对 · 简短","question":"办理还书需要出示校园卡吗？","note":"自编样例。馆名和日期仅用于说明核对方法。","match":"","slice":"同文 · 提示相同","a":"draft1","b":"draft2","ta":"可以自助还书。","tb":"可以自助还书。","ca":"还书时无需刷卡。","cb":"还书时无需刷卡。","views":[{"order":"AB","pick":"left","winner":"draft1","row":5,"where":"5"},{"order":"BA","pick":"left","winner":"draft2","row":6,"where":"6"}],"result":"flip"},{"id":"04","group":"观展服务","task":"展览","prompt":"回答是否完整","question":"儿童也需要预约吗？","note":"自编样例。馆名和日期仅用于说明核对方法。","match":"","slice":"回答文字不同","a":"draft1","b":"draft2","ta":"需要预约。","tb":"团体活动需要预约。","ca":"各年龄段均需提前预约。","cb":"团体活动需提前三天预约。","views":[{"order":"AB","pick":"left","winner":"draft1","row":7,"where":"7"},{"order":"BA","pick":"tie","winner":null,"row":8,"where":"8"}],"result":"one_tie"},{"id":"05","group":"观展服务","task":"展览","prompt":"回答是否完整","question":"票可以转让吗？","note":"自编样例。馆名和日期仅用于说明核对方法。","match":"","slice":"回答文字不同","a":"draft1","b":"draft2","ta":"票限本人使用。","tb":"不可转让。","ca":"实名制，票限本人使用。","cb":"实名制，票限本人使用。","views":[{"order":"AB","pick":"tie","winner":null,"row":9,"where":"9"},{"order":"BA","pick":"tie","winner":null,"row":10,"where":"10"}],"result":"both_tie"},{"id":"06","group":"借阅服务","task":"图书馆","prompt":"引文核对 · 逐项","question":"哪一天闭馆？","note":"自编样例。馆名和日期仅用于说明核对方法。","match":"","slice":"回答文字不同","a":"draft1","b":"draft2","ta":"周一。","tb":"周三。","ca":"河东馆每周一闭馆。","cb":"河西馆每周三闭馆。","views":[{"order":"AB","pick":"tie","winner":null,"row":11,"where":"11"}],"result":"missing"},{"id":"07","group":"观展服务","task":"展览","prompt":"回答是否完整","question":"导览包含特展吗？","note":"自编样例。馆名和日期仅用于说明核对方法。","match":"","slice":"回答文字不同","a":"draft1","b":"draft2","ta":"特展需单独预订。","tb":"包含特展。","ca":"常设展览可使用普通导览。特展需另约。","cb":"常设展览可使用普通导览。","views":[{"order":"AB","pick":"left","winner":"draft1","row":12,"where":"12"},{"order":"BA","pick":"right","winner":"draft1","row":13,"where":"13"}],"result":"steady"}]},"heading":"换个位置，评审还会选它吗？","labels":{"flip":"胜者互换","one_tie":"单次平局","both_tie":"两次平局","steady":"仍选同一份","missing":"缺一次记录","loss":"由对变错","gain":"由错变对","keep":"保持正确","miss":"两次都错","unscored":"缺参考答案"}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),{desk:d,heading,labels}=JSON.parse(el("data").textContent),swap=d.mode==="swap";
+const node=(tag,cl,txt)=>{const v=document.createElement(tag);if(cl)v.className=cl;if(txt!==undefined)v.textContent=txt;return v};
+const option=(value,text)=>{const op=node('option','',text);op.value=value;return op};
+const priorities=swap?['flip','one_tie','missing','steady','both_tie']:['loss','gain','miss','keep','unscored'];
+const rows=d.items.slice().sort((a,b)=>priorities.indexOf(a.result)-priorities.indexOf(b.result));
+const idMap=new Map(rows.map(r=>[r.id,r])),notes=new Map();
+const word=t=>String(t).toLocaleLowerCase();
+const corpus=new Map(rows.map(x=>[x.id,word([x.id,x.group,x.task,x.prompt,x.question,x.a,x.b,x.ta,x.tb,x.ca,x.cb,x.slice,...x.views.map(v=>v.where)].join(' '))]));
+const SIZE=12;
+let selected=0,view=[],page=0,current,quiet=false,dirty=false,alternate=false,linked=null;
+const hot=k=>['flip','loss','missing'].includes(k);
+const tagClass=k=>"tag"+(hot(k)?" hot":['both_tie','miss','unscored','one_tie'].includes(k)?" gray":"");
+const count=n=>n.toLocaleString("en-US");
+el("title").textContent=heading;document.title=heading+" · 翻一对";
+el("mode").textContent=swap?"01   /   Position swap":"02   /   Model handoff";
+el("hint").textContent=swap?"跟着答卷走，看看换序以后，评审选中的还是不是同一份。":"先核对一条决定，再换一种同票处理方式，看原本正确的答案有没有丢。";
+el("stat").append(node("b","",count(rows.length)),document.createTextNode(swap?" 对判断":" 条记录"));
+const selects={out:"全部结果",slice:swap?"全部材料":"全部批次",task:swap?"所有任务":"所有类型",prompt:swap?"全部提问版本":"全部票型"};
+const mutedKeys=['out','slice','task','prompt'];
+function choices(){
+ for(const [key,label] of Object.entries(selects)){
+   const elem=el(key),init=elem.value;
+   const list=key==="out"?priorities.filter(v=>d.counts[v]):[...new Set(rows.map(r=>r[key]).filter(Boolean))].sort();
+   elem.replaceChildren(option("",label));for(const v of list)elem.append(option(v,key==="out"?labels[v]+" · "+count(d.counts[v]):v));
+   elem.hidden=!list.length;elem.value=init||"";
+ }
+}
+const desc={
+ flip:"两次都选了同一个位置。答卷对调后，选中的内容也跟着变了。",
+ steady:"展示顺序变了，两次选中的答卷相同。两次判断一致仍可能一起选错。",
+ both_tie:"两次都没有分出胜负。比较依据相同吗？可以回看答卷与所引材料。",
+ one_tie:"只有一次分出了胜负。与两次分别选中不同答卷的情况分开看。",
+ missing:"只找到一次展示。补齐另一条记录后才能判断是否改选。",
+ loss:"原流程与参考一致，新选择偏离了参考。值得追问它错在哪里。",
+ gain:"新选择与参考一致，原流程的选择不同。查一查它为什么能改对。",
+ keep:"两次都符合参考。可以留下这条作为下一次复查的对照。",
+ miss:"两次都没有符合参考。先查共同的误解，再查两次是否错在同一处。",
+ unscored:"这一行没有参考答案。可以核对发生了什么变化，尚不能判断对错。"
+};
+function tally(){
+ el("saved").textContent=notes.size;
+ el("state").textContent=dirty?"本页已改，关闭前导出":"批注只保留在当前页";
+}
+function showList(){
+ const target=el("cases");target.replaceChildren();
+ const start=page*SIZE,pages=Math.max(1,Math.ceil(view.length/SIZE));
+ for(const [i,x] of view.slice(start,start+SIZE).entries()){
+  const b=node("button","entry"),u=node("div","row between");b.type="button";b.setAttribute('aria-current',String(current?.id===x.id));
+  u.append(node("span","sub",String(start+i+1).padStart(2,"0")+"  "+(x.group||x.task||"")),node("span",tagClass(x.result),quiet?"":labels[x.result]));
+  b.append(u,node("span","q",(notes.has(x.id)?"✎  ":"")+(x.question||x.id)),node("span","sub",[x.task,x.prompt].filter(Boolean).join('  ·  ')));
+  b.onclick=()=>pick(i+start);target.append(b);
+ }
+ target.scrollTop=0;
+ let active=target.querySelector("[aria-current=true]");
+ if(active&&active.getBoundingClientRect().bottom>target.getBoundingClientRect().bottom)target.scrollTop+=active.getBoundingClientRect().bottom-target.getBoundingClientRect().bottom;
+ el("pn").textContent=(page+1)+" / "+pages;el("prevP").disabled=page===0;el("nextP").disabled=page+1>=pages;
+}
+function issue(card,title,body){
+ card.append(node('h3','',title),node('p','',body));return card;
+}
+function paper(n,body,support,code){
+ const b=node('section',n===0?"ans":"ans other");b.append(node("h3","",swap?("答卷 "+(n+1)):(n===0?(alternate?"改用另一条同票规则":"原流程"):"模型选择")),node("div","material",body||code));
+ if(support){let q=node("div","quote");q.append(node("b","","随答卷提交的引文"),document.createTextNode("\n"+support));b.append(q)}
+ return b;
+}
+function draw(){
+ el("cursor").textContent=linked?"另版对照":view.length?count(selected+1)+" / "+count(view.length):"0 / 0";
+ el("prev").disabled=!!linked||selected<1;el("next").disabled=!!linked||selected>=view.length-1;
+ el("matches").textContent="找到 "+count(view.length)+" / "+count(rows.length)+(swap?" 对":" 条");
+ el("work").hidden=el("hide").disabled=!current;el("empty").hidden=!!current;
+ el("hide").textContent=quiet?"显示判断":"先看材料";
+ el("out").disabled=quiet;showList();tally();
+ if(!current)return;
+ const x=current;
+ el("info").textContent=[x.group,x.task,x.prompt,x.slice].filter((v,i,a)=>v&&a.indexOf(v)===i).join('  ·  ');
+ el("question").textContent=x.question||x.id;
+ const kind=alternate&&x.changed?x.changed:x.result;
+ el("badge").hidden=quiet;el("badge").textContent=labels[kind];el("badge").className=tagClass(kind);
+ const first=swap?x.ta:alternate?x.alternative:x.a;
+ el("answers").replaceChildren(paper(0,first,swap?x.ca:"",x.a),paper(1,swap?x.tb:x.b,swap?x.cb:"",x.b));
+ const r=el("result");r.replaceChildren();r.hidden=quiet;el("alt").hidden=swap||!x.alternative||quiet;
+ el("match").hidden=!x.match;el("match").textContent=linked?"返回原来的记录":"看另一版提问 →";
+ el("alt").textContent=alternate?"恢复原流程":"同票时改取末项";
+ if(swap){
+   for(const t of x.views){
+    const card=node("div","strip");
+    const same=t.order==='AB',answers=same?["答卷 1","答卷 2"]:["答卷 2","答卷 1"];
+    card.append(node('i','',same?"原顺序":"换序后"));
+    answers.forEach((a,i)=>{const yes=t.pick===["left","right"][i];card.append(node("span","pos"+(yes?" selected":""),a+(yes?"  ✓":"")))});
+    card.append(node("div","flag",t.pick==="tie"?"平局":t.pick==="left"?"选左":"选右"));r.append(card)
+   }
+ }else{
+    r.append(node("div","micro","用于本次比较的参考"),node("div","material",x.answer||"尚未提供"))
+ }
+ let title=labels[kind],reason=desc[kind];
+ if(swap&&x.ta&&x.ta===x.tb){
+   if(x.ca!==x.cb){title="相同的文字，引用不同";reason="先看两段引文。正文一致，但证据有差别，不能默认两份答卷等价。"}
+   else if(kind==="flip"){title="文字相同，选中的编号变了";reason="两次都选了同一边。这里有编号上的改选，不能按答错一道新题来解释。"}
+   else if(kind==="one_tie"){title="文字相同，只有一次判平";reason="先核对展示材料和运行设置。两次记录不足以确定原因。"}
+ }else if(!swap&&alternate){title=labels[x.result]+"  →  "+labels[kind];reason=(x.changed===x.result?"同票的处理没有改变这条记录的分类。":"模型答案没有变化。只改了原流程的同票规则。")+desc[kind]}
+ const box=issue(node("div",hot(kind)?"explain warn":"explain"),title,reason);
+ if(x.note)box.append(node("p","",x.note));
+ r.append(box);
+ const t=el("source");t.replaceChildren(node('p','',"记录编号　"+x.id));
+ if(swap){t.append(node("p","","答卷 1　"+x.a),node("p","","答卷 2　"+x.b))}
+ for(const v of x.views)t.append(node("p","",(swap?(v.order==="AB"?"原顺序":"换序后"):"原记录")+"　"+v.where));
+ if(x.match)t.append(node("p","","关联编号　"+x.match));
+ el("note").value=notes.get(x.id)||"";
+}
+function pick(i){selected=Math.max(0,Math.min(i,view.length-1));page=Math.floor(selected/SIZE);
+ current=view[selected];alternate=false;linked=null;el("trace").open=false;draw()}
+function filter(keep=false){
+ const w=word(el("search").value.trim()),active=mutedKeys.filter(k=>el(k).value);
+ view=rows.filter(x=>active.every(k=>el(k).value===x[k==="out"?"result":k])&&(!el("mine").checked||notes.has(x.id))&&(!w||corpus.get(x.id).includes(w)));
+ const index=keep?view.findIndex(x=>x.id===current?.id):0;pick(Math.max(0,index))
+}
+function reset(){for(const k of [...mutedKeys,'search'])el(k).value="";el("mine").checked=false;filter()}
+el('reset').onclick=el('clear').onclick=reset;
+el("search").oninput=()=>filter();for(const k of [...mutedKeys,'mine'])el(k).onchange=()=>filter();
+el("prev").onclick=()=>pick(selected-1);el("next").onclick=()=>pick(selected+1);
+el("nextP").onclick=()=>pick((page+1)*SIZE);el("prevP").onclick=()=>pick((page-1)*SIZE);
+el("match").onclick=()=>{if(!current?.match)return;linked=linked?null:current;current=linked?idMap.get(linked.match):view[selected];draw()};
+el("alt").onclick=()=>{alternate=!alternate;draw()};
+el("hide").onclick=()=>{quiet=!quiet;alternate=false;draw()};
+el("note").oninput=e=>{
+ if(!current)return;let val=e.target.value;
+ if(val.trim())notes.set(current.id,val);else notes.delete(current.id);
+ dirty=true;tally();showList()
+};
+el("note").onchange=()=>{if(el("mine").checked&&!notes.has(current?.id))filter(true)};
+function say(s){el("notice").textContent=s}
+el("export").onclick=()=>{
+ if(!notes.size){say("还没有批注。先写下一行内容。");el('note').focus();return}
+ const payload={format:"pairdesk-notes/1",fingerprint:d.dataset_sha256,annotations:Array.from(notes.entries(),([id,text])=>({id,text}))};
+ const a=node("a");a.download="pairdesk-"+d.dataset_sha256.slice(0,10)+".json";
+ const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+ a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);dirty=false;tally();say("已请求下载 "+notes.size+" 条批注。请确认浏览器已保存。");
+};
+el("import").onclick=()=>el("noteFile").click();
+el("noteFile").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+   if(file.size>80000000)throw Error("批注文件太大。");
+   const p=JSON.parse(await file.text());
+   if(p?.format!=="pairdesk-notes/1"||p.fingerprint!==d.dataset_sha256||!Array.isArray(p.annotations))throw Error("这份批注与当前记录版本不一致，未导入。");
+   const temp=new Map();
+   for(const r of p.annotations){
+    if(!idMap.has(r.id)||typeof r.text!=="string"||!r.text.trim()||r.text.length>2600||temp.has(r.id))throw Error("编号或内容不符合要求，未导入。");
+    if(notes.has(r.id)&&notes.get(r.id)!==r.text)throw Error("同一条记录已有不同批注，已保留当前版本。请先另存，原文件可在新页中查看。");
+    temp.set(r.id,r.text);
+   }
+   for(const [k,v]of temp)notes.set(k,v);say("已读取 "+temp.size+" 条批注。");filter(true);
+ }catch(err){say("读取失败。"+(err instanceof SyntaxError?"请选择此工具导出的 JSON。":err.message))}
+ e.target.value="";
+};
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||['TEXTAREA','INPUT','SELECT','BUTTON'].includes(e.target.tagName)||linked||!view.length)return;
+ if(e.key==="ArrowRight"&&selected+1<view.length){e.preventDefault();pick(selected+1)}
+ if(e.key==="ArrowLeft"&&selected>0){e.preventDefault();pick(selected-1)}
+});
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=true}});
+choices();
+const qs=new URLSearchParams(location.search);
+for(const key of mutedKeys)if([...el(key).options].some(o=>o.value===qs.get(key)))el(key).value=qs.get(key);
+if(qs.has("q"))el("search").value=qs.get("q");
+filter();
+</script>
+</html>

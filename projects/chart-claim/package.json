@@ -1,0 +1,26 @@
+{
+  "name": "chart-claim",
+  "version": "0.1.0",
+  "description": "Check two-series claims against tables and native Office charts, with a concrete counterexample and locally verified rewrite.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "commonjs",
+  "main": "src/check.cjs",
+  "bin": {
+    "chart-claim": "bin/check.cjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node tests/run.cjs",
+    "train": "node scripts/train.cjs",
+    "samples": "node scripts/samples.cjs",
+    "setup": "npm ci --ignore-scripts --no-audit --no-fund && node scripts/samples.cjs"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "jszip": "3.10.1",
+    "pptxgenjs": "4.0.1"
+  }
+}

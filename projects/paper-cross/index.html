@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data: blob:;connect-src 'none';form-action 'none';base-uri 'none'">
+<title>借光 · 十字插片纸样</title>
+<style>*{box-sizing:border-box}:root{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:#392e29;background:#f6f3ed;--clay:#99472e;--teal:#225f5d;--line:#dfd7ca;--soft:#75675b}body,h1,h2,p{margin:0}.wrap{width:min(1080px,92vw);margin:auto}.mast,.brand,nav,.heading,.top,.selectrow,.edit,.buttons,.grid{display:flex;align-items:center;gap:10px}.mast,.heading,.top,.selectrow{justify-content:space-between}header{border-bottom:1px solid var(--line);background:#fffdf9}.mast{height:68px}.brand{font-family:"STSong","SimSun",serif;font-size:25px;font-weight:700}.brand svg{width:38px}.brand span{font-family:"Microsoft YaHei UI",sans-serif;font-weight:400;font-size:13px;line-height:1.2;color:var(--soft);border-left:1px solid var(--line);padding-left:13px;margin-left:4px}
+button,select,input{font:inherit;color:inherit}button,input,select{border:1px solid var(--line);border-radius:9px;min-height:38px;background:#fffefb;padding:7px 10px;max-width:100%;font-size:14px}button,select,input[type=checkbox]{cursor:pointer}button{border-color:transparent;background:transparent;font-weight:600;color:#674533;padding:8px 13px;transition:background .14s}button:hover{background:#f3ede5}.border{border-color:var(--line);background:#fffdf9}.fill{background:var(--clay);color:white}.fill:hover{background:#79351f}button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #178078;outline-offset:2px}.heading{margin:24px 0 19px;flex-wrap:wrap}.heading label,.top label,.selectrow label,.edit label{display:flex;gap:9px;align-items:center;font-size:13px}h1{font-size:clamp(24px,2.3vw,30px);font-weight:680;letter-spacing:.01em;margin-bottom:5px}p,footer{color:#6e6155;font-size:13px;line-height:1.65}.heading p{font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(332px,1fr);gap:20px}.work,aside{padding:21px 24px;background:#fffefa;border:1px solid var(--line);border-radius:18px;min-width:0}h2{font-size:17px}.switch{padding:4px;background:#f3eee5;display:flex;gap:4px;border-radius:12px}.switch button{min-height:32px;padding:6px 17px}.switch [aria-pressed=true]{color:white;background:var(--teal)}.name{width:121px;text-align:center}
+.board{position:relative;margin:15px 0;background:#f4f3eb;border:1px solid #e7e1d8;border-radius:13px;overflow:hidden}.board svg{display:block;width:100%;height:auto;max-height:384px;user-select:none;-webkit-user-select:none}
+#measure{font-size:12px;position:absolute;bottom:5px;right:8px;color:#6d6458;pointer-events:none;background:#fffdf1db;border-radius:6px;padding:3px 7px}
+.handle{cursor:ew-resize;touch-action:none;outline:none}.handle:focus-visible circle:last-child,.handle:hover circle:last-child{stroke:#171209;stroke-width:.8}
+.selectrow>div{display:flex;gap:4px}.sliders{margin:10px 0;display:grid;grid-template-columns:106px minmax(0,1fr);align-items:center;gap:1px 9px;font-size:14px}.sliders output{font:14px Consolas,monospace;color:var(--teal)}input[type=range]{accent-color:var(--teal);width:100%;margin:0;padding:0;cursor:pointer;min-height:34px}
+.edit{border-top:1px solid var(--line);padding-top:12px}.edit input{width:84px}.edit button:last-child{margin-left:auto}.stock{font:13px Consolas,monospace;color:var(--soft)}
+.preview{display:flex;justify-content:center;padding:13px;border:1px solid #e8dfd1;border-radius:12px;background:#eee8de;margin:13px 0 15px}.preview svg{width:auto;height:310px;max-width:100%;box-shadow:0 3px 10px #6f503420;display:block}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:11px}.options label:not(.grid){display:flex;flex-direction:column;gap:5px;font-size:13px;min-width:0}.wide{grid-column:1/-1}.grid{font-size:14px;min-height:28px;cursor:pointer}.grid input{min-height:18px;width:18px;height:18px;margin:0;accent-color:var(--teal)}#advice{margin-top:8px;min-height:22px;color:var(--teal)}#status,#saved{font-size:12px;margin-top:10px;min-height:20px}.buttons{gap:7px;margin-top:13px}.buttons button{flex:1;padding:9px 7px;font-size:14px}.buttons button:last-child{flex:1.28}.error,#advice.error{color:#ac3a20}footer{padding:15px 0 25px;font-size:12px}dialog{border:0;width:min(480px,92vw);border-radius:18px;background:#fffdf8;color:inherit;padding:23px}dialog::backdrop{background:#34231773;backdrop-filter:blur(3px)}dialog ol{padding-left:21px;margin-bottom:0}dialog li{font-size:14px;line-height:1.8;margin:13px 0}.close{font-size:23px;padding:0 9px}
+@media(max-width:920px){.wrap{width:95vw}.layout{gap:12px}.work,aside{padding:17px}.selectrow>div button{padding:7px}.sliders{grid-template-columns:100px 1fr}}
+@media(max-width:785px){.wrap{width:92vw}.layout{grid-template-columns:1fr}.heading{margin:17px 0 14px}.heading label{width:100%;justify-content:space-between}.heading p{font-size:13px}.mast{height:60px}.brand span{display:none}.brand svg{width:33px}.brand{font-size:22px;gap:7px}nav{gap:2px}.work,aside{padding:15px}.switch button{padding:7px 11px}.name{width:105px}.preview svg{height:auto;width:min(270px,92%)}.board svg{max-height:360px}.selectrow{flex-wrap:wrap}.edit{gap:7px;flex-wrap:wrap}.edit button,.edit label,.selectrow label{font-size:13px}.edit button{padding:7px}.edit input{width:69px}.sliders{grid-template-columns:107px minmax(0,1fr)}.sliders input{min-height:39px}button,input,select{min-height:41px}input,select{font-size:16px}#level{font-size:14px;padding:5px 6px}.selectrow label{gap:5px}#measure{font-size:11px;bottom:2px}.top{gap:4px}.work .top label{gap:6px}}
+@media(max-width:400px){.work{padding:12px}.edit{gap:3px}.selectrow>div{gap:1px}.selectrow>div button{font-size:13px}.name{width:86px}#level{max-width:104px}.switch button{padding:7px 10px}}
+@page{size:A4 portrait;margin:0}
+@media print{
+html,body,.wrap,main,.layout,aside,.preview{display:block!important;margin:0!important;padding:0!important;width:210mm!important;height:297mm!important;border:none!important;background:white!important;box-shadow:none!important;border-radius:0!important}
+header,.heading,.work,aside>:not(.preview),footer,dialog{display:none!important}
+.preview svg{width:210mm!important;height:297mm!important;max-width:none!important;box-shadow:none!important;display:block;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+<div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect fill="#98432d" width="42" height="42" rx="12"/><path fill="none" stroke="#fff9e8" stroke-width="1.6" d="M6 21Q21 21 21 6Q21 21 36 21Q21 21 21 36Q21 21 6 21M7 21H35M21 7V35"/></svg>借光<span>十字插片纸样</span></div>
+<nav><button id="help">怎么剪</button><button id="open" class="border">导入设计</button><input hidden id="file" type="file" accept=".json,application/json"></nav>
+</div></header>
+<main class="wrap">
+<div class="heading"><div><h1>一张纸，剪出一对插片</h1><p>拖动小圆点改轮廓。沿两条相反的缝剪到一半，就能插在一起。</p></div>
+<label>从这里开始<select id="example"><option value="pines">松树与花瓶</option><option value="peaks">一对山峰</option><option value="blank">自己画一对</option><option value="file" disabled>已导入设计</option></select></label></div>
+<div class="layout">
+<section class="work">
+<div class="top"><div class="switch"><button id="pieceA">A 片</button><button id="pieceB">B 片</button></div><label>名字 <input class="name" id="pieceName" maxlength="6"></label></div>
+<div class="board">
+<svg id="shape" viewBox="0 0 170 116" role="group" aria-label="轮廓编辑区，选中控制点后可用方向键左右移动"></svg>
+<span id="measure"></span>
+</div>
+<div class="selectrow"><label>当前位置<select id="level"></select></label>
+<div><button id="add" class="border">加一层</button><button id="remove">删一层</button></div></div>
+<div class="sliders"><label for="left">向左 <output id="leftV"></output></label><input id="left" type="range" min="4" max="73" step=".1"><label for="right">向右 <output id="rightV"></output></label><input id="right" type="range" min="4" max="73" step=".1"></div>
+<div class="edit"><label>距顶部 %<input type="number" id="position" step=".1" min="0" max="100"></label><button id="mirror">左右对称</button><button id="undo" class="border">撤销</button></div>
+<p id="status" role="status">选圆点或切换「当前位置」。整页预览会同步更新。</p>
+</section>
+<aside>
+<div class="top"><h2>整页预览</h2><span class="stock">A4 &nbsp;·&nbsp; 210 × 297 mm</span></div>
+<div class="preview" id="preview"></div>
+<div class="options">
+<label class="wide">纸样标题<input id="title" maxlength="16"></label>
+<label>每片高度 mm<input id="height" type="number" min="60" max="92" step=".1"></label>
+<label>缝宽 mm<input id="slot" type="number" min="0" max="2" step=".05"></label>
+<label class="grid wide"><input type="checkbox" id="grid">加入 5 毫米方格，方便照着描</label>
+</div>
+<p id="advice"></p>
+<div class="buttons"><button id="save" class="border">存设计</button><button id="download" class="border">存 SVG</button><button id="print" class="fill">打印 / PDF</button></div>
+<p id="saved" role="status">缝宽填 0 只剪一刀。打印时选实际大小，先量校准线。</p>
+</aside>
+</div>
+<footer>只在本机处理。保存的 JSON 可再次导入，SVG 可交给排版软件。</footer>
+</main>
+<dialog id="tips"><div class="top"><h2>剪开，再插起来</h2><button class="close" aria-label="关闭">×</button></div>
+<ol>
+<li>先调整 A、B 两片。每个圆点控制这一层从中线向外的距离，选「加一层」可以多折一个角。点「存设计」留一份可再编辑的 JSON。</li>
+<li>普通卡纸先用单刀，缝宽填 0。厚纸可以填 0.25 到 2 毫米。先用边角料试一下，合适后再剪成品。</li>
+<li>用 A4、实际大小或 100% 打印。关掉页眉页脚和缩放。量右上角黑线，应为 50 毫米。没有打印机时，打开 5 毫米方格，逐格照描。最后一行可能不足一格。</li>
+<li>剪下外沿。A 从下往上剪，B 从上往下剪。两片交成直角，B 放在下方，把 A 插入，底边对齐。站不稳时用短胶带固定在硬纸板上。</li>
+</ol></dialog>
+<noscript>请用支持 JavaScript 的浏览器打开。</noscript>
+<script>const [initialPines,initialPeaks]=[{"title":"松林与花瓶","height":86,"slot":0,"grid":false,"pieces":[{"name":"松树","profile":[[0,4,4],[26,21,21],[28,11,11],[48,29,29],[50,14,14],[73,39,39],[75,19,19],[89,43,43],[90,9,9],[100,9,9]]},{"name":"花瓶","profile":[[0,14,14],[6,14,14],[8,9,9],[28,9,9],[38,22,22],[52,30,30],[70,28,28],[90,20,20],[100,16,16]]}]},{"title":"一对山峰","height":90,"slot":0.5,"grid":true,"pieces":[{"name":"远峰","profile":[[0,7,6],[40,26,17],[52,30,35],[62,39,40],[100,64,65]]},{"name":"近峰","profile":[[0,4,6],[33,14,24],[52,36,30],[63,40,36],[100,60,51]]}]}];
+'use strict';
+// All dimensions in mm. Both outlines are monotone in height with a clear vertical spine.
+const SheetGeometry=(()=>{
+ const delta=(a,b)=>a.map((v,i)=>v-b[i]);
+ const norm=v=>Math.hypot(...v);
+ const area=p=>p.reduce((sum,[x,y],i)=>{const [u,v]=p[(i+1)%p.length];return sum+x*v-y*u;},0)*.5;
+ function bounds(p){
+  const x=p.map(a=>a[0]),y=p.map(a=>a[1]);return {left:Math.min(...x),right:Math.max(...x),lo:Math.min(...y),hi:Math.max(...y)};
+ }
+ function support(m){
+  const p=[],r=m.t/2;
+  let total=0,cx=0,cz=0,cy=0;
+  m.cuts.forEach((cut,k)=>{
+   for(let j=0;j<cut.length;j++){
+    const [a,b]=cut[j],[c,d]=cut[(j+1)%cut.length];
+    if(Math.abs(b)<1e-6)for(const s of [-r,r])p.push(k?[s,a]:[a,s]);
+    const f=(a*d-b*c)/6;
+    if(k)cz+=f*(a+c);else cx+=f*(a+c);
+    cy+=f*(b+d);total+=3*f;
+   }
+  });
+  const det=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  function chain(points){
+   const part=[];for(const q of points){
+    while(part.length>1&&det(part.at(-2),part.at(-1),q)<=0)part.pop();
+    part.push(q);
+   }part.pop();return part;
+  }
+  p.sort(([a,b],[c,d])=>a-c||b-d);
+  const hull=chain(p).concat(chain(p.slice().reverse()));
+  const center=[cx/total,cy/total,cz/total],foot=[center[0],center[2]];
+  const margin=Math.min(...hull.map((v,i)=>{const end=hull[(i+1)%hull.length];return det(v,end,foot)/norm(delta(end,v));}));
+  return {center,hull,margin};
+ }
+
+ return {bounds,support,area};
+})();
+if(typeof module!=='undefined')module.exports=SheetGeometry;
+
+'use strict';
+const PaperDraw=(()=>{
+ const ink='#302622',copper='#a24c27',slate='#715f52',line='#c7bcaa';
+ const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+ const num=x=>Math.round(x*10000)/10000;
+ const path=p=>'M'+p.map(v=>v.map(num).join(' ')).join('L')+'Z';
+ const base='xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,PingFang SC,Noto Sans SC,sans-serif"';
+ function txt(x,y,s,size=3.2,fill=ink,anchor='start',more=''){
+  return '<text x="'+num(x)+'" y="'+num(y)+'" font-size="'+size+'" fill="'+fill+'" text-anchor="'+anchor+'" '+more+'>'+esc(s)+'</text>';
+ }
+ function stroke(d,c=ink,width=.25,more=''){
+  return '<path d="'+d+'" stroke="'+c+'" stroke-width="'+width+'" stroke-linejoin="round" fill="none" '+more+'/>';
+ }
+ function dot(x,y,r,c=copper){
+  return '<circle cx="'+num(x)+'" cy="'+num(y)+'" r="'+r+'" fill="'+c+'"/>';
+ }
+
+ // Every SVG shares the same cut geometry.
+ function render(model){
+  const m=model.spec,H=m.height,t=m.slot;
+  let s='<svg '+base+' width="210mm" height="297mm" viewBox="0 0 210 297" role="img" aria-label="十字插片纸样">'+
+   '<rect width="210" height="297" fill="white"/>';
+  s+=stroke('M12 16Q17 16 17 11Q17 16 22 16Q17 16 17 21Q17 16 12 16M12 16H22M17 11V21',copper,.33);
+  s+=txt(25,18,m.title,5.9,ink,'start','font-weight="600"')+txt(198,18,'A4   /   100%     ·     '+H+' mm',3.6,slate,'end');
+  s+=stroke('M12 24H198',line,.22);
+  s+=txt(12,30.1,t?'实线剪外沿，棕色双线间挖空。先用边角料试缝宽。':'实线剪外沿，棕色虚线只剪一刀，到圆点为止。',3.32);
+  s+=stroke('M148 30H198M148 28V31.5M198 28V31.5',ink,.3);
+  s+=txt(173,27.6,'校准线 50 mm',2.65,slate,'middle');
+  for(const k of [0,1]){
+   const top=82+k*103-H/2,x=118;
+   const center=top+H/2,mouth=top+(k?0:H),r=t/2;
+   const toPage=([u,v])=>[x+u,top+H-v];
+   const label=k?'B':'A';
+   s+=txt(12,top+9,label,9,copper,'start','font-family="Georgia,serif"');
+   s+=txt(12,top+18,m.pieces[k].name,3.6,ink,'start','font-weight="600"');
+   s+=stroke('M12 '+(top+22)+'H38',line);
+   s+=txt(12,top+29,k?'从顶端往下剪':'从底边往上剪',3.2);
+   s+=txt(12,top+35,'缝长 '+num(H/2)+' mm',3,slate);
+   s+=txt(12,top+41,t?'缝宽 '+num(t)+' mm':'只剪一刀',3,slate);
+   s+='<g id="piece-'+label+'">';
+   if(m.grid){
+    const a=Math.ceil(H/5);
+    for(let i=0;i<=a;i++){
+      const y=num(top+Math.min(i*5,H));
+      if(i*5<=H)s+=stroke('M43 '+y+'H193',i%5?'#ddd6c9':'#c6b8a1',.14);
+    }
+    for(let i=-15;i<=15;i++)s+=stroke('M'+(x+5*i)+' '+top+'V'+num(top+H),i%5?'#ddd6c9':'#c6b8a1',.14);
+   }
+   const outline=model.cuts[k].map(toPage);
+   // Stroke the cut boundary itself. No bridge is drawn across a slot mouth.
+   s+=stroke(path(outline),ink,.22,'id="boundary-'+label+'"');
+   if(t){
+      const d='M'+num(x-r)+' '+num(mouth)+'V'+num(center)+'H'+num(x+r)+'V'+num(mouth);
+      s+=stroke(d,copper,.22,'id="slit-'+label+'"');
+   }else{
+      s+=stroke('M'+x+' '+num(mouth)+'V'+num(center),copper,.32,'stroke-dasharray="1.25 .85" id="slit-'+label+'"')+
+         dot(x,center,.65);
+   }
+   s+=stroke('M'+(x-1.6)+' '+(mouth+(k?-2.1:2.1))+'L'+x+' '+mouth+'L'+(x+1.6)+' '+(mouth+(k?-2.1:2.1)),copper,.29);
+   s+='</g>';
+   if(!k)s+=stroke('M12 133.5H198',line,.2,'stroke-dasharray="1 1"');
+  }
+  s+=stroke('M12 238H198',line,.25);
+  s+=txt(12,246,'01   先量一量',4,copper,'start','font-weight="600"');
+  s+=txt(12,254,'右上校准线应为 50 毫米。',3.4);
+  s+=txt(12,261,m.grid?'每格 5 毫米，也可以照格临摹。':'打印选实际大小，关闭适合页面。',3.4);
+  s+=txt(91,246,'02   插起来',4,copper,'start','font-weight="600"');
+  s+=txt(91,254,'B 竖在下方，A 从上面插入。',3.4);
+  s+=txt(91,261,'两片交成直角，底边对齐。',3.4);
+  s+=stroke('M180 246L193 259M193 246L180 259',copper,.65);
+  s+=txt(186.5,265,'俯视',2.7,slate,'middle');
+  s+=stroke('M12 272H198',line,.22);
+  s+=txt(12,280,model.margin<3?'底脚较窄或重心偏移，装好后用胶带固定在硬纸板上。':'纸面翘曲或插口晃动时，用短胶带固定两片底边。',3.4);
+  s+=txt(198,280,'借光   /   纸样',3.2,slate,'end');
+  return s+'</svg>';
+ }
+ return {render,esc,path};
+})();
+if(typeof module!=='undefined')module.exports=PaperDraw;
+
+'use strict';
+const PaperCross=(function(G,draft){
+  function field(x,a,b,label) {
+    if(!Number.isFinite(x)||x<a||x>b)throw Error(label+' 应在 '+a+' 到 '+b+' 之间。');
+    return x;
+  }
+  function text(x,n,label) {
+    if(typeof x!=='string'||!x.trim()||[...x].length>n||!x.isWellFormed()||
+       /[\u0000-\u001f\u007f-\u009f\ufffe\uffff]/u.test(x))throw Error(label+' 需为 1 到 '+n+' 个可打印字符。');
+    return x.trim();
+  }
+  function check(data){
+    if(!data||!Array.isArray(data.pieces)||data.pieces.length!==2)throw Error('请提供两片轮廓。');
+    const height=field(data.height,60,92,'纸片高度');
+    const slot=data.slot===0?0:field(data.slot,.25,2,'缝宽（只剪一刀填 0）');
+    if(Math.abs(Math.round(height*10)-height*10)>1e-7||Math.abs(Math.round(slot*100)-slot*100)>1e-7)
+      throw Error('高度最多 1 位小数，缝宽最多 2 位小数。');
+    if(typeof data.grid!=='boolean')throw Error('grid 需为 true 或 false。');
+    const pieces=data.pieces.map((part,k)=>{
+      const label=k?'B 片':'A 片';
+      const name=text(part?.name,6,label+'名称');
+      const rows=part.profile;
+      if(!Array.isArray(rows)||rows.length<2||rows.length>40)throw Error(label+'需要 2 到 40 个高度。');
+      const profile=[];
+      rows.forEach((r,j)=>{
+        const tag=label+'第 '+(j+1)+' 行';
+        if(!Array.isArray(r)||r.length!==3)throw Error(tag+' 应为 [从顶向下百分比, 左宽, 右宽]。');
+        const level=field(r[0],0,100,tag+'高度');
+        if((j===0&&level!==0)||(j===rows.length-1&&level!==100))
+          throw Error(label+'从 0 起，到 100 止。');
+        if(j&&level-profile[j-1][0]<1-1e-9)throw Error(label+'高度应依次增加，相邻至少差 1%。');
+        const left=field(r[1],4,73,tag+'左边到中心的毫米数');
+        const right=field(r[2],4,73,tag+'右边到中心的毫米数');
+        profile.push([level,left,right]);
+      });
+      return {name,profile};
+    });
+    return {title:text(data.title,16,'标题'),height,slot,grid:data.grid,pieces};
+  }
+  function piece(rows,H,r,k) {
+    const left=rows.map(([y,a])=>[-a,H*(1-y/100)]);
+    const right=rows.map(([y,,b])=>[b,H*(1-y/100)]).reverse();
+    const bottom=r>0&&k===0?[[-r,0],[-r,H/2],[r,H/2],[r,0]]:[];
+    const top=r>0&&k===1?[[r,H],[r,H/2],[-r,H/2],[-r,H]]:[];
+    return left.concat(bottom,right,top);
+  }
+  function design(input){
+    const spec=check(input),H=spec.height,t=spec.slot;
+    const cuts=spec.pieces.map((p,k)=>piece(p.profile,H,t/2,k));
+    const {center,margin}=G.support({cuts,t});
+    if(!Number.isFinite(margin)||center.some(v=>!Number.isFinite(v)))throw Error('无法估算支撑范围。');
+    const size=cuts.map(p=>{
+      const {left,right}=G.bounds(p);
+      return {widthMm:right-left,heightMm:H,areaMm2:G.area(p)};
+    });
+    return {spec,cuts,margin,center,size,slitLength:H/2};
+  }
+  function svg(input){return draft.render(design(input));}
+  function summary(input){
+    const x=design(input);
+    return {paperMm:[210,297],pieces:x.size,slotWidthMm:x.spec.slot,
+      slitLengthMm:x.slitLength,calibrationMm:50,supportMarginMm:x.margin,
+      advice:x.margin<3?'secure_base':'check_fit'};
+  }
+  return {check,design,summary,svg};
+})(...(typeof module!=='undefined'?[require('./geometry.js'),require('./draft.js')]:[SheetGeometry,PaperDraw]));
+if(typeof module!=='undefined')module.exports=PaperCross;
+
+'use strict';
+const $=id=>document.getElementById(id),kit=PaperCross;
+const designs={pines:initialPines,peaks:initialPeaks,blank:{title:'我的纸样',height:90,slot:0,grid:true,
+  pieces:['甲','乙'].map(name=>({name,profile:[[0,14,14],[25,17,17],[50,26,26],[75,18,18],[100,23,23]]}))}};
+const clone=v=>JSON.parse(JSON.stringify(v));
+let design=clone(designs.pines),side=0,index=3,drag=null,changes=[],theme="pines";
+const current=()=>design.pieces[side],rows=()=>current().profile,row=()=>rows()[index];
+function msg(s,bad=false,where='status'){
+ $('status').classList.remove('error');$('saved').classList.remove('error');
+ $(where).textContent=s;$(where).classList.toggle('error',bad);
+}
+function record(){
+  const s={design:clone(design),side,index,theme};
+  if(!changes.length||JSON.stringify(changes.at(-1).design)!==JSON.stringify(s.design))changes.push(s);
+  if(changes.length>80)changes.shift();
+  $('undo').disabled=false;
+}
+function preview(){
+ const model=kit.design(design),m=model.size[side];
+ $('preview').innerHTML=PaperDraw.render(model);
+ $('measure').textContent='宽 '+(+m.widthMm.toFixed(2))+' × 高 '+design.height+' mm';
+ const risk=model.margin<3;
+ $('advice').textContent='两条缝各 '+Number(model.slitLength.toFixed(2))+' mm。'+(risk?'底脚窄或偏重，请固定底边。':'两片底边对齐后立在平面上。');
+ $('advice').classList.toggle('error',risk);
+}
+function outline(){
+  const x=85,H=design.height,top=58-H/2,paint=side?'#934830':'#1b635d';
+  const toPoint=(i,k)=>[x+(k===1?-1:1)*rows()[i][k],top+rows()[i][0]*H/100];
+  const y=top+row()[0]*H/100;
+  const poly=rows().map((_,i)=>toPoint(i,1)).concat(rows().map((_,i)=>toPoint(i,2)).reverse());
+  let s='<defs><pattern id="dots" patternUnits="userSpaceOnUse" x="0" y="'+top+'" width="5" height="5"><circle cx=".5" cy=".5" r=".23" fill="#cbbda5"/></pattern></defs><rect width="170" height="116" fill="url(#dots)"/>';
+  s+='<path d="M8 '+top+'H162M8 '+(top+H)+'H162" stroke="#cfc8b8" stroke-width=".28" fill="none"/>';
+  s+='<path d="'+PaperDraw.path(poly)+'" stroke-width=".53" stroke="'+paint+'" fill="'+paint+'" fill-opacity=".13" stroke-linejoin="round"/>';
+  s+='<path d="M11 '+y+'H159M85 '+top+'V'+(top+H)+'" stroke="#a78f73" stroke-width=".35" stroke-dasharray="1 1"/>';
+  s+='<path d="M85 '+(side?top:top+H)+'V58" fill="none" stroke="#bd572d" stroke-dasharray="1.6 1" stroke-width="'+Math.max(.6,design.slot)+'"/><circle cx="85" cy="58" r="1.05" fill="#aa4d26"/>';
+  const order=rows().map((_,i)=>i).sort((a,b)=>Math.abs(y-toPoint(b,1)[1])-Math.abs(y-toPoint(a,1)[1]));
+  for(const i of order)for(const k of [1,2]){
+    const [cx,cy]=toPoint(i,k),on=i===index;
+    const label=rows()[i][0]+'% 高度，'+(k===1?'左':'右')+'宽 '+rows()[i][k]+' 毫米';
+    s+='<g class="handle" tabindex="0" role="slider" aria-valuemin="4" aria-valuemax="73" aria-valuenow="'+rows()[i][k]+'" aria-label="'+label+'" data-i="'+i+'" data-k="'+k+'" transform="translate('+cx+' '+cy+')">'+
+        '<circle r="3.3" fill="transparent"/><circle r="'+(on?1.94:1.3)+'" fill="'+(on?paint:'#fffdf6')+'" stroke="'+(on?'#fffdf6':paint)+'" stroke-width=".55"/></g>';
+  }
+  $('shape').innerHTML=s;
+}
+function sync(){
+ $('left').value=row()[1];$('right').value=row()[2];
+ $('leftV').textContent=row()[1]+' mm';$('rightV').textContent=row()[2]+' mm';
+ $('position').value=row()[0];$('position').disabled=index===0||index===rows().length-1;
+ $('remove').disabled=$('position').disabled;
+ $('add').disabled=rows().length===40;
+ $('undo').disabled=!changes.length;
+ outline();preview();
+}
+function refresh(){
+ $('pieceA').setAttribute('aria-pressed',side===0);$('pieceB').setAttribute('aria-pressed',side===1);
+ $('pieceName').value=current().name;
+ $('title').value=design.title;$('height').value=design.height;$('slot').value=design.slot;
+ $('grid').checked=design.grid;
+ $('level').replaceChildren(...rows().map((r,j)=>new Option('第 '+(j+1)+' 层 · '+r[0]+'%',String(j))));
+ $('level').value=index;
+ sync();
+}
+function apply(next,hint,where='status'){
+ try{
+   const checked=kit.check(next);
+   record();design=checked;index=Math.min(rows().length-1,index);
+   refresh();msg(hint,false,where);
+ }catch(e){refresh();msg(e.message,true,where);}
+}
+function width(k,raw){
+ row()[k]=Math.min(73,Math.max(4,Math.round(raw*10)/10));sync();
+}
+function coordinate(e){
+ const m=$('shape').getScreenCTM().inverse();
+ return new DOMPoint(e.clientX,e.clientY).matrixTransform(m);
+}
+$('shape').addEventListener('pointerdown',e=>{
+ const h=e.target.closest('.handle');if(!h||e.button!==0)return;
+ e.preventDefault();index=Number(h.dataset.i);
+ const k=Number(h.dataset.k),started=coordinate(e).x;
+ drag={id:e.pointerId,k,started,value:row()[k],changed:false};
+ $('shape').setPointerCapture(e.pointerId);$('level').value=index;sync();
+});
+$('shape').addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ e.preventDefault();
+ const dx=coordinate(e).x-drag.started;
+ if(!drag.changed){if(Math.abs(dx)<.08)return;record();drag.changed=true;}
+ width(drag.k,drag.value+(drag.k===1?-1:1)*dx);
+});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])$('shape').addEventListener(ev,()=>{drag=null;});
+$('shape').addEventListener('keydown',e=>{
+ const h=e.target.closest('.handle');
+ if(!h||!['ArrowLeft','ArrowRight','Enter',' '].includes(e.key))return;
+ e.preventDefault();const k=Number(h.dataset.k);index=Number(h.dataset.i);$('level').value=index;
+ if(e.key.startsWith('Arrow')){
+   record();width(k,row()[k]+(e.key==='ArrowRight'?1:-1)*(k===1?-1:1)*(e.shiftKey?.1:1));
+ }else sync();
+ $('shape').querySelector('[data-i="'+index+'"][data-k="'+k+'"]').focus({preventScroll:true});
+});
+for(const [i,id] of ['left','right'].entries()){
+ const range=$(id);
+ range.onpointerdown=()=>record();
+ range.onkeydown=e=>{if(e.key.startsWith('Arrow')||['Home','End','PageUp','PageDown'].includes(e.key))record();};
+ range.oninput=()=>width(i+1,Number(range.value));
+}
+$('example').onchange=e=>{
+ record();theme=e.target.value;design=clone(designs[theme]);side=0;index=Math.min(3,rows().length-2);refresh();
+ msg('已换成新起点，可以撤销。');
+};
+for(const [k,id] of ['pieceA','pieceB'].entries())$(id).onclick=()=>{
+ side=k;index=Math.min(index,rows().length-1);refresh();
+ msg((k?'B 从顶端往下剪':'A 从底边往上剪')+'，到中点停。');
+};
+$('level').onchange=e=>{index=Number(e.target.value);sync();};
+$('position').onchange=e=>{
+ const v=clone(design);v.pieces[side].profile[index][0]=e.target.valueAsNumber;apply(v,'层高已更新。');
+};
+$('pieceName').onchange=e=>{const v=clone(design);v.pieces[side].name=e.target.value;apply(v,'片名已更新。');};
+$('mirror').onclick=()=>{record();for(const r of rows())r[2]=r[1];sync();msg('已把当前片的左边复制到右边。');};
+$('add').onclick=()=>{
+ const a=rows();let j=Math.min(index,a.length-2);
+ if(a[j+1][0]-a[j][0]<2)j=a.findIndex((r,i)=>i<a.length-1&&a[i+1][0]-r[0]>=2);
+ if(j<0||a.length>=40)return msg('层间没有空间，请先挪动一层。',true);
+ record();
+ const middle=a[j].map((v,k)=>Math.round((v+a[j+1][k])*5)/10);
+ middle[0]=a[j][0]+(a[j+1][0]-a[j][0])/2;
+ a.splice(j+1,0,middle);index=j+1;refresh();msg('已加一层，拖动两侧圆点调整宽度。');
+};
+$('remove').onclick=()=>{
+ if(index===0||index===rows().length-1)return;
+ record();rows().splice(index,1);index--;refresh();msg('已删除，可撤销。');
+};
+$('undo').onclick=()=>{
+ if(!changes.length)return;
+ const prev=changes.pop();design=prev.design;side=prev.side;index=prev.index;theme=prev.theme;$('example').value=theme;
+ refresh();msg('已恢复上一个版本。');
+};
+for(const id of ['title','height','slot','grid'])$(id).onchange=e=>{
+ const v=clone(design);
+ v[id]=id==='title'?e.target.value:id==='grid'?e.target.checked:e.target.valueAsNumber;
+ apply(v,'纸样已更新。','saved');
+};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+   if(f.size>262144)throw Error('文件大于 256 KiB，请选择设计 JSON。');
+   const obj=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(await f.arrayBuffer()));
+   const next=kit.check(obj);
+   record();side=0;index=0;design=next;theme="file";$("example").value=theme;refresh();msg('已导入「'+design.title+'」，需要时可以撤销。');
+ }catch(err){msg(err instanceof SyntaxError?'无法读懂 JSON。请导入用「存设计」生成的文件。':err.message,true);}
+ e.target.value='';
+};
+function download(name,text,type){
+ const url=URL.createObjectURL(new Blob([text],{type}));
+ const a=document.createElement('a');a.download=name;a.href=url;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),3000);
+ msg('已请求下载 '+name+'，请查看下载列表。',false,'saved');
+}
+$('save').onclick=()=>download('design.json',JSON.stringify(design,null,2)+'\n','application/json');
+$('download').onclick=()=>download('paper.svg',kit.svg(design),'image/svg+xml');
+$('print').onclick=()=>window.print();
+$('help').onclick=()=>$('tips').showModal();
+document.querySelector('.close').onclick=()=>$('tips').close();
+refresh();
+</script></body></html>

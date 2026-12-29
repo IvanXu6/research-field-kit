@@ -1,0 +1,4 @@
+# Windows x64, CPython 3.12
+numpy==2.2.5 --hash=sha256:ced69262a8278547e63409b2653b372bf4baff0870c57efa76c5703fd6543282
+opencv-python-headless==4.11.0.86 --hash=sha256:6c304df9caa7a6a5710b91709dd4786bf20a74d57672b3c31f7033cc638174ca
+pillow==11.3.0 --hash=sha256:a6444696fce635783440b7f7a9fc24b3ad10a9ea3f0ab66c5905be1c19ccf17d

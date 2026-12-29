@@ -1,0 +1,27 @@
+{
+  "name": "room-delta",
+  "version": "0.1.0",
+  "description": "Trace revised schedule quantities to approved orders, preserving uncertainties.",
+  "main": "delta.js",
+  "bin": {
+    "room-delta": "bin/room-delta.cjs"
+  },
+  "scripts": {
+    "test": "node --test tests/check.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin/",
+    "delta.js",
+    "examples/",
+    "skills/",
+    "index.html",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "docs/"
+  ],
+  "license": "MIT"
+}

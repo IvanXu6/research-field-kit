@@ -1,0 +1,17 @@
+{
+  "name": "one-case",
+  "version": "0.1.0",
+  "description": "Resolve one disputed example and turn it into a portable string regression test.",
+  "license": "MIT",
+  "main": "./src/cases.js",
+  "bin": {
+    "one-case": "./bin/cases.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node tests/run.cjs",
+    "build": "node scripts/build.cjs"
+  }
+}

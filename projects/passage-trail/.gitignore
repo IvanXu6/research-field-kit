@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+web/assets/bge-zh.js
+my-notes/
+pins*.json
+.env

@@ -1,0 +1,31 @@
+{
+  "name": "probe-choice",
+  "version": "0.1.0",
+  "description": "Plan an informative next observation using bounded readings and acceptable decisions.",
+  "main": "probe.js",
+  "bin": {
+    "probe-choice": "bin/probe-choice.cjs"
+  },
+  "scripts": {
+    "test": "node --test tests/check.cjs"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "files": [
+    "bin/",
+    "probe.js",
+    "examples/",
+    "skills/",
+    "index.html",
+    "assets/",
+    "view.js",
+    "style.css",
+    "METHOD.md",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "docs/"
+  ],
+  "license": "MIT"
+}

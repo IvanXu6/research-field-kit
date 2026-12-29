@@ -1,0 +1,22 @@
+# Track sources, authored fixtures and documentation only.
+/*
+!/.gitattributes
+!/.gitignore
+!/LICENSE
+!/README.md
+!/README.zh-CN.md
+!/SKILL.md
+!/replay.py
+!/test_replay.py
+!/view.py
+!/agents/
+/agents/*
+!/agents/openai.yaml
+!/docs/
+/docs/*
+!/docs/workflow.png
+!/examples/
+/examples/*
+!/examples/feedback.csv
+!/examples/predictions.csv
+!/examples/report.html

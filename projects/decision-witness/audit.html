@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接棒 · 挑出能区分版本的测试</title>
+<link rel="stylesheet" href="audit.css">
+<script src="compare.js" defer></script><script src="witness.js" defer></script>
+<script src="examples/demo.js" defer></script><script src="examples/answers.js" defer></script>
+<script src="audit.js" defer></script></head>
+<body>
+<header><a href="index.html" id="brand">接棒</a><nav aria-label="工作方式"><a href="index.html">两版对照</a><a id="versions" href="#pick">多版测试</a><a id="answers" href="#answers">核对提示</a></nav></header>
+<main>
+<section class="intro"><h1 id="headline"></h1><p id="intro"></p></section>
+<section class="workspace">
+<section class="source">
+<div class="line"><label for="csv">输入数据</label><button id="loadSample">恢复示例</button></div>
+<textarea id="csv" spellcheck="false" autocapitalize="off" wrap="off" rows="11"></textarea>
+<div class="line"><label class="upload" for="file">读取 CSV<input id="file" type="file" accept=".csv,text/csv"></label><button id="run">开始对照</button></div>
+<p id="error" role="alert"></p><details><summary>文件怎样准备</summary><p id="format"></p><a id="example" download>下载当前示例</a></details>
+</section>
+<section class="results" aria-live="polite" aria-label="对照结果">
+<div class="line"><h2 id="summary"></h2><button id="json">保存结果</button></div>
+<p id="takeaway"></p><div id="grid"></div><div id="next"></div></section></section>
+<footer>只在当前浏览器内处理。改变输入后重新对照，下方结果才能保存。</footer></main>
+</body></html>

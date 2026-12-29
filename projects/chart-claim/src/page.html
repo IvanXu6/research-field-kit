@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>图与结论 · 逐句核对图里的数</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="bar">
+<div class="shell across">
+<a class="brand" href="#light" id="brand" title="回到第一个例子" aria-label="图与结论，回到第一个例子">
+<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0d5048"/><path d="M6 24 14 15 23 25 34 10" fill="none" stroke="#eefff6" stroke-width="3" stroke-linejoin="round"/><path d="M6 28 14 23 23 15 34 27" fill="none" stroke="#b4d5bf" stroke-width="2.5" stroke-linejoin="round"/><circle cx="23" cy="25" r="4.5" fill="#ff9d69" stroke="#0d5048" stroke-width="1.5"/></svg>
+<span>图与结论</span></a>
+<nav>
+<button class="plain quiet wide" id="usage" data-icon="ask">使用说明</button>
+<button class="pale" id="pickExample" data-after="down">换例子</button>
+<button class="solid" id="bring" data-icon="open">打开材料</button>
+</nav>
+</div>
+</header>
+<main class="shell">
+<div class="hero">
+<div class="row headrow"><span class="smallcap" id="caption">待核对的句子</span><span id="state"></span><span class="fill"></span><button class="plain quiet" id="undo" data-icon="undo" hidden>撤销修改</button><button id="edit" class="plain" data-icon="edit">编辑句子</button></div>
+<h1 id="sentence"></h1>
+</div>
+<div id="workspace" class="work">
+<section class="figure" aria-labelledby="figuretitle">
+<div class="row figtitle"><h2 id="figuretitle"></h2><span class="fill"></span><div id="modes" class="seg"></div></div>
+<div class="legend row"><span class="series left" id="left"></span><span class="series right" id="right"></span><span class="fill"></span>
+<label class="precision" title="只改变显示，比较始终用原值"><span>显示</span><select id="places" aria-label="显示的小数位数"><option value="0">整数</option><option value="1">1 位</option><option value="2" selected>2 位</option><option value="3">3 位</option><option value="4">4 位</option><option value="6">6 位</option></select></label>
+</div>
+<div id="plot" role="slider" aria-label="查看条件，左右键切换" aria-valuemin="1" aria-orientation="horizontal" tabindex="0"></div>
+<div class="lens" id="lens">
+<button class="round" data-icon="prev" id="prev" title="上一项" aria-label="上一项"></button>
+<div class="readout" id="reading" aria-live="polite"></div>
+<button class="round" data-icon="next" id="next" title="下一项" aria-label="下一项"></button>
+</div>
+<div id="hint" class="note"></div>
+<div class="figfoot row"><button id="raw" class="plain quiet" data-icon="table">查看原值</button><span class="fill"></span><button class="plain understated" id="aboutSource" data-icon="file"></button></div>
+</section>
+<aside class="result">
+<div id="proof"></div>
+<div class="proposed">
+<div id="change"></div>
+<div class="actions" id="actions">
+<button id="apply" class="solid" data-icon="check">采用改句</button>
+<button id="copy" class="pale" data-icon="copy">复制</button>
+<button id="save" class="pale" data-icon="save">导出</button>
+</div>
+</div>
+</aside>
+</div>
+<div class="row under"><span class="note" data-icon="lock">文件只在本机处理</span><span id="reopen"></span><span class="fill"></span><button class="plain quiet" id="help">能查什么</button><button class="plain quiet" id="credits">许可</button></div>
+<p id="live" class="sr" aria-live="polite"></p>
+<noscript>需要打开浏览器的 JavaScript 功能。页面在本机运行。</noscript>
+</main>
+<dialog id="popup" aria-labelledby="popTitle">
+<div class="dialogHead row"><h2 id="popTitle">查看</h2><span class="fill"></span><button class="round" id="close" data-icon="close" aria-label="关闭"></button></div>
+<div id="dialogBody"></div>
+<div class="dialogFoot" id="dialogFoot"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div id="drop" hidden>松开文件，在本机打开</div>
+<template id="importForm">
+<div class="stack">
+<div id="uploadWrap">
+<button class="dropbox" id="browse" data-icon="open"><strong>选择文件，或把它拖到这里</strong>
+<span>CSV · TSV · Excel · PowerPoint 原生图表</span></button>
+<input type="file" id="file" accept=".pptx,.xlsx,.csv,.tsv,.txt" hidden>
+<div class="row slim"><span class="note">也可以从 Excel 复制几列，连同表头一起粘贴。</span><button class="plain" id="fill">填入示例</button></div>
+<textarea id="paste" class="paste" rows="4" spellcheck="false" maxlength="5000000" aria-label="粘贴表格" placeholder="条件,新方案,旧方案&#10;室内,93.2,90.5&#10;室外,87.5,91.0"></textarea>
+<p class="micro">第一列是条件名，后面每列是一组数值。只粘贴两列时会按行编号。图片请用制图数据代替。</p>
+<div class="row samplelinks"><a download href="samples/light.csv">CSV 模板 ↧</a><span class="note">Excel 和 PowerPoint 首次使用前，在项目目录运行 <code>npm run setup</code>。</span></div>
+</div>
+<div id="binding" class="stack" hidden>
+<div class="row slim"><strong id="fileName" class="ellipsis"></strong><span class="fill"></span><button class="plain" id="replaceFile">重新选材料</button></div>
+<label id="chartWrap">选择图或工作表<select id="inputChart"></select></label>
+<div class="twos"><label>比较对象<select id="colA"></select></label><label>对照对象<select id="colB"></select></label></div>
+<div class="note" id="trace"></div><div class="warnbox" id="problem" hidden></div>
+<label id="slideWrap">选择同页文字，或在下方改写<select id="slideText"></select></label>
+<div id="customClaim"></div>
+</div>
+<div class="warnbox" id="readErr" role="alert" hidden></div>
+</div>
+</template>
+<template id="claimForm">
+<div class="stack">
+<label>要核对的句子<textarea id="draft" rows="3" maxlength="700" placeholder="粘贴图旁的比较，或点下方写法。" spellcheck="false"></textarea></label>
+<div class="row examples"><span class="note">填一句</span><button class="chip" id="both">逐项和平均</button><button class="chip" id="all">每一项</button><button class="chip" id="most">多数项</button><button class="chip" id="mean">平均</button><button class="chip" id="reuse" hidden>沿用上句</button></div>
+<div class="twos"><label>“更好”指什么<select id="better"><option value="0">不确定，先问我</option><option value="1">数值越大越好</option><option value="-1">数值越小越好</option></select></label><label>指标名称（选填）<input id="metric" maxlength="28" placeholder="例如 准确率"></label></div>
+<label class="tick"><input id="mixed" type="checkbox">各行是不同的指标，跳过均值比较</label>
+<div id="suggest" class="note"></div>
+</div>
+</template>
+<template id="licenses"><div class="prose"><p>页面在本机读取数值和文字。离开后不保存输入。示例为练习撰写，所有数值均为虚构。小模型在本地执行，只建议比较范围。</p>
+<p>本项目按 MIT 许可提供。Office 支持需单独安装 JSZip 3.10.1、PptxGenJS 4.0.1 和 xmldom 0.9.12。各依赖的许可随上游安装包提供。网页只在需要时加载项目目录中的本地库。</p></div></template>
+<!--ENGINE-->
+</body>
+</html>

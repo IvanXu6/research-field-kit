@@ -1,0 +1,7 @@
+# Direct dependencies for the full profile
+av==16.1.0
+numpy==2.2.5
+opencv-python-headless==4.11.0.86
+onnxruntime==1.23.2
+tokenizers==0.22.2
+PyYAML==6.0.3

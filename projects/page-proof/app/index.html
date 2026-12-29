@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="reader-session" content="__LOCAL_KEY__">
+<meta name="reader-default" content="__LOCAL_DEFAULT__">
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/small.css">
+<link rel="stylesheet" href="/notes.css">
+<title>查原页 · 核对 PDF 原文</title>
+</head>
+<body>
+<a class="skip" href="#question">跳到问题</a>
+<header class="head">
+  <div class="shell nav">
+    <button class="brand" id="home" aria-label="查原页，返回练习报告"><img src="/icon.svg" width="36" height="36" alt=""><strong>查原页</strong></button>
+    <span class="hair"></span>
+    <div class="source"><span id="file">Harbor</span><span class="context" id="file-info">练习报告</span></div>
+    <div class="end"></div>
+    <span class="badge" id="privacy"><i></i>本机处理</span>
+    <button class="flat" id="guide"><span data-i="help"></span><span class="wide">用法</span></button>
+    <button class="primary" id="open"><span data-i="plus"></span><span id="open-label">查自己的 PDF</span></button>
+  </div>
+</header>
+<main class="shell work" id="work">
+  <article class="desk" aria-label="核对结论">
+    <section id="examples">
+      <div class="kicker"><span class="flag">练习报告</span><span>同一个百分比，换一列还对吗？</span></div>
+      <nav class="tabs" id="examples-list" aria-label="选择一条示例"></nav>
+    </section>
+    <section id="request">
+      <div class="row align"><h1 id="question" tabindex="-1">正在读取报告…</h1><button class="edit icon" id="edit" aria-label="换个问题" title="换个问题"><span data-i="pen"></span></button></div>
+      <div id="presets"></div>
+    </section>
+    <nav id="candidates" aria-label="选择一个候选页"></nav>
+    <section id="answer" aria-live="polite" aria-atomic="true"></section>
+    <section id="extract"></section>
+    <section id="clips" aria-label="我选的原文" hidden></section>
+    <section class="actions" id="actions">
+      <button class="ghost" id="copy"><span data-i="copy"></span>复制原文与页码</button>
+      <button class="ghost" id="save"><span data-i="save"></span>保存核对记录</button>
+      <button class="ghost mobile" id="jump"><span data-i="page"></span>看原页</button>
+    </section>
+    <details class="meta" id="why"><summary>检索细节<span data-i="down"></span></summary><div id="methods"></div></details>
+    <div id="attribution" class="byline"></div>
+  </article>
+  <aside class="viewer" id="viewer" aria-label="PDF 原页">
+    <div class="viewer-top">
+      <span class="label"><span data-i="page"></span>原页</span>
+      <div class="pager" role="group" aria-label="切换原页">
+        <button class="icon" id="prev" aria-label="上一页" title="上一页"><span data-i="left"></span></button>
+        <label><span class="offscreen">PDF 页码</span><input id="num" inputmode="numeric" autocomplete="off" maxlength="4" size="2" aria-label="PDF 页码"></label>
+        <span class="of">/ <span id="total">…</span></span>
+        <button class="icon" id="next" aria-label="下一页" title="下一页"><span data-i="right"></span></button>
+      </div>
+      <div class="end"></div>
+      <div class="seg" aria-label="查看范围">
+        <button id="focus" aria-pressed="true">看局部</button><button id="fit" aria-pressed="false">整页</button>
+      </div>
+      <button id="full" class="icon" aria-label="放大窗口" title="放大窗口"><span data-i="full"></span></button>
+    </div>
+    <div id="canvas-wrap">
+      <div id="view" tabindex="0" role="region" aria-label="PDF 原页，按左右键翻页，加减号缩放，拖动移动">
+        <div id="paper"><img alt="PDF 原页" id="page" draggable="false"><div id="marks"></div></div>
+      </div>
+      <div id="waiting" hidden><i class="spin"></i>正在打开原页</div>
+      <button id="back" class="float" hidden><span data-i="back"></span>回到候选页</button>
+      <div class="zoom">
+        <button class="icon" id="smaller" title="缩小" aria-label="缩小"><span data-i="minus"></span></button>
+        <button id="scale" title="恢复整页" aria-label="恢复整页">100%</button>
+        <button class="icon" id="bigger" title="放大" aria-label="放大"><span data-i="plus"></span></button>
+      </div>
+      <button class="map" id="map" title="回到整页" aria-label="缩略图，回到整页" tabindex="-1"><img alt="" draggable="false" id="map-image"><i id="window"></i></button>
+    </div>
+    <div class="viewer-bottom">
+      <div id="legend"></div>
+      <div class="end"></div>
+      <button id="find-page" class="flat" title="在当前页查找并选取原文"><span data-i="find"></span>页内找原文</button>
+      <button id="toggle" class="flat" aria-pressed="true"><span data-i="eye"></span>标记</button>
+      <button id="heat" class="flat" aria-pressed="false">看图匹配</button>
+    </div>
+    <div id="cues" hidden></div>
+    <button class="mobile flat" id="jump-back">回到问题 ↑</button>
+  </aside>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="dialog" aria-labelledby="dialog-title">
+ <div class="dialog-top"><h2 id="dialog-title"></h2><button id="close" class="icon" aria-label="关闭窗口"><span data-i="x"></span></button></div>
+ <section id="dialog-content"></section>
+</dialog>
+<div id="drag" hidden><div><span data-i="page"></span>松开即可读取本机 PDF</div></div>
+<input type="file" id="upload" accept="application/pdf,.pdf" hidden>
+<input type="file" id="record-upload" accept="application/json,.json" hidden>
+<noscript>请允许本机 JavaScript，以便同步显示候选页和原文。</noscript>
+<script src="/app.js"></script>
+<script src="/view.js"></script>
+<script src="/notes.js"></script>
+<script src="/actions.js"></script>
+</body></html>

@@ -1,0 +1,36 @@
+{
+  "name": "region-check",
+  "version": "0.1.0",
+  "description": "Compare the footprint of a binary annotation with integer PNG labels offline.",
+  "main": "layers.js",
+  "bin": {
+    "region-check": "bin/region-check.cjs"
+  },
+  "scripts": {
+    "test": "node --test tests/check.cjs"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "files": [
+    "bin/",
+    "layers.js",
+    "examples/",
+    "skills/",
+    "index.html",
+    "desk.css",
+    "desk.js",
+    "vision.js",
+    "assets/cases.js",
+    "assets/optional.js",
+    "MODEL.md",
+    "tools/export_model.py",
+    "tools/add_model.py",
+    "tools/fixtures.cjs",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "docs/"
+  ],
+  "license": "MIT"
+}

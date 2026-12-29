@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="room-key" content="__ROOM_KEY__">
+  <title>别切 · 双人对话剪辑室</title>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/rehearsal.css">
+  <link rel="stylesheet" href="/within.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap head">
+      <a class="mark" href="/" title="别切 · 回到第一部短片" aria-label="别切，回到第一部短片">
+        <svg width="40" height="35" viewBox="0 0 44 38" aria-hidden="true">
+          <g fill="currentColor" transform="translate(1 3)">
+            <path d="M0 11 1 5 38 0Q40 0 41 3L42 7 0 13Z"/>
+            <rect x="1" y="14" width="40" height="19" rx="6"/>
+          </g>
+          <g stroke="#211c1c" stroke-width="3" stroke-linecap="round">
+            <path d="m11 9 4 4m8-6 4 4m7-6 4 4M15 24v5m13-5v5"/>
+          </g>
+        </svg>
+        <strong>别切</strong>
+      </a>
+      <span class="divider"></span>
+      <button class="ghost film-name" id="films" title="切换短片或导入自己的视频"><span id="title">末班车</span><i data-i="down"></i></button>
+      <button class="ghost hide-narrow" id="loadFilm" title="导入横屏视频和字幕"><i data-i="folder"></i>导入素材</button>
+      <span class="stretch"></span>
+      <button class="ghost book" id="book" aria-label="打开我的剪法"><i data-i="book"></i><span id="bookName">我的剪法</span><b id="count" hidden></b></button>
+      <button id="export" class="bright small"><i data-i="out"></i>导出</button>
+      <button id="menu" class="ghost square" aria-label="帮助与关闭" title="帮助与关闭"><i data-i="more"></i></button>
+    </div>
+  </header>
+  <main class="wrap" id="room">
+    <section class="bench">
+      <section class="player" id="player" aria-label="画面预览">
+        <div class="screen">
+          <canvas id="monitor" width="1280" height="720" role="img" aria-label="当前画面"></canvas>
+          <button id="screenPlay" aria-label="播放或暂停" tabindex="-1"><span><i data-i="play"></i></span></button>
+          <span id="monitorTag"><i></i><span>双人原片</span></span>
+          <span id="diffTag" hidden></span>
+        </div>
+        <div class="scrub"><input id="seek" type="range" value="0" min="0" max="19900" step="10" aria-label="拖动播放位置"></div>
+        <div class="deck">
+          <div class="playkeys">
+            <button id="prev" class="square" title="上一句（←）" aria-label="上一句"><i data-i="prev"></i></button>
+            <button id="play" class="square" title="播放（空格）" aria-label="播放"><i data-i="play"></i></button>
+            <button id="next" class="square" title="下一句（→）" aria-label="下一句"><i data-i="next"></i></button>
+          </div>
+          <span class="clock"><b id="now">00:00</b><span>/</span><span id="total">00:19</span></span>
+          <span class="stretch"></span>
+          <div class="segment mode" aria-label="预览模式">
+            <button id="raw" aria-pressed="true">原片</button>
+            <button id="cut" aria-pressed="false">剪辑</button>
+          </div>
+          <button id="framing" hidden class="square" title="调整取景" aria-label="调整取景"><i data-i="crop"></i></button>
+          <button id="sound" hidden class="square" title="静音" aria-label="静音"><i data-i="sound"></i></button>
+          <button id="full" class="square" title="全屏（F）" aria-label="全屏"><i data-i="full"></i></button>
+        </div>
+      </section>
+      <section class="mentor" aria-label="小导播">
+        <div class="assistant">
+          <span class="eye" aria-hidden="true">
+            <svg viewBox="0 0 48 40">
+              <path d="M9 12 6 2l13 7h10l13-7-3 10q7 4 7 13c0 10-8 14-22 14S2 35 2 25q0-9 7-13" fill="currentColor"/>
+              <rect x="11" y="17" width="26" height="16" rx="8" fill="#302431"/>
+              <path d="M19 23v4m10-4v4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>小导播</span>
+          <span class="stretch"></span>
+          <button class="quiet undo" id="undo" disabled title="撤销上次示范或修改（Ctrl + Z）"><i data-i="undo"></i>撤销</button>
+        </div>
+        <div class="prompt" aria-live="polite">
+          <h1 id="prompt">想把镜头留给谁？</h1>
+          <p id="note">选一幅画面，先看看我会怎样剪。</p>
+        </div>
+        <div class="choices" role="group" aria-label="选择这句的机位">
+          <button data-shot="L" aria-keyshortcuts="1"><span class="picture"><canvas width="336" height="189"></canvas><i>1</i><em></em></span><span class="person"></span></button>
+          <button data-shot="R" aria-keyshortcuts="2"><span class="picture"><canvas width="336" height="189"></canvas><i>2</i><em></em></span><span class="person"></span></button>
+          <button data-shot="W" aria-keyshortcuts="3"><span class="picture"><canvas width="336" height="189"></canvas><i>3</i><em></em></span><span class="person"></span></button>
+        </div>
+        <div class="options">
+          <button id="learn" role="switch" aria-checked="true" title="开着时先预演，两种剪法任选一种。关掉只改这一句。"><span class="switch"></span><span id="scope">先预演，再教它</span></button>
+          <button id="why" class="quiet"><i data-i="why"></i>为什么</button>
+        </div>
+        <div id="suggestion">
+          <p id="suggest" hidden></p>
+          <button class="action" id="continue"><i data-i="rewind"></i>连着看三句</button>
+          <button id="also" class="subaction" hidden></button>
+        </div>
+      </section>
+    </section>
+    <section class="timeline" aria-label="按台词选镜头">
+      <div class="timeline-head">
+        <h2>分镜</h2>
+        <span id="current" class="mono"></span>
+        <span class="stretch"></span>
+        <button id="preview" class="quiet"><i data-i="restart"></i><span>从头看剪辑</span></button>
+        <button id="captions" class="square" title="字幕开关（C）" aria-label="字幕开关" aria-pressed="true"><i data-i="caption"></i></button>
+        <button id="lines" class="square" title="全部台词" aria-label="全部台词"><i data-i="list"></i></button>
+      </div>
+      <div id="strip" class="strip"></div>
+      <div class="bottom"><span id="bottomHelp">点一句就能改镜头</span><span class="stretch"></span><button id="keys" class="quiet"><i data-i="keys"></i>快捷键</button></div>
+    </section>
+  </main>
+  <dialog id="panel" aria-labelledby="heading">
+    <div class="dialog-head">
+      <button class="square" id="back" aria-label="返回" hidden><i data-i="back"></i></button>
+      <h2 id="heading"></h2><span class="stretch"></span>
+      <button class="square" id="dismiss" aria-label="关闭"><i data-i="x"></i></button>
+    </div>
+    <div id="body"></div>
+  </dialog>
+  <div class="toast" role="status" id="toast" hidden></div>
+  <section id="stopped" hidden><h2>剪辑室已关闭</h2><p>剪法在这台电脑上。下次双击「打开别切」继续。</p></section>
+  <noscript>请在启用 JavaScript 的浏览器里打开。</noscript>
+</body>
+</html>
+

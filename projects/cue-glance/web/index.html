@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>余光 · 反应镜头</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+<script type="module" src="main.mjs"></script>
+</head>
+<body>
+<header class="shell top">
+  <button id="home" class="logo" title="回到开始" aria-label="余光，回到开始"><img src="mark.svg" alt=""><b>余光</b></button>
+  <span id="headTitle" class="topTitle">反应镜头</span>
+  <div class="flex"></div>
+  <div class="tools">
+    <button id="change" class="plain" hidden><i data-i="back"></i>换片</button>
+    <button id="help" class="plain" title="使用说明" aria-label="使用说明"><i data-i="help"></i><span>使用说明</span></button>
+    <button id="quit" class="plain" title="结束这次剪辑" aria-label="结束这次剪辑"><i data-i="power"></i><span>退出</span></button>
+  </div>
+</header>
+<main class="shell">
+<section id="start" aria-labelledby="intro">
+  <div class="heroCopy">
+    <div class="locator"><i data-i="focus"></i> 双人访谈剪辑</div>
+    <h1 id="intro">话还没说完，<br><em>要切过去吗？</em></h1>
+    <p class="lead">放进一段左右同框的视频，找出低头又抬起的几秒。听听前后，再决定要不要切过去。</p>
+    <div class="entry">
+      <button class="primary large" id="pick"><i data-i="upload"></i>选择视频</button>
+      <button class="line large" id="demo">试剪第二声“嗯”<i data-i="right"></i></button>
+    </div>
+    <p class="fine introFine">横屏 · 最长 10 分钟 · 256 MB 以内<br>有草稿或字幕？可以和原片一起拖进来。</p>
+  </div>
+  <figure class="film" aria-label="原创无声短片《搬走那天》">
+    <div class="filmBar"><span class="bulb"></span><b id="shotLabel">双人原画</b><span class="flex"></span><span class="mono" id="demoTime">00:09.0</span></div>
+    <button class="filmPic" id="watch" aria-label="播放四秒试剪示范">
+      <canvas id="poster" width="1024" height="576"></canvas>
+      <span class="sights" aria-hidden="true"></span>
+      <span class="watchPill"><i data-i="play"></i><span>看 4 秒试剪</span></span>
+    </button>
+    <div class="filmTrack">
+      <div class="sprocket"></div>
+      <div class="ruler"><span class="filmClip"></span><span class="needle"></span></div>
+      <div class="ticks mono"><span>00:07</span><span>00:09</span><span>00:11</span></div>
+    </div>
+    <figcaption><button class="link" id="resumeSample" disabled>看保留后的剪法 <i data-i="right"></i></button><button class="link" id="credit">原创无声短片</button></figcaption>
+  </figure>
+  <div class="homeFoot"><i data-i="shield"></i>视频留在本机，不用账号。</div>
+</section>
+
+<section id="loading" hidden aria-labelledby="loadingTitle">
+  <div class="scanStage"><canvas width="960" height="540" id="scanImage"></canvas><div class="scanLine"></div></div>
+  <div class="scanText">
+    <div class="locator"><i data-i="focus"></i> 本机处理</div>
+    <h1 id="loadingTitle">正在找动作</h1>
+    <p id="scanHint" aria-live="polite">准备读取左右两边的画面…</p>
+    <div class="meter"><div id="fill"></div></div>
+    <div class="ticks mono"><span id="scanSpan">00:00</span><span id="rate">0%</span></div>
+    <div class="scanActions">
+      <button class="line" id="cancel">取消</button>
+      <button class="plain" id="manual" disabled><span id="skipScan">直接手剪</span> <i data-i="right"></i></button>
+    </div>
+  </div>
+</section>
+
+<section id="desk" hidden aria-label="剪辑台">
+  <div class="deskBar">
+    <button class="line import" id="import"><i data-i="folder"></i>载入剪法<span> / 草稿</span></button>
+    <button class="plain" id="subtitles" aria-label="载入字幕或按台词查找" title="载入 SRT / VTT，按台词找画面"><i data-i="text"></i><span>字幕</span></button>
+    <span class="flex"></span>
+    <button class="plain" id="undo" title="撤销上一步 (Ctrl+Z)" aria-label="撤销上一步" disabled><i data-i="undo"></i><span>撤销</span></button>
+    <button class="primary" id="save"><i data-i="download"></i>导出<span id="saveCount"></span></button>
+  </div>
+  <div class="workspace">
+    <section class="editor" aria-label="预览和剪辑">
+      <div class="screen">
+        <div class="viewBar">
+          <div class="view" aria-label="预览方式">
+            <button id="original" aria-pressed="false">双人原画</button>
+            <button id="prior" aria-pressed="false" hidden>原剪法</button>
+            <button id="try" aria-pressed="true">试剪</button>
+          </div>
+          <span class="flex"></span>
+          <button class="screenBtn" id="crop" title="调整左右两边的取景"><i data-i="focus"></i>取景</button>
+        </div>
+        <button id="surface" class="surface" aria-label="播放或暂停">
+          <canvas id="monitor" width="1280" height="720"></canvas>
+          <span class="stageFlag" id="currentShot"></span>
+          <span id="cue" hidden></span>
+        </button>
+        <div class="deck">
+          <div class="track" id="track">
+            <canvas id="signal" width="1140" height="60"></canvas>
+            <div id="marked"></div>
+            <input type="range" id="position" min="0" step="10" value="0" aria-label="视频进度，方向键微调">
+            <span id="head"></span>
+          </div>
+          <div class="transport">
+            <button id="play" title="播放或暂停 (空格)" aria-label="播放"><i data-i="play"></i></button>
+            <span class="mono"><span id="elapsed">00:00.0</span> <span id="duration"></span></span>
+            <span class="flex"></span>
+            <button id="context" title="从特写前一秒听到特写后一秒 (R)"><i data-i="repeat"></i>连看前后</button>
+            <button id="sound" aria-label="静音" title="静音"><i data-i="sound"></i></button>
+            <button id="full" title="预览成片" aria-label="预览已保留的成片"><i data-i="screen"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="editBox">
+        <div id="choose">
+          <div class="editTop">
+            <div class="toggle" aria-label="特写给谁">
+              <button id="faceL" aria-pressed="true">左边</button>
+              <button id="faceR" aria-pressed="false">右边</button>
+            </div>
+            <button id="trim" class="plain" aria-expanded="false"><i data-i="trim"></i><span id="len"></span><i data-i="down"></i></button>
+            <span class="flex"></span>
+            <button id="skip" class="plain">略过</button>
+            <button id="keep" class="primary"><i data-i="check"></i><span>保留特写</span></button>
+          </div>
+          <div id="timing" hidden>
+            <div class="timeBox"><button data-nudge="from,-100" aria-label="开始提前 0.1 秒">−</button><button id="setIn" title="把播放头设为开始"><small>开始</small> <b class="mono"></b></button><button data-nudge="from,100" aria-label="开始推后 0.1 秒">+</button></div>
+            <div class="timeBox"><button data-nudge="to,-100" aria-label="结束提前 0.1 秒">−</button><button id="setOut" title="把播放头设为结束"><small>结束</small> <b class="mono"></b></button><button data-nudge="to,100" aria-label="结束推后 0.1 秒">+</button></div>
+            <span class="fine">点时间可对齐到当前画面</span>
+          </div>
+          <p class="micro" id="reason"></p>
+        </div>
+        <div id="emptyEdit" hidden><span id="emptyHint"></span><div class="localActions">
+          <button id="near" class="primary" title="只分析播放位置附近最多 16 秒">找附近的动作</button>
+          <button id="addAlt" class="line"><i data-i="plus"></i>手动加特写</button></div></div>
+      </div>
+      <p id="gaps" class="fine"></p>
+    </section>
+
+    <aside class="listPanel" aria-label="选择候选镜头">
+      <div class="listHeader">
+        <div class="tabs"><button id="todo" aria-pressed="true">待看 <b></b></button><button id="kept" aria-pressed="false">已留 <b></b></button><button id="skipped" aria-pressed="false">略过 <b></b></button></div>
+        <div class="filterBar">
+          <select id="filter" aria-label="筛选候选镜头">
+            <option value="all">全部候选</option>
+            <option value="L">只看左边</option>
+            <option value="R">只看右边</option>
+            <option value="quiet">嘴部动得少</option>
+            <option value="hidden" hidden>原剪法没拍到</option>
+          </select>
+          <div class="flex"></div>
+          <button class="plain" id="add"><i data-i="plus"></i>手动加</button>
+        </div>
+      </div>
+      <div id="list" tabindex="0" aria-label="候选列表"></div>
+      <div class="evidence">
+        <div id="stripPanel" hidden><div class="stripHeader"><b id="stripTitle">动作前后</b><span>点一帧定位</span></div><div id="strip"></div></div>
+        <div class="listFoot"><i data-i="film"></i><span id="clipTip">点开一处，听听前后。</span></div>
+      </div>
+    </aside>
+  </div>
+  <div class="under">
+    <label>特写之外
+      <select id="base" aria-label="特写之外的画面">
+        <option value="W">双人同框</option><option value="L">始终看左边</option><option value="R">始终看右边</option>
+        <option value="import" hidden>我的旧剪法</option>
+      </select>
+    </label>
+    <span class="flex"></span>
+    <button id="nearAgain" class="plain" title="只分析播放位置附近最多 16 秒" hidden>找附近的动作</button>
+    <span class="keys"><kbd>空格</kbd> 播放　<kbd>R</kbd> 回看　<kbd>J</kbd><kbd>K</kbd> 换一处　<kbd>A</kbd> 保留　<kbd>D</kbd> 略过</span>
+  </div>
+</section>
+<section id="closed" hidden><h1>这次剪辑已结束</h1><p>可以关掉这个标签页，或刷新后再剪一段。</p></section>
+</main>
+
+<input type="file" id="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.mov,.webm,.m4v,.json,.srt,.vtt" multiple hidden>
+<input type="file" id="json" accept=".json,application/json" hidden>
+<input type="file" id="srt" accept=".srt,.vtt,text/vtt" hidden>
+<div id="drop" hidden><i data-i="upload"></i>松开来选择视频</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="look" aria-labelledby="nearTitle" data-busy="yes">
+  <h2 id="nearTitle">在附近找动作</h2>
+  <p id="nearStatus" role="status"></p>
+  <div class="meter"><div id="nearFill"></div></div>
+  <div class="dialogActions"><button id="endLook" class="line">取消</button></div>
+</dialog>
+<dialog id="message" aria-labelledby="msgTitle">
+  <h2 id="msgTitle"></h2><p id="msgText"></p>
+  <div class="dialogActions"><button class="line" id="no">返回</button><button class="primary" id="yes">确定</button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="dialogHead"><h2 id="guideTitle">怎么用余光</h2><button data-close aria-label="关闭说明"><i data-i="x"></i></button></div>
+  <ol>
+    <li><b>选一条左右同框的横屏视频</b><p>固定机位、两张脸清晰可见时最合适。示例是无声短片，两个位置按字幕选出。</p></li>
+    <li><b>点一处候选，连看前后</b><p>切回双人原画，听听另一边说了什么。示例里，第二次回应时请留意右边的眼睛。</p></li>
+    <li><b>选一边，保留特写</b><p>点时长能调进出点。没有合适建议时，拖到喜欢的画面，选「手动加」。导出只用已保留的镜头，声音按原时间播放。</p></li>
+  </ol>
+  <details><summary>只查一句话，或接着上次剪</summary><p>把原片和 UTF-8 字幕一起拖进来，在扫描时可点「先按台词找」，字幕版会直接打开。如果只想找一句很短的回应，切到「短句 ≤ 1 秒」。选一行就能听前后、换左右。这个入口只看字幕时长。</p><p>启用可选的动作模型后，如果回应没写进字幕，搜它前面的话，点开听，再选「找附近的动作」。只查附近最多 16 秒。字幕只在预览时显示。</p><p>把原片和 .yuguang.json 草稿一起拖进来可以继续剪。载入《别切》的 .cuts.json 后，筛选「原剪法没拍到」，只看当时镜头正对另一边的动作。特写结束会接回原剪法。旧清单只记时长，请确认来自同一段原片。</p></details>
+  <details id="optionalInfo" hidden><summary>还想查画面里的动作？</summary><p>这一版按字幕和手选时间工作。要在真人素材里找低头又抬起的动作，按 README 中的步骤从官方来源准备本机模型版。浏览器不会自动下载任何模型。</p></details>
+  <details id="visionInfo"><summary>模型看到了什么</summary><p>每秒约取 8 帧，本机模型估计脸的位置和头部角度。优先展示短时间内向下又回来的动作。「嘴部动得少」仅比较两唇距离。发言人也会低头，侧脸和遮挡可能漏检。人工核对后再保留。</p></details>
+  <details><summary>导出和隐私</summary><p>新版本 Edge 或 Chrome 支持的普通 H.264 视频可尝试导出 720p MP4，音轨限 AAC。其余可带走剪法和 SRT 时间标记。画面和声音都在本机处理，退出前记得保存草稿。</p></details>
+  <p class="fine">《搬走那天》由《别切》导出。示例用字幕和人工示范的剪法，没用人脸模型。</p>
+</dialog>
+<dialog id="framer" aria-labelledby="frameTitle">
+  <div class="dialogHead"><h2 id="frameTitle">调整取景</h2><button data-close aria-label="取消取景"><i data-i="x"></i></button></div>
+  <canvas id="framing" width="864" height="486"></canvas>
+  <div class="toggle"><button id="boxL">左边</button><button id="boxR">右边</button></div>
+  <label>取景宽度<input type="range" min="34" max="100" id="w"><output></output></label>
+  <label>左右位置<input type="range" min="-18" max="18" id="x"><output></output></label>
+  <label>上下位置<input type="range" min="0" max="100" id="y"><output></output></label>
+  <p class="fine">同一侧共用取景。调整会改变这一侧的所有特写，包括载入的旧镜头。</p>
+  <div class="dialogActions"><button class="line" id="resetBox">按脸的位置取景</button><button class="primary" id="useBox">应用取景</button></div>
+</dialog>
+<dialog id="out" aria-labelledby="outTitle">
+  <div class="dialogHead"><h2 id="outTitle">带走剪辑</h2><button data-close aria-label="关闭导出"><i data-i="x"></i></button></div>
+  <p id="summary"></p>
+  <button id="movie" class="primary"><i data-i="download"></i>导出 MP4</button>
+  <p class="fine" id="movieHint"></p>
+  <div class="saveLinks">
+    <button id="cuts"><i data-i="trim"></i><span>下载剪法<small>《别切》兼容的 .cuts.json</small></span><i data-i="right"></i></button>
+    <button id="marks"><i data-i="text"></i><span>导出时间标记<small>SRT，只含已留的特写区间</small></span><i data-i="right"></i></button>
+    <button id="draft"><i data-i="folder"></i><span>保存余光草稿<small>下次打开同一原片，可接着剪</small></span><i data-i="right"></i></button>
+  </div>
+  <div id="busyExport" hidden><div class="meter"><div></div></div><button class="line" id="stopExport">取消导出</button></div>
+  <p id="outMsg" aria-live="polite"></p>
+</dialog>
+<dialog id="captions" aria-labelledby="capTitle">
+  <div class="dialogHead"><h2 id="capTitle">按台词找画面</h2><button data-close aria-label="关闭查找"><i data-i="x"></i></button></div>
+  <input id="search" type="search" placeholder="输入台词里的几个字" aria-label="查找台词">
+  <div class="toggle subModes" aria-label="按字幕时长筛选">
+    <button id="allLines" aria-pressed="true">查找台词</button>
+    <button id="shortLines" aria-pressed="false">短句 ≤ 1 秒</button>
+  </div>
+  <p id="shortTip" class="fine" hidden>只列时长不超过 1 秒的字幕。点一行听前后、试特写。可以换边，保留后才剪进去。</p>
+  <div id="matches"></div>
+  <div class="dialogActions"><button id="removeSubs" class="plain">移除字幕</button><button id="replaceSubs" class="line">换一份字幕</button></div>
+</dialog>
+<dialog id="cinema" aria-label="预览已保留的成片">
+  <div class="dialogHead"><h2>成片预览</h2><button data-close aria-label="结束成片预览"><i data-i="x"></i></button></div>
+  <canvas width="1280" height="720" id="cinemaPic"></canvas>
+  <div class="transport"><button id="cinemaPlay" aria-label="播放或暂停成片"><i data-i="pause"></i></button><input id="cinemaSeek" type="range" min="0" step="10" aria-label="成片进度"><span class="mono" id="cinemaTime"></span></div>
+</dialog>
+<noscript>此工具需要启用 JavaScript。请在新版浏览器里打开。</noscript>
+</body>
+</html>

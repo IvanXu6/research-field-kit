@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src data: blob: 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="color-scheme" content="light">
+  <title>留色台 · 给实物选灯</title>
+  <link rel="stylesheet" href="app/desk.css">
+  <!-- local-observer -->
+  <script defer src="reference/observer.js"></script>
+  <script defer src="app/color.js"></script>
+  <script defer src="app/model.js"></script>
+  <script defer src="app/engine.js"></script>
+  <script defer src="app/examples.js"></script>
+  <script defer src="app/botanical.js"></script>
+  <script defer src="app/desk.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" viewBox="0 0 24 24">
+  <defs>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M3 8V5a1 1 0 0 1 1-1h5l3 3h7a1 1 0 0 1 1 1v1M3 20h16.5l2.5-9H6l-3 9V8"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="add" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5m8-10 5 5-5 5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+  </defs>
+</svg>
+<header>
+  <div class="frame bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#184e43"/><g fill="none" stroke="#f4f6e7" stroke-width="1.4"><path d="M20 32Q9 23 20 7q11 16 0 25z"/><path d="M20 32Q26 20 9 14q-1 13 11 18zm0 0Q14 20 31 14q1 13-11 18z"/></g></svg>
+      留色台
+    </div>
+    <nav aria-label="工作区">
+      <button data-tab="compare">按样品选灯</button>
+      <button data-tab="measure">只量一处</button>
+      <button data-tab="gray">检查灰阶</button>
+    </nav>
+    <div class="tools">
+      <input type="file" id="fileWork" accept=".json" hidden>
+      <button id="load" class="text"><svg><use href="#open"/></svg>打开工作单</button>
+      <button id="save"><svg><use href="#down"/></svg>导出</button>
+    </div>
+  </div>
+</header>
+<main class="frame" id="main">
+  <div id="intro"></div>
+  <div id="desk"></div>
+</main>
+<footer class="frame">
+  <span>留色台　1.1.0　·　只在本机计算，关闭页面前请导出工作单。</span>
+  <button id="help" class="text">输入格式与计算方法</button>
+</footer>
+<dialog id="popup" aria-labelledby="popupTitle">
+  <div class="boxTitle"><h2 id="popupTitle"></h2><button class="text" id="closeBox" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+  <div id="inside"></div>
+</dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<noscript>请在浏览器里允许本地 JavaScript，或用命令行打开同一组 CSV 表。</noscript>
+</body></html>

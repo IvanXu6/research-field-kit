@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>留一例 · 一次选择，留下一个测试</title>
+<style>/* A ticket beside a decision sheet. Unit 4px, ink / paper / vermilion. */
+:root{
+  --bg:#f5f5ef;--paper:#fffffc;--ink:#142e2a;--muted:#5e706a;--line:#dfe4db;
+  --green:#115747;--deep:#123d37;--hot:#f97042;--rust:#ab3919;--cool:#edf5ef;
+  --mono:"Cascadia Mono","Consolas","Courier New",monospace;
+  --body:"Segoe UI Variable","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --w:1104px;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);margin:0;font:15px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;line-height:1.35;transition:background .16s,color .16s,border-color .16s,transform .16s;touch-action:manipulation}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #db602f;outline-offset:3px}
+button svg,.ico{flex:none;width:18px;height:18px;vertical-align:middle;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+code,kbd,pre,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+code{white-space:pre-wrap;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+.mast,main,footer{width:min(var(--w),calc(100% - 96px));margin-inline:auto}
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:31px 26px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.5px;font-size:22px}
+.brand svg{width:38px;height:38px}
+nav{background:#e9ece4;border-radius:15px;display:flex;gap:4px;padding:4px}
+nav button{font-size:14px;min-height:40px;color:#53665e;border-radius:11px;padding:0 19px;white-space:nowrap;font-weight:550}
+nav button[aria-current=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #17352b13,0 2px 7px #17352b09}
+nav button:hover{color:var(--green);background:#f6f8f4}
+.text{color:#53665f;padding:0 4px;min-height:44px;font-size:14px}
+.text:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+#results{justify-self:end;color:var(--ink);gap:9px}
+main{margin-top:clamp(20px,calc(14vh - 80px),80px);background:var(--paper);display:grid;grid-template-columns:43.5% minmax(0,1fr);min-height:546px;border-radius:25px;box-shadow:0 16px 46px #263b2909,0 3px 8px #1e3a2710,0 0 0 1px #d9dfd577;overflow:hidden}
+.art{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:24px;align-items:center;background-color:var(--deep);background-image:radial-gradient(#d0e6cf22 .85px,transparent .95px);background-size:17px 17px;color:#fffdf6;padding:33px 36px 36px;overflow:hidden}
+.route{inset:0;width:100%;height:100%;position:absolute;z-index:-1}
+.art-header,.caption,.seed{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.art-header{color:#cee2d9;font-size:13px;letter-spacing:1px;font-weight:550}
+.art-header .mono{font-size:12px;letter-spacing:1.45px}
+.spark{background:var(--hot);width:8px;height:8px;border-radius:2px;display:inline-block;vertical-align:1px;margin-right:9px}
+.ticket{position:relative;width:min(88%,330px);transform:rotate(-5deg);color:var(--ink);filter:drop-shadow(0px 15px 14px #031c1860);margin:14px 0 21px;min-width:0}
+.stub,.body{background:#faf7ec;position:relative;overflow:hidden}
+.body{padding:21px 25px 26px;border-radius:10px 10px 0 0;mask:radial-gradient(10px at 0 100%,transparent 96%,#000) left,radial-gradient(10px at 100% 100%,transparent 96%,#000) right;mask-size:51% 100%;mask-repeat:no-repeat}
+.ticket .body::before{content:"";position:absolute;right:0;top:0;width:10px;bottom:0;background:repeating-linear-gradient(-40deg,#ee744e 0 8px,transparent 8px 15px)}
+.stub{padding:18px 24px 17px;display:flex;align-items:center;justify-content:space-between;border-radius:0 0 10px 10px;mask:radial-gradient(10px at 0 0,transparent 96%,#000) left,radial-gradient(10px at 100% 0,transparent 96%,#000) right;mask-size:51% 100%;mask-repeat:no-repeat}
+.stub:before{position:absolute;top:0;left:12px;right:12px;border-top:1.5px dashed #9da599;content:""}
+.caption{font:600 12px/1.25 var(--mono);letter-spacing:1.1px;color:#52645e}
+.caption span:first-child{display:flex;align-items:center;gap:7px;color:var(--deep)}
+.caption .ico{width:20px;height:20px}
+.serial{font:700 clamp(36px,3.9vw,55px)/1.06 var(--mono);letter-spacing:-2px;margin-top:26px;position:relative;overflow-wrap:anywhere;white-space:pre-wrap}
+.serial.medium{font-size:31px;letter-spacing:-.8px}
+.serial.long{font-size:19px;letter-spacing:0;line-height:1.32}
+.serial mark{background:linear-gradient(transparent 66%,#ffbaa0 66%);color:inherit}
+.barcode{width:53%;height:41px;color:var(--ink)}
+.stamp{border:1.8px solid;border-radius:6px;padding:5px 13px;font-weight:700;color:var(--rust);transform:rotate(7deg);font-size:14px;letter-spacing:2px}
+.stamp.good{color:#14634d}
+.seed{background:#082c286e;border:1px solid #d5e9dd2e;border-radius:12px;padding:15px 19px;color:#c2d9cf;font-size:13px}
+.seed>span{min-width:fit-content}
+.seed>div{display:flex;align-items:center;justify-content:flex-end;gap:12px;color:#fffdf4;min-width:0}
+.seed .ico{color:#a8c8bc}
+.seed code{font-weight:550;font-size:17px;min-width:0}
+.sheet{padding:38px clamp(32px,4vw,62px) 33px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.stage{display:flex;gap:9px;align-items:center;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:22px;letter-spacing:.8px}
+.progress{display:flex;gap:4px}
+.progress i{width:16px;height:4px;border-radius:3px;background:#dde4dc}
+.progress i.on{background:var(--hot)}
+.stage .mono{font-size:12px}
+h1{font-size:clamp(25px,2.25vw,34px);font-weight:690;line-height:1.34;letter-spacing:-.7px;overflow-wrap:anywhere}
+h1:focus{outline:none}
+.sub{color:var(--muted);font-size:14px;line-height:1.7;margin:10px 0 24px}
+.choices{display:grid;gap:11px}
+.option{width:100%;border:1.3px solid #d6dfd5;border-radius:14px;display:grid;grid-template-columns:auto minmax(78px,.82fr) minmax(0,1.4fr) auto;text-align:left;align-items:center;gap:15px;min-height:72px;background:var(--paper);padding:12px 19px;color:var(--ink)}
+.option code{font-size:24px;font-weight:650;letter-spacing:-.5px}
+.option code.long{font-size:16px;letter-spacing:0}
+.option .name{color:#586a63;font-size:14px;font-weight:450;overflow-wrap:anywhere}
+.option .ico{color:#81938b;width:20px;height:20px}
+kbd{display:inline-flex;align-items:center;justify-content:center;border:1px solid #dbe3db;background:#f4f6f1;color:#62736a;font-size:13px;width:26px;height:26px;border-radius:7px;font-weight:550}
+.option:hover,.option:focus-visible{border-color:#45796a;background:#f1f7ef}
+.option:hover kbd,.option:focus-visible kbd{background:var(--green);color:white;border-color:var(--green)}
+.option:hover .ico,.option:focus-visible .ico{color:var(--green);transform:translateX(3px)}
+.bottom{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.bottom .text:first-child{padding-left:0}
+.bottom .text:last-child{padding-right:0}
+.primary,.secondary{border-radius:12px;padding:11px 21px;min-height:50px;font-size:15px}
+.primary{background:var(--green);color:white}
+.primary:hover{background:#073c32}
+.primary.wide{width:100%;margin-top:22px;justify-content:space-between}
+.secondary{background:var(--cool);color:var(--deep)}
+.secondary:hover{background:#d8eade}
+footer{display:flex;justify-content:space-between;align-items:center;color:#64746f;font-size:12px;gap:10px;padding:22px 4px 30px}
+footer>span{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+footer .ico{width:14px;height:14px}
+.compare{background:#f3f6f0;border:1px solid #e1e7df;border-radius:13px;overflow:hidden}
+.line{display:grid;grid-template-columns:minmax(0,1.35fr) 20px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 17px;min-height:49px;font-size:15px}
+.line+.line,.verdict+.verdict{border-top:1px solid #e1e7df}
+.line .ico{color:var(--muted);width:16px}
+.line .badge{font-size:12px;color:#577066}
+.line.active{background:#e5f1e7;font-weight:600}
+.line.active .badge{color:var(--green)}
+.verdict{display:grid;grid-template-columns:1.25fr 1fr 1fr 24px;align-items:center;gap:9px;padding:11px 16px;font-size:15px}
+.verdict>*{min-width:0}
+.verdict:first-child{font-size:12px;color:#53665f;padding:9px 16px}
+.verdict .ico{color:var(--green)}
+.fail{color:#a93417;background:#fff0e9}
+.fail .ico{color:#ae3c1b}
+.fail code:last-of-type{font-weight:700}
+.note{margin-top:15px;font-size:13px;line-height:1.7;color:#53665f;overflow-wrap:anywhere}
+.note strong{color:var(--ink)}
+.note code{font-weight:600}
+dialog{max-width:min(540px,calc(100vw - 32px));width:100%;background:var(--paper);color:var(--ink);border:0;border-radius:21px;padding:0;box-shadow:0 22px 70px #09262233;max-height:90vh;max-height:90dvh}
+dialog::backdrop{background:#0c282465;backdrop-filter:blur(3px)}
+#inside{padding:28px 30px 32px}
+.dialog-title{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:12px}
+h2{font-size:23px;line-height:1.36}
+.dialog-title button{width:44px;border-radius:50%;background:#f2f5f0;flex:none}
+dialog p,dialog li{color:#50645b;font-size:14px;line-height:1.7}
+dialog p+p{margin-top:11px}
+dialog strong{color:var(--ink)}
+dialog .primary{margin-top:17px}
+dialog a{color:var(--green);text-underline-offset:4px}
+.field{display:grid;gap:6px;margin-top:15px;font-size:13px;font-weight:600}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.field>*{width:100%;min-width:0}
+input,textarea{padding:11px 13px;background:#fafbf8;border:1px solid #cbd6cd;border-radius:10px;min-height:46px;font:15px/1.45 var(--mono)}
+textarea{resize:vertical}
+.status{color:var(--rust);font-size:13px;margin-top:10px}
+.status:empty{display:none}
+pre{background:#143d38;color:#fcfcf2;overflow-wrap:anywhere;white-space:pre-wrap;border-radius:11px;padding:17px 14px;font-size:13px;max-height:32vh;overflow:auto}
+table{border-collapse:collapse;width:100%;margin-block:14px;font-size:14px;text-align:right}
+td,th{border-bottom:1px solid var(--line);padding:9px 5px}
+th{font-size:12px;font-weight:600;color:#5c7066}
+th:first-child,td:first-child{text-align:left}
+tr.focus{background:var(--cool);font-weight:600}
+@media(min-width:801px) and (max-height:780px){
+  .mast{padding:19px 0}
+  main{margin-top:10px;min-height:500px}
+  .sheet{padding-top:28px;padding-bottom:25px}
+  .stage{margin-bottom:16px}
+  .sub{margin-bottom:18px}
+  .option{min-height:63px}
+  .bottom{margin-top:13px}
+  footer{padding-top:17px}
+}
+@media(max-width:1050px){
+  .mast,main,footer{width:calc(100% - 50px)}
+  .art{padding:28px 25px}
+  .sheet{padding:33px 29px}
+  .option{gap:10px;padding:10px 14px;grid-template-columns:auto minmax(69px,.84fr) minmax(0,1.35fr) auto}
+  .option code{font-size:21px}
+  .ticket{width:94%}
+}
+@media(max-width:800px){
+  .mast,main,footer{width:min(590px,calc(100% - 32px))}
+  .mast{grid-template-columns:1fr 1fr;gap:12px;padding:14px 0 16px}
+  .brand{font-size:19px;gap:8px}
+  .brand svg{width:32px;height:32px}
+  nav{grid-column:1/3;grid-row:2}
+  nav button{flex:1;padding:0 6px;font-size:13px;min-height:44px;gap:4px}
+  nav button .ico{width:15px}
+  main{grid-template-columns:minmax(0,1fr);border-radius:19px;margin-top:0;min-height:0}
+  .art{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px;row-gap:6px;padding:21px 20px;min-height:161px}
+  .art-header{grid-column:2;grid-row:1;font-size:12px;letter-spacing:0}
+  .art-header .mono{display:none}
+  .ticket{grid-column:1;grid-row:1/3;width:100%;max-width:248px;margin:0;transform:rotate(-4deg)}
+  .body{padding:12px 13px 14px}
+  .ticket .body::before{width:6px}
+  .caption{font-size:9px;letter-spacing:.6px;gap:6px}
+  .caption .ico{width:15px;height:15px}
+  .serial{font-size:clamp(24px,6.6vw,37px);letter-spacing:-1px;margin-top:10px}
+  .serial.medium{font-size:20px}
+  .serial.long{font-size:15px}
+  .stub{padding:10px 13px 9px}
+  .stamp{font-size:10px;letter-spacing:0;padding:3px 7px;border-width:1px}
+  .barcode{height:22px;width:48%}
+  .seed{align-self:start;flex-direction:column;align-items:start;padding:0;border:0;background:none;gap:3px;font-size:12px}
+  .seed>div{flex-direction:column;align-items:start;gap:2px;max-width:100%}
+  .seed>div .ico{transform:rotate(90deg);margin-left:-3px;width:15px;height:15px}
+  .seed code{font-size:15px;max-width:100%}
+  .sheet{padding:23px 22px 17px}
+  .stage{margin-bottom:11px;font-size:11px}
+  h1{font-size:clamp(22px,5.7vw,27px)}
+  .sub{font-size:13px;line-height:1.6;margin:7px 0 16px}
+  .option{min-height:60px;gap:10px;padding:10px 12px}
+  .option .name{font-size:13px}
+  .option code{font-size:20px}
+  .choices{gap:9px}
+  .bottom{margin-top:10px}
+  .text{font-size:13px}
+  footer{padding:16px 1px 22px;font-size:11px}
+  #hint{display:none}
+  .primary.wide{margin-top:16px}
+  .line,.verdict,.verdict:first-child{font-size:14px;padding:10px 12px}
+  .verdict:first-child{font-size:12px}
+  .line{min-height:43px;gap:6px}
+  #inside{padding:20px}
+  table{font-size:13px}
+  td,th{padding:8px 3px}
+}
+@media(max-width:390px){
+  .mast,main,footer{width:calc(100% - 22px)}
+  .mast{gap:8px;padding:10px 0 12px}
+  .sheet{padding:19px 15px 12px}
+  .art{padding:16px 15px;min-height:148px}
+  .option{gap:8px;min-height:55px}
+  .option kbd{width:21px;height:21px;font-size:11px}
+  .option code{font-size:18px}
+  .option .name{font-size:12px}
+  .text{font-size:12px}
+  .bottom .text{gap:5px}
+  .option .ico{width:16px}
+  .caption span:last-child{display:none}
+  nav button{padding-inline:4px;font-size:12px}
+}
+@media(max-width:350px){
+  .option{grid-template-columns:minmax(58px,1fr) minmax(0,1.5fr) auto}
+  .option kbd{display:none}
+  .art{column-gap:12px}
+  .serial{font-size:21px}
+  .stamp{padding:3px 4px}
+  .bottom{gap:0}
+  .bottom .text{font-size:12px}
+}
+@media(max-height:680px) and (max-width:390px){
+  .mast{gap:4px;padding:6px 0 8px}
+  .art{padding-block:11px;min-height:133px}
+  .sheet{padding-block:15px 8px}
+  .sub{margin-bottom:11px}
+  .bottom{margin-top:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .sheet>*{animation:reveal .22s cubic-bezier(.2,.66,.28,.99) backwards}
+  .ticket{animation:print .33s ease-out}
+  dialog[open]{animation:reveal .17s ease-out}
+  @keyframes reveal{from{transform:translateY(5px);opacity:.35}}
+  @keyframes print{from{transform:rotate(-9deg) translateY(7px);opacity:.74}}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+#inside .downloads{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+#inside .downloads button{display:flex;align-items:center;gap:5px;border:1px solid #97b3a6;border-radius:10px;padding:10px 12px;min-height:44px;background:#fff;color:#143d38}
+#inside .downloads button:hover{background:#eaf5ed}
+#inside pre{max-height:225px;overflow:auto}
+#inside .downloads button:first-child{background:#143d38;color:white;border-color:#143d38}
+#inside form :is(input,textarea){font-size:16px}
+.serial mark,.seed code,.compare code{overflow-wrap:anywhere;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="#143D38"/><path d="M10.5 11h8l3 6h8m-19 12h8l3-6h8" stroke="#F6F6EA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="17" r="4" fill="#FF7A46"/><circle cx="29" cy="23" r="2" fill="#F6F6EA"/></svg>留一例</div>
+  <nav id="nav" aria-label="切换场景"></nav>
+  <button class="text" id="results" type="button">使用说明</button>
+</header>
+<main id="main" aria-live="polite"></main>
+<footer><span id="source"></span><span id="hint"></span></footer>
+<dialog id="modal" aria-labelledby="modalTitle"><div id="inside"></div></dialog>
+<noscript>此工具需要开启 JavaScript，直接用 Edge 或 Chrome 打开本地文件即可。</noscript>
+<script>// A single rule engine for Node and the offline page. Data is always a string, never code.
+'use strict';
+const Probe = (() => {
+  function run(rule, x) {
+    try {
+      const value=rule.fn(x);
+      return (typeof value==='string') ? value : null;
+    } catch { return null; }
+  }
+  function choose(rules,pool,method='split') {
+    if (!rules.length || !pool.length || method==='guess') return -1;
+    if (method==='next') return 0;
+    let best=-1, bestScore=0;
+    for(let i=0;i<pool.length;i++){
+      const values=rules.map(r=>run(r,pool[i]));
+      let score=0;
+      for(let a=1;a<values.length;a++)
+        for(let b=0;b<a;b++) if(values[a]!==values[b]) score++;
+      if (score>bestScore) {
+        best=i;bestScore=score;
+        if (method==='first') break;
+      }
+    }
+    return best;
+  }
+  function unique(rules,pool,limit=Infinity) {
+    const seen=new Set(),out=[];
+    for(const r of rules) {
+      const sig=JSON.stringify(pool.map(x=>run(r,x)));
+      if(!seen.has(sig)) {
+        seen.add(sig);out.push(r);
+        if(out.length>=limit)break;
+      }
+    }
+    return out;
+  }
+  // A small I/O synthesizer. Ordered before scoring. No corpus-specific IDs or labels.
+  function fit(x,y) {
+    const rules=[];
+    function add(name,fn) {
+      const rule={name,fn};
+      if(run(rule,x)===y)rules.push(rule);
+    }
+    add('原样保留',s=>s);
+    add('去除首尾空白',s=>s.trim());
+    add('转小写',s=>s.toLowerCase());
+    add('转大写',s=>s.toUpperCase());
+    add('合并空白',s=>s.trim().replace(/\s+/gu,' '));
+    add('去掉空白',s=>s.replace(/\s/gu,''));
+    add('只留数字',s=>s.replace(/\D/g,''));
+    add('只留字母',s=>s.replace(/[^\p{L}]/gu,''));
+    add('取首字母组合',s=>s.trim().split(/\s+/u).map(t=>t[0]).join(''));
+    add('小写首字母加点',s=>s.trim().split(/\s+/u).map(t=>t[0]?.toLowerCase()+'.').join(''));
+    const kinds=[
+      ['词',s=>s.trim().split(/\s+/u)],
+      ['数字段',s=>s.match(/\d+/g)||[]],
+      ['字母段',s=>s.match(/\p{L}+/gu)||[]],
+      ['字母或数字段',s=>s.match(/[\p{L}\d]+/gu)||[]]
+    ];
+    const marks=Array.from(new Set(x.match(/[^\p{L}\d\s]/gu)||[])).slice(0,8);
+    for(const ch of marks) {
+      const label='“'+ch+'”';
+      const take=s=>s.split(ch);
+      add('首个'+label+'之后',s=>take(s).slice(1).join(ch));
+      add('末个'+label+'之后',s=>take(s).at(-1));
+      add('首个'+label+'之前',s=>take(s)[0]);
+      add('末个'+label+'之前',s=>take(s).slice(0,-1).join(ch));
+      add('去掉'+label,s=>take(s).join(''));
+      kinds.push([label+'分段',take]);
+    }
+    for (const [label,parts] of kinds) {
+      const n=parts(x).length;
+      const indices=new Set([0,-1,...Array.from({length:Math.min(n,8)},(_,i)=>i)]);
+      for(const i of indices) {
+        const part=s=>(parts(s).at(i)??'').trim();
+        const desc=i<0?'最后一'+label:'第 '+(i+1)+' '+label;
+        add(desc,part);
+        add(desc+' · 小写',s=>part(s).toLowerCase());
+        add(desc+' · 大写',s=>part(s).toUpperCase());
+        if(y.length>0 && y.length<=12 && part(x).length>=y.length){
+          add(desc+' · 前 '+y.length+' 位',s=>part(s).slice(0,y.length));
+          add(desc+' · 后 '+y.length+' 位',s=>part(s).slice(-y.length));
+        }
+        if(/^\d+$/.test(part(x))) add(desc+' · 去前导零',s=>part(s).replace(/^0+(?=\d)/,''));
+      }
+    }
+    // Numeric rules including padding, grouping, truncation, scaling and intervals.
+    if (/^[+-]?\d+(?:\.\d+)?$/.test(x.trim())) {
+      const num=(description,f)=>add(description,s=>Number.isFinite(+s)?String(f(+s)):s);
+      num('默认数字格式',a=>a);
+      num('千位分组',a=>a.toLocaleString('en-US'));
+      for (const k of [1,10,100,1000,0.1,0.01,0.001]) {
+        num('乘 '+k,a=>a*k);
+        for (const decimals of [0,1,2,3,4])num('乘 '+k+' 保留 '+decimals+' 位',a=>(a*k).toFixed(decimals));
+      }
+      for(const width of [1,2,5,10,20,25,50,100,500,1000]) {
+        for(const how of ['round','floor','ceil','trunc'])num(how+' × '+width,a=>Math[how](a/width)*width);
+        num('分组宽度 '+width,a=>{const start=Math.floor(a/width)*width;return start+'-'+(start+width);});
+      }
+    }
+    // Date and clock token reorders, no Date.parse or machine locale defaults.
+    for(const join of ['-', '/', '.', ':', ' ', '']) {
+      for(const order of [[1,0],[0,1],[1,0,2],[2,1,0],[2,0,1],[0,1,2]]) {
+        for(const padded of [false,true]){
+          const fmt=s=>{
+            const v=s.match(/\d+/g)||[];
+            return order.map(i=>padded?(v[i]||'').padStart(2,'0'):(v[i]||'')).join(join);
+          };
+          add((padded?'补零 ':'')+'数字段 '+order.map(i=>i+1).join(join),fmt);
+        }
+      }
+    }
+    if (/^\d{1,2}:\d\d/.test(x)) {
+      const read=s=>{const [,a,b]=s.match(/^(\d{1,2}):(\d\d)/);return (+a*60)+(+b);};
+      for (const width of [5,10,15,30,60,120]) {
+        for(const padded of [false,true]){
+          const fmt=t=>(padded?String(Math.floor(t/60)%24).padStart(2,'0'):Math.floor(t/60)%24)+':'+String(t%60).padStart(2,'0');
+          add('时间段 '+width+(padded?' 补零':''),s=>{const lo=Math.floor(read(s)/width)*width;return fmt(lo)+'-'+fmt(lo+width);});
+          add('就近 '+width+' 分钟'+(padded?' 补零':''),s=>fmt(Math.round(read(s)/width)*width));
+        }
+      }
+    }
+    // Constant-width and anchored slices are legitimate but intentionally low-priority.
+    if(y.length && x.includes(y)){
+      const starts=new Set([x.indexOf(y),x.lastIndexOf(y)]);
+      for(const a of starts) {
+        const b=x.length-a-y.length;
+        add('固定截取 '+(a+1)+' 至 '+(a+y.length),s=>s.slice(a,a+y.length));
+        add('去头 '+a+' 去尾 '+b,s=>s.slice(a,b?-b:undefined));
+        add('从末尾回数 '+(b+y.length)+' 位取 '+y.length+' 位',s=>s.slice(-b-y.length,b?-b:undefined));
+      }
+    }
+    return rules;
+  }
+  return {run,choose,unique,fit};
+})();
+if(typeof module!=='undefined')module.exports=Probe;
+
+'use strict';
+// Finite alternatives only. A question is never promoted to a test without an answer.
+const CaseKit = (function (engine) {
+  function check(ok,message) { if (!ok) throw new Error(message); }
+  function text(x,where,empty=false) {
+    check(typeof x==='string' && (empty || x.length) && x.length<=2048,
+      where+' 应为'+(empty?'':'非空')+'字符串，最多 2048 个字符。请用引号保留前导零。');
+    return x;
+  }
+  function pairs(items,where,limit=500) {
+    check(Array.isArray(items)&&items.length>0&&items.length<=limit,where+' 要有 1 到 '+limit+' 对输入和结果。');
+    const map=new Map();
+    items.forEach((pair,i)=>{
+      const part=where+'['+i+']';
+      check(Array.isArray(pair)&&pair.length===2,part+' 须为 [输入, 结果]。');
+      const x=text(pair[0],part),y=text(pair[1],part,true);
+      check(!map.has(x),part+' 的输入重复。每个输入只保留一个结果。');
+      map.set(x,y);
+    });
+    return map;
+  }
+  function read(data) {
+    check(data&&typeof data==='object','请提供包含 examples 的 JSON 对象。');
+    const known=pairs(data.examples,'examples');
+    const pool=data.pool===undefined?[]:data.pool;
+    check(Array.isArray(pool)&&pool.length<=100,'pool 须为最多 100 条输入的数组。');
+    const unknown=new Set();
+    for(const x of pool) {
+      text(x,'pool');
+      check(!known.has(x)&&!unknown.has(x),'pool 中有重复或已经确认的输入。');
+      unknown.add(x);
+    }
+    const clean={examples:Array.from(known),pool:Array.from(unknown)};
+    if (data.drafts!==undefined) {
+      check(Array.isArray(data.drafts)&&data.drafts.length>=1&&data.drafts.length<=24,
+        'drafts 应包含 1 到 24 份结果。');
+      const names=new Set();
+      clean.drafts=data.drafts.map((r,i)=>{
+        check(r && typeof r==='object','每份结果都需要 name 和 cases。');
+        const name=text(r.name,'drafts.name');
+        check(!names.has(name),'drafts.name 重复。');
+        names.add(name);
+        const map=pairs(r.cases,'drafts['+i+'].cases',600);
+        const keys=[...known.keys(),...pool];
+        check(map.size===keys.length&&keys.every(v=>map.has(v)),
+          '每份结果须正好覆盖所有示范和待选输入。');
+        return {name,cases:Array.from(map)};
+      });
+    }
+    return clean;
+  }
+  function candidates(data) {
+    let choices;
+    if (data.drafts) {
+      choices=data.drafts.map(d=>{
+        const map=new Map(d.cases);
+        return {name:d.name,fn:x=>map.get(x)};
+      });
+    } else {
+      choices=engine.fit(...data.examples[0]);
+    }
+    const keep=choices.filter(r=>data.examples.every(([x,y])=>engine.run(r,x)===y)
+      &&data.pool.every(x=>engine.run(r,x)!==null));
+    return data.drafts?keep:engine.unique(keep,data.pool,4);
+  }
+  function ask(raw) {
+    const data=read(raw);
+    const rules=candidates(data);
+    const index=engine.choose(rules,data.pool,'first');
+    const base={mode:data.drafts?'drafts':'synthesis',known:data.examples.length,
+      remaining:data.pool.length,considered:rules.map(r=>r.name)};
+    if(index<0)return {...base,status:!data.pool.length?'done':rules.length?'no_disagreement':'no_match',
+      input:null,options:[]};
+    const input=data.pool[index];
+    const values=new Map();
+    for(const r of rules){
+      const value=engine.run(r,input);
+      if(!values.has(value))values.set(value,[]);
+      values.get(value).push(r.name);
+    }
+    return {...base,status:'ask',input,options:Array.from(values,([value,by])=>({value,by}))};
+  }
+  function keep(raw,x,y) {
+    const data=read(raw);
+    check(data.pool.includes(x),'只可确认 pool 中的输入。要改动旧答案，请先检查原文件。');
+    text(y,'预期结果',true);
+    data.examples.push([x,y]);
+    data.pool=data.pool.filter(v=>v!==x);
+    return read(data);
+  }
+  function verify(raw,results) {
+    const data=read(raw);
+    const map=pairs(results,'results',600);
+    const errors=[];
+    for(const [x,y] of data.examples) {
+      if(!map.has(x)||map.get(x)!==y)
+        errors.push({input:x,expected:y,actual:map.has(x)?map.get(x):null});
+    }
+    return {status:errors.length?'fail':'pass',checked:data.examples.length,errors};
+  }
+  function testCode(examples) {
+    const safe=JSON.stringify(read({examples}).examples,null,2)
+      .replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+    return [
+      "'use strict';",
+      "// Run only with your own trusted, synchronous CommonJS transform.",
+      "const path=require('node:path');",
+      "const transform=require(process.argv[2]?path.resolve(process.argv[2]):'./transform.cjs');",
+      "if(typeof transform!=='function')throw Error('Expected module.exports = input => output');",
+      "const examples="+safe+";",
+      "let failed=0;",
+      "for (const [input,expected] of examples) {",
+      "  const actual=transform(input);",
+      "  if(actual!==expected) {",
+      "    failed++;",
+      "    console.error(JSON.stringify({input,expected,actual:typeof actual==='string'?actual:null,type:typeof actual}));",
+      "  }",
+      "}",
+      "console.log((failed?'FAIL':'PASS')+' '+(examples.length-failed)+'/'+examples.length);",
+      "if(failed)process.exitCode=1;",
+      ""
+    ].join('\n');
+  }
+  return {read,ask,keep,verify,candidates,testCode};
+})(typeof module!=='undefined'?require('./engine.js'):Probe);
+if(typeof module!=='undefined')module.exports=CaseKit;
+
+// Shared demo fixtures. keep this module self-contained so build.cjs can inline it.
+'use strict';
+function makeLab(engine,numberFns,numberRows) {
+  function order(s){return s.split('-').at(-1);}
+  const demos={
+    order:{label:'订单编号',source:'自拟情景',kicker:'ORDER',seed:['CA-104','104'],
+      title:'这条订单，编号取哪段？',intro:'三种规则都符合首例。选一个结果，看看它能挡住什么改动。',
+      pool:['CA-291','CN-2-032','EU-5-009','JP-341','UK-05-111'],later:'US-17296',
+      rules:[
+        {name:'只取最后一段', fn:order},
+        {name:'只去掉地区码', fn:s=>s.slice(s.indexOf('-')+1)},
+        {name:'把数字连在一起', fn:s=>s.replace(/\D/g,'')}
+      ],
+      changes:[
+        {label:'去掉每段开头的零',fn:(fn,s)=>fn(s.replace(/\d+/g,n=>String(Number(n))))},
+        {label:'末段最多保留三位',fn:(fn,s)=>fn(s.replace(/\d+$/,n=>n.slice(-3)))}
+      ]},
+    number:{label:'数字分组',source:'虚构仓储示例',kicker:'NUMBER',seed:numberRows.example,
+      title:'遇到四位数，怎么显示？',intro:'首例和接下来的两行都只有三位。这一行让四个程序有了分歧。',
+      pool:numberRows.pool,later:'52706',
+      rules:numberFns.map((fn,i)=>({name:['保留原文','取整','加千位分隔符','只留末三位'][i],fn})),
+      changes:[
+        {label:'只读取前三位',fn:(fn,s)=>fn(s.slice(0,3))},
+        {label:'只读取前四位',fn:(fn,s)=>fn(s.slice(0,4))}
+      ]}
+  };
+  function getCustom(x,y,pool){
+    return {label:'我的数据',source:'本地规则枚举',kicker:'CUSTOM',seed:[x,y],pool,
+      title:'这一行，你要哪个结果？',intro:'根据你给的首例，最多展示四种不同的处理方式。',
+      rules:CaseKit.candidates(CaseKit.read({examples:[[x,y]],pool}))};
+  }
+  function query(d,method='first') {
+    const position=engine.choose(d.rules,d.pool,method);
+    const input=d.pool[position],options=[];
+    if(position>=0)for(const rule of d.rules){
+      const value=engine.run(rule,input);
+      const existing=options.find(o=>o.value===value);
+      if(existing)existing.rules.push(rule);
+      else options.push({value,rules:[rule]});
+    }
+    return {position,input,options};
+  }
+  function trial(d,q,value,variant=0,extra=false){
+    const rule=q.options.find(o=>o.value===value)?.rules[0];
+    if(!rule)throw Error('No rule matches the chosen value');
+    const fallback=q.options.find(o=>o.value!==value)?.rules[0];
+    const change=d.changes?.[variant]??{label:'改用「'+fallback.name+'」',fn:(_,s)=>engine.run(fallback,s)};
+    const pairs=[d.seed,[q.input,value]];
+    if(extra && d.later)pairs.push([d.later,engine.run(rule,d.later)]);
+    const rows=pairs.map(([x,y])=>({x,expected:y,actual:change.fn(rule.fn,x)}));
+    const later=d.later?{x:d.later,expected:engine.run(rule,d.later),actual:change.fn(rule.fn,d.later)}:null;
+    return {change:change.label,rows,later,blocked:rows.some(r=>r.actual!==r.expected)};
+  }
+  return {demos,query,trial,getCustom};
+}
+if(typeof module!=='undefined')module.exports=makeLab;
+
+const Lab=makeLab(Probe,[x=>x,x=>String(Math.round(Number(x))),
+  x=>Number(x).toLocaleString('en-US'),x=>x.slice(-3)],
+  {example:['732','732'],pool:['158','419','4821','6832']});
+'use strict';
+const $=id=>document.getElementById(id);
+const glyphs={
+  right:'M4 12h16m-6-6 6 6-6 6',left:'M20 12H4m6 6-6-6 6-6',down:'M12 4v16m-6-6 6 6 6-6',
+  plus:'M12 5v14M5 12h14',x:'M6 6l12 12M6 18 18 6',check:'m5 12 5 5 9-10',
+  file:'M5 3h10l4 4v14H5zM9 17v-3m3 3V9m3 8v-5',
+  lock:'M6 10h12v10H6zM8 10V7a4 4 0 1 1 8 0v3m-4 4v2',
+  again:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+  copy:'M9 8h11v13H9zM5 16H3V3h12v2',
+  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0zM12 11v5m0-9v.5',
+  tag:'M3 3h9l9 9-9 9-9-9zM9 7.5A1.5 1.5 0 1 1 6 7.5a1.5 1.5 0 0 1 3 0z',
+  edit:'m4 16 12-12 4 4L8 20H4zM14 6l4 4',
+  branch:'M5 6h4c5 0 2 12 7 12h4m0-12h-4c-5 0-2 12-7 12H5m12-15 3 3-3 3m0 6 3 3-3 3',
+  sheet:'M3 3h18v18H3zM3 9h18M3 15h18M9 3v18',
+  arrow:'M8 6h10v10M6 18 18 6',code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16'
+};
+const icon=name=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+glyphs[name]+'"/></svg>';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show=v=>v===null?'无法计算':v===''?'空字符串':/^\s|\s$/u.test(v)?JSON.stringify(v):String(v);
+const ruleName=r=>r.name.replace(/^第 1 词/,'取第一个词').replace(/^最后一词/,'取最后一个词')
+  .replace(/^第 (\d+) 数字段/,'取第$1段数字').replace(/^最后一数字段/,'取最后一段数字')
+  .replace(/^第 (\d+) 字母段/,'取第$1段字母').replace(/^最后一字母段/,'取最后一段字母')
+  .replace(/^第 (\d+) (.+)分段/,'按$2拆开取第$1段').replace(/^最后一(.+)分段/,'按$1拆开取末段')
+  .replace(/^去头 (\d+) 去尾 (\d+)$/,'去掉前 $1 位和末 $2 位');
+const code=v=>'<code>'+esc(show(v))+'</code>';
+const btn=(id,label,kind='text')=>'<button type="button" class="'+kind+'" data-act="'+id+'">'+label+'</button>';
+const row=(x,y,text,cls='')=>'<div class="line '+cls+'">'+code(x)+icon('right')+code(y)+'<span class="badge">'+text+'</span></div>';
+const initial=key=>({key,stage:0,choice:-1,variant:0,extra:false,manual:null});
+let state=initial('order'),custom=null;
+let d,q,returnFocus;
+const pages=[],customs=[];
+const steps=['选一个结果','确认规则','试一次改动'];
+function record(){
+  pages.push({...state});
+  try{history.pushState({case:pages.length-1},'');}catch{}
+}
+try{history.replaceState({case:0},'');}catch{}
+pages.push({...state});
+window.addEventListener('popstate',ev=>{
+  if($('modal').open)$('modal').close();
+  state={...(pages[ev.state?.case]||pages[0])};
+  if(state.key==='custom')custom=customs[state.customId];
+  render(true);
+});
+function move(fields,push=true){
+  if($('modal').open)$('modal').close();
+  state={...state,...fields};
+  if(push)record();
+  render(true);
+}
+function barcode(text){
+  let bits='10110100';
+  for(const ch of text.slice(0,18)){
+    const value=ch.charCodeAt(0);
+    bits+='10'+value.toString(2).padStart(7,'0').replaceAll('000','010')+'0';
+  }
+  bits+='1101011';
+  return '<svg class="barcode" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 '+bits.length+' 30">'+[...bits].map((v,i)=>v==='1'?'<rect x="'+i+'" width=".94" height="30" fill="currentColor"/>':'').join('')+'</svg>';
+}
+function art(input,value,failed){
+  const [x,y]=d.seed;
+  const text=show(input);
+  const mark=state.stage===0?'待确认':state.stage===1?'已确认':failed?'已拦下':'已通过';
+  const seq=String(Math.max(0,q.position+2)).padStart(2,'0');
+  const pair=state.stage===0||q.position<0?[x,y]:[input,value];
+  return '<section class="art" aria-label="当前样例">'+
+    '<svg class="route" aria-hidden="true" viewBox="0 0 480 540" preserveAspectRatio="xMidYMid slice">'+
+    '<g fill="none" stroke="#84b1a2" stroke-width="1.4" opacity=".45">'+
+    '<path d="M-10 135H83c68 0 72-61 141-61H550M-8 146H86c68 0 72-61 141-61H530M-5 157H89c68 0 72-61 141-61H540"/>'+
+    '<path stroke-dasharray="6 6" d="M-10 411H140c75 0 100-242 174-242H500"/>'+
+    '<path d="M-17 369h146c100 0 56 72 188 72h177M-20 380h143c100 0 56 72 188 72h183"/>'+
+    '<path d="M380-12v78c0 64-91 54-91 109v195c0 53-83 38-83 106v110" stroke-dasharray="3 6"/>'+
+    '</g><g stroke="#dfeddf" stroke-width="2" fill="#143d38"><circle cx="338" cy="85" r="5"/><circle cx="87" cy="380" r="5"/></g>'+
+    '<g stroke="#ff8356" fill="#ff8356"><circle cx="380" cy="441" r="4"/><circle cx="111" cy="130" r="4"/></g></svg>'+
+    '<div class="art-header"><span><i class="spark"></i>'+esc(q.position<0?'示例输入':state.stage?'你选的例子':'需要你决定')+'</span><span class="mono">CASE / '+(state.key==='order'?'01':state.key==='number'?'02':'03')+'</span></div>'+
+    '<div class="ticket"><div class="body"><div class="caption"><span>'+icon(state.key==='order'?'tag':'sheet')+d.kicker+'</span><span>ROW &nbsp; '+seq+'</span></div>'+
+    '<div class="serial '+(text.length>15?'long':text.length>9?'medium':'')+'"><mark>'+esc(text)+'</mark></div></div>'+
+    '<div class="stub">'+barcode(text)+'<span class="stamp '+(mark==='已确认'||mark==='已通过'?'good':'')+'">'+mark+'</span></div></div>'+
+    '<div class="seed"><span>'+(state.stage?'你的选择':'已知首例')+'</span><div>'+code(pair[0])+icon('right')+code(pair[1])+'</div></div></section>';
+}
+function heading(title,sub){
+  return '<div class="stage"><span class="progress" aria-hidden="true">'+steps.map((_,i)=>'<i class="'+(i<=state.stage?'on':'')+'"></i>').join('')+'</span><span>'+steps[state.stage]+'</span><span class="mono">0'+(state.stage+1)+' / 03</span></div><h1 tabindex="-1">'+title+'</h1><p class="sub">'+sub+'</p>';
+}
+function choicePanel(){
+  if(q.position<0){
+    const any=d.rules.length>0;
+    return heading(any?'这一批没有分歧':'还没找到合适的规则',any?'当前规则对这些输入给出了相同结果。可以再加一条格式不同的输入。':'本地工具支持截取、分段、大小写和部分数字格式。可以换个例子，或直接写下预期结果。')+
+      (any?'<div class="compare">'+d.pool.slice(0,3).map(s=>row(s,Probe.run(d.rules[0],s),'预览')).join('')+'</div>':'')+
+      btn('custom','编辑输入'+icon('edit'),'primary wide')+
+      '<div class="bottom">'+btn('order',icon('left')+'回到订单示例')+btn('test',icon('code')+'查看首例测试')+'</div>';
+  }
+  return heading(state.key==='number'?'入库 4821 件，怎么显示？':d.title,
+    state.key==='number'?'你在改仓库看板。四种写法，前三行结果一样，到这行才有分歧。':d.intro)+
+    '<div class="choices">'+q.options.map((o,i)=>{
+      const large=show(o.value).length>7;
+      return btn('pick'+i,'<kbd>'+String.fromCharCode(65+i)+'</kbd><code class="'+(large?'long':'')+'">'+esc(show(o.value))+'</code><span class="name">'+esc(ruleName(o.rules[0]))+'</span>'+icon('right'),'option');
+    }).join('')+'</div><div class="bottom">'+btn('manual',icon('edit')+'都不对，自己填')+
+    btn('why',icon('info')+'为什么问这行？')+'</div>';
+}
+function confirmPanel(option,value) {
+  if(!option){
+    return heading('已留下你的答案','现有规则都算不出这个结果。先把它写成测试，等有新实现时再核对。')+
+    '<div class="compare">'+row(...d.seed,'首例')+row(q.input,value,'新测试','active')+'</div>'+
+    btn('test','查看两条测试'+icon('code'),'primary wide')+
+    '<div class="bottom">'+btn('back',icon('left')+'重新选择')+btn('custom','试我的数据'+icon('edit'))+'</div>';
+  }
+  const rule=option.rules[0];
+  const val=x=>Probe.run(rule,x);
+  let intro,more='';
+  let preview=d.pool.filter(t=>t!==q.input).slice(0,2);
+  let title=esc(ruleName(rule));
+  {
+    intro='你确认的一行已加入测试。其他行只是预览，不会自动保存。';
+    if(option.rules.length>1)more='<p class="note">还有 '+(option.rules.length-1)+' 种写法也符合这行。这里先用第一种。</p>';
+  }
+  return heading(title,intro)+'<div class="compare">'+row(q.input,value,'新测试','active')+
+    preview.map(x=>row(x,val(x),'预览')).join('')+'</div>'+more+
+    btn('run','试一次代码改动'+icon('right'),'primary wide')+
+    '<div class="bottom">'+btn('back',icon('left')+'重新选择')+btn('test',icon('code')+'查看测试')+'</div>';
+}
+function resultPanel(t){
+  const extra=state.extra,miss=t.later&&t.later.expected!==t.later.actual&&!t.blocked;
+  const title=extra?'补上一行，拦住了改动':t.blocked?'新测试拦住了改动':miss?'测试通过了，长数字却变了':'测试全部通过';
+  const intro=(state.key==='number'?'试着缩窄手机端列宽，却把代码改成了「'+esc(t.change)+'」。':'模拟改动「'+esc(t.change)+'」。')+(t.blocked?'首例仍然通过，下面这行却变了。':miss?'已确认的两行都没变，试试更长的输入。':'这两行的结果都没变。');
+  const feedback=miss?'<p class="note">输入 '+code(t.later.x)+'，旧规则给出 <strong>'+code(t.later.expected)+'</strong>，改动后却是 <strong>'+code(t.later.actual)+'</strong>。要保留旧结果吗？</p>':'';
+  return heading(title,intro)+'<div class="compare" role="table" aria-label="改动后的回归结果"><div class="verdict" role="row"><span>输入</span><span>期望</span><span>改动后</span><span></span></div>'+
+    t.rows.map(r=>'<div role="row" aria-label="'+(r.actual===r.expected?'通过':'未通过')+'" class="verdict '+(r.actual===r.expected?'':'fail')+'">'+code(r.x)+code(r.expected)+code(r.actual)+icon(r.actual===r.expected?'check':'x')+'</div>').join('')+'</div>'+feedback+
+    (miss?btn('add','保留 '+esc(t.later.expected)+'，再测一次'+icon('plus'),'primary wide'):
+      d.changes&&!extra?btn('switch','换个改法，试试漏检'+icon('branch'),'primary wide'):
+      btn('test','查看测试代码'+icon('code'),'primary wide'))+
+    '<div class="bottom">'+btn('previous',icon('left')+(extra?'撤销补例':state.variant?'上一次改动':'返回规则'))+
+    (extra||!d.changes?btn('back',icon('again')+'重新选择'):btn('test',icon('code')+'查看测试'))+'</div>';
+}
+function render(focus=false){
+  d=state.key==='custom'?custom:Lab.demos[state.key];
+  q=Lab.query(d);
+  const o=q.options[state.choice],v=o?o.value:state.manual;
+  const t=state.stage===2?Lab.trial(d,q,v,state.variant,state.extra):null;
+  $('nav').innerHTML=['order','number','custom'].map((key,i)=>
+    '<button type="button" data-act="'+key+'" aria-current="'+(key===state.key)+'">'+(i===2?icon('plus')+'我的数据':Lab.demos[key].label)+'</button>').join('');
+  $('main').innerHTML=art(q.input??d.seed[0],v,t?.blocked)+'<section class="sheet">'+
+    (state.stage===0?choicePanel():state.stage===1?confirmPanel(o,v):resultPanel(t))+'</section>';
+  $('source').innerHTML=icon('lock')+'仅在本机运行　·　'+esc(d.source);
+  $('hint').textContent=state.stage?'切换场景可重新开始':q.options.length?'按 A – '+String.fromCharCode(64+q.options.length)+' 选择，或直接点击':'在「我的数据」里修改';
+  if(focus){
+    document.querySelector('h1').focus({preventScroll:true});
+    if(window.scrollY>0)window.scrollTo({top:0,behavior:'instant'});
+  }
+}
+function modal(title,body){
+  returnFocus=document.activeElement;
+  $('inside').innerHTML='<div class="dialog-title"><h2 id="modalTitle">'+title+'</h2><button type="button" data-act="close" aria-label="关闭">'+icon('x')+'</button></div>'+body;
+  $('modal').showModal();
+  $('modal').scrollTop=0;
+}
+$('modal').addEventListener('close',()=>{if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close();});
+function explain(){
+  const first=q.position?d.pool[0]:null;
+  const message=first?'比如 '+code(first)+'，所有候选都给出 '+code(Probe.run(d.rules[0],first))+'。':'';
+  modal('为什么问这行？','<p>'+code(d.seed[0])+' 得到 '+code(d.seed[1])+'，有 '+d.rules.length+' 种写法能做到。'+message+'</p><p>程序依次试算，遇到第一处答案不同的输入 '+code(q.input)+' 就停下。你只需决定这一行。</p>'+
+    '<div class="compare" style="margin-top:18px">'+q.options.map(o=>row(q.input,o.value,esc(ruleName(o.rules[0])))).join('')+'</div>'+
+    '<p class="note">'+(state.key==='number'?'仓储数字是虚构的。原样保留和取整在这里都给出 4821。':state.key==='order'?'订单是自拟场景，三个程序事先写好。':'规则由本机根据首例枚举，至多保留四种不同的处理方式。')+' 页面现场运行代码，不调用在线模型。</p>');
+}
+function manual(){
+  modal('你希望它输出什么？','<form id="manualForm"><p>输入为 '+code(q.input)+'。没有合适规则时，会只留下测试。</p>'+
+    '<label class="field">预期结果<input id="answer" autocomplete="off" maxlength="120" placeholder="留空代表空字符串"></label>'+
+    btn('saveManual','确认结果'+icon('check'),'primary wide')+'</form>');
+  $('manualForm').onsubmit=e=>{e.preventDefault();act('saveManual');};
+  $('answer').focus();
+}
+function edit(){
+  const base=custom||{seed:['AA-108','108'],pool:['TT-2-007','W-019','QZ-09-18']};
+  modal('试试自己的数据','<p>给一行示范，再贴几行同类文本。内容只保留在当前页面。</p><form id="inputForm">'+
+    '<div class="fields"><label class="field">示范输入<input id="seedX" autocomplete="off" maxlength="120"></label>'+
+    '<label class="field">期望输出<input id="seedY" autocomplete="off" maxlength="120"></label></div>'+
+    '<label class="field">其他输入，每行一条<textarea id="pool" rows="5" maxlength="6000" spellcheck="false"></textarea></label>'+
+    '<p id="error" class="status" role="alert"></p><p class="note">适合拆分编号、提取姓名和调整数字格式。最多 50 行，每行 120 个字符。</p>'+
+    btn('fit','找出第一处分歧'+icon('right'),'primary wide')+'</form>');
+  $('seedX').value=base.seed[0];$('seedY').value=base.seed[1];$('pool').value=base.pool.join('\n');
+  $('inputForm').onsubmit=e=>{e.preventDefault();act('fit');};
+}
+function displayTests(){
+  const pairs=[d.seed];
+  const o=q.options[state.choice];
+  if(state.stage)pairs.push([q.input,o?o.value:state.manual]);
+  if(state.extra)pairs.push([d.later,Probe.run(o.rules[0],d.later)]);
+  const data={examples:pairs,pool:d.pool.filter(x=>!pairs.some(([known])=>x===known))};
+  const source=CaseKit.testCode(pairs);
+  modal('留下这 '+pairs.length+' 条测试','<p>下载测试，放到你信任的 <code>transform.cjs</code> 旁边。下次改动后运行 <code>node case.test.cjs</code>。也可只保存 JSON，供其他语言核对。</p>'+
+    '<div class="downloads">'+btn('download','下载测试'+icon('down'))+btn('json','保存 JSON'+icon('down'))+btn('copy','复制代码'+icon('copy'))+'</div>'+
+    '<p class="status" id="copyStatus" role="status"></p><pre id="snippet">'+esc(source)+'</pre><p class="note">刷新会清空选择。测试只含已确认的例子，JSON 还包含待核对的输入。请把文件保存在本地。</p>');
+  const save=(name,value)=>{
+    const url=URL.createObjectURL(new Blob([value],{type:'application/octet-stream'}));
+    const a=document.createElement('a');a.href=url;a.download=name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+    $('copyStatus').textContent='已请求下载 '+name+'，请查看下载列表。';
+  };
+  document.querySelector('[data-act=download]').onclick=()=>save('case.test.cjs',source);
+  document.querySelector('[data-act=json]').onclick=()=>save('confirmed.json',JSON.stringify(data,null,2)+'\n');
+}
+function results(){
+  modal('把答案留到下次改代码','<p><strong>先试订单编号。</strong> CA-104 取 104 有三种写法。点选 032，再试着去掉开头的零。首例通过，新例会告诉你哪里变了。</p>'+
+    '<p><strong>再换成你的输入。</strong> 点「我的数据」，示范一对输入和结果，再贴几条待处理的文本。程序按顺序找到首个分歧。都不对时可手填。</p>'+
+    '<p><strong>保存测试。</strong> 选「查看测试」，下载独立的测试脚本或 JSON。脚本需要 Node.js 22 和你自己的同步函数，例如 </p>'+
+    '<pre>module.exports = x =&gt; x.split("-").at(-1);</pre>'+
+    '<p>想比对两个实现的实际输出？用包内 <code>samples/order.json</code> 的格式运行 <code>node bin/cases.cjs ask samples/order.json</code>。</p>'+
+    '<p class="note">程序只能检查你确认过的输入。即使今天所有写法一致，也值得单独保留长编号或前导零的例子。</p>');
+}
+function act(key){
+  if(!key)return;
+  if(key.startsWith('pick')){
+    const i=Number(key.slice(4));if(q.options[i])move({stage:1,choice:i,manual:null});return;
+  }
+  switch(key){
+    case 'close':$('modal').close();break;
+    case 'number':case 'order':move(initial(key));break;
+    case 'custom':edit();break;
+    case 'fit':{
+      const x=$('seedX').value,y=$('seedY').value;
+      const pool=[...new Set($('pool').value.split(/\r?\n/).filter(s=>s.trim().length && s!==x))];
+      if(!x.trim().length||!pool.length||pool.length>50||pool.some(s=>s.length>120)){
+        $('error').textContent='请填写示范输入，并给出 1 至 50 条不同于首例的输入。每条最多 120 个字符。';return;
+      }
+      custom=Lab.getCustom(x,y,pool);customs.push(custom);
+      move({...initial('custom'),customId:customs.length-1});break;
+    }
+    case 'back':move({...initial(state.key),customId:state.customId});break;
+    case 'manual':manual();break;
+    case 'saveManual':{
+      const a=$('answer').value;
+      move({stage:1,choice:q.options.findIndex(o=>o.value===a),manual:a});break;
+    }
+    case 'why':explain();break;
+    case 'run':move({stage:2,variant:0,extra:false});break;
+    case 'switch':move({variant:1,extra:false});break;
+    case 'add':move({extra:true});break;
+    case 'previous':if(state.extra)move({extra:false});else if(state.variant)move({variant:0});else move({stage:1});break;
+    case 'test':displayTests();break;
+    case 'copy':{
+      const done=$('copyStatus');
+      const fail=()=>{
+        const range=document.createRange();range.selectNodeContents($('snippet'));
+        const sel=getSelection();sel.removeAllRanges();sel.addRange(range);done.textContent='代码已选中，请按 Ctrl+C 复制。';
+      };
+      if(navigator.clipboard)navigator.clipboard.writeText($('snippet').textContent).then(()=>{done.textContent='已复制，可以粘贴进项目。';},fail);
+      else fail();
+      break;
+    }
+    case 'results':results();break;
+  }
+}
+$('results').innerHTML=icon('file')+'使用说明';
+$('results').dataset.act='results';
+document.addEventListener('click',e=>{const action=e.target.closest('button')?.dataset.act;if(action)act(action);});
+document.addEventListener('keydown',e=>{
+  if($('modal').open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+  if(e.key==='Escape'&&state.stage){act(state.stage===2?'previous':'back');return;}
+  if(!state.stage && /^[a-d]$/i.test(e.key))act('pick'+(e.key.toLowerCase().charCodeAt(0)-97));
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+line_id,room_id,item,quantity,order_id
+01,A,Wall light,2,PO-41
+02,B,Wall light,2,PO-42
+03,C,Desk lamp,3,PO-43
+04,D,Desk lamp,1,PO-43

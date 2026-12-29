@@ -1,0 +1,19 @@
+{
+  "name": "note-mender",
+  "version": "0.3.0",
+  "description": "Compare Markdown copies and restore explicitly selected figures into a new file.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "src/mend.cjs",
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=9"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/mend.test.cjs"
+  },
+  "dependencies": {
+    "markdown-it": "15.2.2"
+  }
+}

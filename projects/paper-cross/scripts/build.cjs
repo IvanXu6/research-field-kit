@@ -1,0 +1,11 @@
+'use strict';
+const path=require('node:path'),fs=require('node:fs');
+const base=path.resolve(__dirname,'..');
+const read=f=>fs.readFileSync(path.join(base,f),'utf8').replace(/\r\n/g,'\n');
+const examples=['pines','peaks'].map(s=>JSON.stringify(JSON.parse(read('samples/'+s+'.json'))));
+const setup='const [initialPines,initialPeaks]=['+examples.join(',')+'];';
+const js=[setup,...['geometry','draft','kit','ui'].map(f=>read('src/'+f+'.js'))].join('\n');
+if(/<\/script/i.test(js))throw Error('Unsafe end tag');
+const out=read('src/page.html').replace('/*CSS*/',()=>read('src/style.css')).replace('/*JS*/',()=>js);
+fs.writeFileSync(path.join(base,'index.html'),out);
+console.log('Built offline index.html');

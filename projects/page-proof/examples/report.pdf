@@ -1,0 +1,134 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F 3 0 R /B 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1023 >>
+stream
+0.02 0.40 0.36 rg 52 738 11 11 re f
+0.02 0.40 0.36 rg BT /B 10 Tf 74 739 Td (HARBOR  /  FIELD NOTES) Tj ET
+0.32 0.39 0.45 rg BT /B 10 Tf 452 739 Td (01    SUMMARY) Tj ET
+0.79 0.84 0.84 rg 52 719 508 1 re f
+0.08 0.16 0.24 rg BT /B 29 Tf 52 647 Td (When does a request succeed?) Tj ET
+0.79 0.84 0.84 rg 52 67 508 1 re f
+0.32 0.39 0.45 rg BT /F 10 Tf 52 46 Td (Fictional data for citation practice) Tj ET
+0.02 0.40 0.36 rg BT /B 10 Tf 516 46 Td (1   /   4) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 600 Td (A repeated request can reuse work. A first visit often cannot.) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 582 Td (We compare three fictional routing policies with identical request lists.) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 564 Td (Read the column labels before using a success percentage.) Tj ET
+0.91 0.96 0.95 rg 52 376 508 122 re f
+0.02 0.40 0.36 rg BT /B 14 Tf 76 462 Td (Reading guide) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 76 429 Td (02   Results      /      03   Trial conditions      /      04   Limitations) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F 3 0 R /B 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1925 >>
+stream
+0.02 0.40 0.36 rg 52 738 11 11 re f
+0.02 0.40 0.36 rg BT /B 10 Tf 74 739 Td (HARBOR  /  FIELD NOTES) Tj ET
+0.32 0.39 0.45 rg BT /B 10 Tf 452 739 Td (02    RESULTS) Tj ET
+0.79 0.84 0.84 rg 52 719 508 1 re f
+0.08 0.16 0.24 rg BT /B 29 Tf 52 647 Td (Success by cache state) Tj ET
+0.79 0.84 0.84 rg 52 67 508 1 re f
+0.32 0.39 0.45 rg BT /F 10 Tf 52 46 Td (Fictional data for citation practice) Tj ET
+0.02 0.40 0.36 rg BT /B 10 Tf 516 46 Td (2   /   4) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 600 Td (The router receives identical input in both columns.) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 582 Td (Warm trials can reuse a previous result. Cold trials start from an empty cache.) Tj ET
+0.02 0.40 0.36 rg BT /B 12 Tf 52 512 Td (Table 1. Successful requests by routing policy and cache state.) Tj ET
+0.91 0.96 0.95 rg 52 460 508 24 re f
+0.08 0.16 0.24 rg BT /B 12 Tf 62 468 Td (Policy) Tj ET
+0.08 0.16 0.24 rg BT /B 12 Tf 270 468 Td (Cold) Tj ET
+0.08 0.16 0.24 rg BT /B 12 Tf 432 468 Td (Warm) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 62 444 Td (Ferry) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 270 444 Td (76.2%) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 432 444 Td (88.4%) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 62 420 Td (Lantern) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 270 420 Td (88.4%) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 432 420 Td (92.1%) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 62 396 Td (Quay) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 270 396 Td (79.3%) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 432 396 Td (N/A) Tj ET
+0.79 0.84 0.84 rg 52 382 508 1 re f
+0.08 0.16 0.24 rg BT /F 12 Tf 52 341 Td (N/A indicates an unrecorded trial. No estimate was substituted.) Tj ET
+0.02 0.40 0.36 rg BT /B 14 Tf 52 239 Td (Which requests counted?) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 211 Td (Only authenticated requests were counted. Retries were excluded.) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 193 Td (The denominator is the number of eligible first attempts.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F 3 0 R /B 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 1006 >>
+stream
+0.02 0.40 0.36 rg 52 738 11 11 re f
+0.02 0.40 0.36 rg BT /B 10 Tf 74 739 Td (HARBOR  /  FIELD NOTES) Tj ET
+0.32 0.39 0.45 rg BT /B 10 Tf 452 739 Td (03    METHOD) Tj ET
+0.79 0.84 0.84 rg 52 719 508 1 re f
+0.08 0.16 0.24 rg BT /B 29 Tf 52 647 Td (A repeatable trial) Tj ET
+0.79 0.84 0.84 rg 52 67 508 1 re f
+0.32 0.39 0.45 rg BT /F 10 Tf 52 46 Td (Fictional data for citation practice) Tj ET
+0.02 0.40 0.36 rg BT /B 10 Tf 516 46 Td (3   /   4) Tj ET
+0.02 0.40 0.36 rg BT /B 14 Tf 52 587 Td (Cache reset) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 556 Td (We cleared the cache before every first visit. In the repeat condition,) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 538 Td (we replayed the same identifier after an initial successful request.) Tj ET
+0.02 0.40 0.36 rg BT /B 14 Tf 52 407 Td (Time limit) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 376 Td (A response had to arrive within 150 milliseconds.) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 358 Td (We did not vary this deadline or test a second region.) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F 3 0 R /B 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 788 >>
+stream
+0.02 0.40 0.36 rg 52 738 11 11 re f
+0.02 0.40 0.36 rg BT /B 10 Tf 74 739 Td (HARBOR  /  FIELD NOTES) Tj ET
+0.32 0.39 0.45 rg BT /B 10 Tf 452 739 Td (04    SCOPE) Tj ET
+0.79 0.84 0.84 rg 52 719 508 1 re f
+0.08 0.16 0.24 rg BT /B 29 Tf 52 647 Td (What the data cannot tell us) Tj ET
+0.79 0.84 0.84 rg 52 67 508 1 re f
+0.32 0.39 0.45 rg BT /F 10 Tf 52 46 Td (Fictional data for citation practice) Tj ET
+0.02 0.40 0.36 rg BT /B 10 Tf 516 46 Td (4   /   4) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 593 Td (All requests came from a single region on a wired connection.) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 575 Td (Mobile networks and anonymous visitors were outside the study.) Tj ET
+0.08 0.16 0.24 rg BT /F 12 Tf 52 557 Td (The experiment did not measure battery use or storage costs.) Tj ET
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000140 00000 n 
+0000000210 00000 n 
+0000000285 00000 n 
+0000000419 00000 n 
+0000001493 00000 n 
+0000001627 00000 n 
+0000003603 00000 n 
+0000003738 00000 n 
+0000004796 00000 n 
+0000004932 00000 n 
+trailer
+<< /Root 1 0 R /Size 13 >>
+startxref
+5771
+%%EOF

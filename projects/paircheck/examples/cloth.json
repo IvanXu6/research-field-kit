@@ -1,0 +1,58 @@
+{
+  "format": "paircheck/input-1",
+  "name": "布样",
+  "reference": "cloth-a.png",
+  "rounds": [
+    {
+      "label": "首拍",
+      "synthetic": true,
+      "mode": "flat",
+      "target": "cloth-b.png",
+      "layout": {
+        "type": "grid",
+        "rows": 3,
+        "cols": 4,
+        "reference": {
+          "corners": [
+            [
+              0.149,
+              0.226
+            ],
+            [
+              0.851,
+              0.226
+            ],
+            [
+              0.851,
+              0.774
+            ],
+            [
+              0.149,
+              0.774
+            ]
+          ]
+        },
+        "target": {
+          "corners": [
+            [
+              0.179,
+              0.209
+            ],
+            [
+              0.843,
+              0.258
+            ],
+            [
+              0.865,
+              0.78
+            ],
+            [
+              0.133,
+              0.753
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "topic": "scope",
+  "decision": "A",
+  "pageSize": 3,
+  "rows": [
+    {
+      "id": "P-41"
+    },
+    {
+      "id": "P-27",
+      "match": false
+    },
+    {
+      "id": "P-19",
+      "locked": true
+    },
+    {
+      "id": "P-65"
+    },
+    {
+      "id": "P-11"
+    },
+    {
+      "id": "P-32"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+assets/model.js
+dist/
+*.onnx
+*.tgz
+*.safetensors
+node_modules/
+__pycache__/

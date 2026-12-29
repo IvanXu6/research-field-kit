@@ -1,0 +1,19 @@
+# Keep local inputs, outputs and optional dependencies out of source control.
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*.zip
+*.log
+.env*
+/local/
+/work/
+/results/
+/out/
+/data/
+/private/
+/demo/
+/draft/
+/checked/
+/rejected/
+/draft-png/

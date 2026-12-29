@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>认一格 · Cell Trace</title>
+<style>
+*{box-sizing:border-box}body{--ink:#172e43;--slate:#466079;--rule:#becbd4;--red:#a33619;--teal:#006356;margin:0;background:#eef1f3;color:var(--ink);font:17px/1.65 "Times New Roman","Microsoft YaHei",sans-serif}
+header,main,footer{width:min(1520px,93%);margin:auto}header,.bar,.brand,.tools,.pins,.controls,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,footer{justify-content:space-between}header{padding:18px 0;border-bottom:1px solid var(--rule)}
+.brand{font:600 22px "Times New Roman",SimSun,serif}.brand i{display:block;width:23px;height:23px;position:relative;background:linear-gradient(to right,transparent 39%,var(--ink) 39% 60%,transparent 60%),linear-gradient(transparent 39%,var(--ink) 39% 60%,transparent 60%)}
+.brand i:before{position:absolute;content:'';inset:25%;background:#e3542d;border:2px solid #fff}
+small,.small,footer{font-size:14px;color:var(--slate)}small{display:block}
+.brand small{font-weight:400;font-size:17px}
+main{display:grid;grid-template-columns:minmax(325px,31.5%) minmax(0,1fr);gap:clamp(30px,4vw,76px);padding:28px 0}main>*{min-width:0}
+h1,h2,p,figure{margin:0}h1{font:600 clamp(30px,2.65vw,44px)/1.22 "Times New Roman",SimSun,serif;overflow-wrap:anywhere;margin:9px 0 .5em}h2{font-size:1rem}
+b,strong{font-weight:600}button,textarea{font:inherit;color:inherit;border:1px solid var(--rule);background:#fff;border-radius:4px}
+button{cursor:pointer;padding:6px 13px;min-height:40px;touch-action:manipulation}
+button:hover{border-color:var(--teal);color:var(--teal)}
+:focus-visible{outline:3px solid #b8411d;outline-offset:3px}
+button[aria-pressed=true],.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.primary:hover{background:var(--teal);color:white}button:disabled{opacity:.42;cursor:default}
+textarea{padding:10px;display:block;resize:vertical;width:100%;margin:8px 0;font-size:16px}
+.subject{margin-top:1rem;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.subject div{display:grid;grid-template-columns:5em 1fr;gap:8px;align-items:baseline;overflow-wrap:anywhere}
+.subject span,.marker{color:var(--slate);font-size:.9rem}
+.note{color:var(--red);margin-top:.8rem}
+.pins{max-height:180px;overflow:auto;padding:6px 4px;margin:12px -4px;gap:7px}
+.pins button{display:flex;align-items:baseline;gap:9px;font-size:19px;justify-content:space-between}
+.pins button span{font-size:14px;opacity:.82}
+#choice{color:var(--teal);min-height:2em}.witness{padding-top:18px;border-top:1px solid var(--rule);margin-top:1rem}
+.controls button{font-size:16px}
+.bar{margin-bottom:9px}
+.tools{gap:5px}
+.tools button{font-size:15px;min-width:39px}
+#sheet{overflow:auto;height:min(78vh,990px);min-height:450px;overscroll-behavior:contain;background:#d7e1e5;border:1px solid #c2cfd3}
+#page{margin:0 auto;position:relative;min-width:100%;background:white}
+img{display:block;width:100%;height:auto}
+.src,.glow{position:absolute;padding:0;min-height:0;border-radius:1px;box-sizing:border-box}
+.src{outline:2px solid #aa4c2f;border:0;background:#fa922933;z-index:1}
+.src:before{content:attr(data-n);position:absolute;left:100%;bottom:80%;background:var(--red);font-size:14px;line-height:20px;min-width:20px;color:white;border-radius:50%}
+.src[aria-pressed=true]{outline:3px solid var(--teal);background:#2fbe9360;color:inherit}
+.src[aria-pressed=true]:before{background:var(--teal)}
+.src:focus-visible{outline:4px dashed #142d6f}
+.glow{outline:2px solid #118c96;background:#75dfdf58;pointer-events:none}
+.stroke{height:1px;position:absolute;background:#118c96;pointer-events:none}
+.caption{margin-top:10px}
+#msg{margin-top:9px;min-height:1.5rem}
+footer{padding:16px 0 24px;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+details{max-width:100%}summary{cursor:pointer}code{font-family:"Times New Roman",serif}
+@media(max-width:860px){body{font-size:16px}main{display:contents}aside{display:contents}main>figure,.question,.witness{width:90%;margin:1.1rem auto}body{display:flex;flex-direction:column}header{order:0}.question{order:1}main>figure{order:2;margin-top:.4rem}.witness{order:3;margin-top:0}footer{order:4;padding-inline:1.5%}header{width:90%}#sheet{height:57svh;min-height:340px}.pins{max-height:135px}.note{margin-top:10px}.bar{gap:6px}.subject{margin-top:.6rem}h1{font-size:30px}.brand{font-size:20px}.brand small{font-size:15px}}
+@media(max-width:390px){header>.small{display:none}.tools button{font-size:14px;padding:6px 10px}#page .src:before{min-width:15px;line-height:15px;font-size:12px}}
+[hidden]{display:none!important}
+#page.marking{cursor:crosshair}
+#page.marking .src,#page.marking .glow,#page.marking .stroke{pointer-events:none;opacity:.35}
+.fence{position:absolute;outline:2px dashed var(--teal);background:#00997009;pointer-events:none}
+#steps{color:var(--teal);font-size:.9rem}
+#steps:not(:empty){padding-bottom:7px}
+#pins button[hidden]{display:none}
+</style>
+<header><div class="brand"><i aria-hidden="true"></i>认一格 <small>Cell Trace</small></div><span class="small">原页复查　/　仅在本机操作</span></header>
+<main><aside><section class="question">
+<small id="count"></small><h1 id="prompt"></h1>
+<p id="cond"></p><div class="subject"><div><span>要找的行</span><b id="row"></b></div><div><span>要找的列</span><b id="col"></b></div><div><span>稿子写着</span><b id="value"></b></div></div>
+<p class="note" id="note"></p><div class="pins" id="pins" aria-label="候选位置"></div><p role="status" id="choice"></p>
+</section><section class="witness"><label for="reason">你依据的是哪个条件？</label>
+<textarea id="reason" rows="2" maxlength="330" placeholder="写下表号、分组或单位，方便下一位同学复查"></textarea>
+<div class="controls"><button class="primary" id="keep">保存所选位置</button><button id="skip">保留疑问</button></div>
+<p class="small" id="msg" role="status">记录只含定位、问题和你的备注。原图留在本页。</p></section></aside>
+<figure><div class="bar"><b id="pageNo"></b><div class="tools"><button id="region" aria-pressed="false">限定范围</button><button id="clear" hidden>全部</button><button id="fit">适宽</button><button id="less" aria-label="缩小">−</button><button id="zoom">放大</button><button id="center">回到所选处</button></div></div>
+<p id="steps" role="status"></p>
+<div id="sheet" tabindex="0" aria-label="PDF 页面预览"><div id="page"><img alt="原 PDF 页面，候选位置标注在原文上" src="@@IMAGE@@" id="scan"><div id="layer"></div></div></div>
+<figcaption class="caption small">橙色标出同名位置，选中后用蓝绿色连到行名和列名。请再读一遍表题、上层分组和脚注。</figcaption>
+</figure></main><footer><span>生成的页面含原文图像，请按原文件的分享范围使用。</span><details><summary>核对 PDF 指纹</summary><code id="hash"></code></details></footer>
+<script type="application/json" id="data">@@INFO@@</script>
+<script>
+'use strict';
+const d=JSON.parse(document.getElementById('data').textContent),q=d.question,hits=d.candidates;
+const g=k=>document.getElementById(k);
+const text=(k,s)=>{g(k).textContent=s};
+const n=hits.length;
+let selected=null,zoom=1;
+text('pageNo','第 '+q.page+' 页');
+text('hash',d.source);
+text('count',n+' 处候选　·　'+d.unique_readings+' 种读数');
+text('prompt',n===0?'先翻回原文。':d.multiple_locations?'数字相同，出处也相同吗？':n===1?'这一格对应哪个条件？':'你要引用哪一格？');
+text('cond',q.condition||'先认出正确的表和分组，再读数字。');
+text('row',q.row);text('col',q.column);text('value',q.claim||'还没填');
+text('note',n?'按原页顺序列出。点一个数字，查看它的行和列。':'这页没有找到可自动定位的交点。请手工看原页，也可以记录未解决的原因。');
+function put(b,cls,who){
+ let e=document.createElement(cls==='src'?'button':'div');
+ e.className=cls;
+ let [l,t,r,a]=b,w=d.size[0],h=d.size[1];
+ Object.assign(e.style,{left:(l/w*100)+'%',top:(t/h*100)+'%',width:((r-l)/w*100)+'%',height:((a-t)/h*100)+'%'});
+ if(cls==='src'){e.dataset.n=who.id;e.setAttribute('aria-label','位置 '+who.id+' 读数 '+who.value);e.onclick=()=>choose(who.id);e.setAttribute('aria-pressed','false')}
+ g('layer').appendChild(e);
+ return e;
+}
+function middle(b){return [(b[0]+b[2])/2,(b[1]+b[3])/2]}
+function center(){
+ const area=g('sheet'),surface=g('page'),item=hits.find(z=>z.id===selected);
+ if(!item)return;
+ const [x,y]=middle(item.cell);
+ area.scrollTo({left:x/d.size[0]*surface.clientWidth-area.clientWidth*.53,top:y/d.size[1]*surface.clientHeight-area.clientHeight*.60});
+}
+function setZoom(fit=false){
+ const view=g('sheet'),preferred=view.clientWidth;
+ g('page').style.width=(fit?preferred:Math.ceil(preferred*zoom))+'px';
+ g('less').disabled=zoom<=1;g('zoom').disabled=zoom>=5;
+ if(fit)view.scrollTo(0,0);else requestAnimationFrame(center)
+}
+function choose(k){
+ const item=hits.find(z=>z.id===k);if(!item)return;
+ if(selecting)begin(false);
+ const moved=selected!==null&&k!==selected;
+ selected=k;
+ document.querySelectorAll('[data-n]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.n)===k)));
+ document.querySelectorAll('.glow,.stroke').forEach(el=>el.remove());
+ put(item.row,'glow');put(item.header,'glow');
+ const [x,y]=middle(item.cell);
+ put([item.row[2],y,item.cell[0],y+.7],'stroke');
+ put([x,item.header[3],x+.7,item.cell[1]],'stroke');
+ text('choice','已选 '+k+'　·　原表读数 '+item.value);
+ text('msg',moved?'已切换位置，请核准所写条件。':'保存前确认上层条件和脚注。');
+ g('keep').disabled=g('center').disabled=false;
+ if(g('sheet').clientWidth<680&&zoom===1)zoom=2.6;
+ setZoom();
+}
+for(const item of hits){
+ const b=document.createElement('button'),i=document.createElement('span');
+ i.textContent=String(item.id).padStart(2,'0');b.append(i,document.createTextNode(item.value));b.dataset.n=item.id;
+ b.setAttribute('aria-pressed','false');b.onclick=()=>{choose(item.id);if(matchMedia('(max-width:860px)').matches)g('sheet').scrollIntoView({block:'center'})};
+ g('pins').append(b);put(item.cell,'src',item)
+}
+let selecting=false,corner=null,bounds=null;
+function rangeText(){
+ text('steps',bounds?'范围内有 '+Array.from(document.querySelectorAll('#pins button:not([hidden])')).length+' 处。点「全部」恢复。':'');
+}
+function paint(){
+ document.querySelectorAll('.fence').forEach(z=>z.remove());
+ if(bounds)put(bounds,'fence');
+ for(const h of hits){
+  const [a,b]=middle(h.cell);
+  const hidden=bounds&&(a<bounds[0]||a>bounds[2]||b<bounds[1]||b>bounds[3]);
+  document.querySelectorAll('[data-n="'+h.id+'"]').forEach(z=>{z.hidden=!!hidden});
+  if(hidden&&h.id===selected){
+    selected=null;text('choice','');g('keep').disabled=g('center').disabled=true;
+    document.querySelectorAll('[data-n]').forEach(el=>el.setAttribute('aria-pressed','false'));
+    document.querySelectorAll('.glow,.stroke').forEach(el=>el.remove())
+  }
+ }
+ g('clear').hidden=!bounds;
+ rangeText()
+}
+function begin(on){
+ selecting=on;corner=null;g('region').setAttribute('aria-pressed',String(on));g('page').classList.toggle('marking',on);
+ text('region',on?'取消框选':'限定范围');paint();
+ if(on)text('steps','在原图上点两次，依次选范围的两个对角。滑动可以平移。')
+}
+g('region').disabled=!n;
+g('region').onclick=()=>begin(!selecting);
+g('clear').onclick=()=>{bounds=null;begin(false)};
+g('page').addEventListener('click',e=>{
+ if(!selecting)return;
+ const r=g('page').getBoundingClientRect();
+ const a=(e.clientX-r.left)/r.width*d.size[0],b=(e.clientY-r.top)/r.height*d.size[1];
+ if(!corner){corner=[a,b];put([a-2,b-2,a+2,b+2],'fence');text('steps','已选第一点，再点另一角。按 Esc 可取消。');return}
+ if(Math.abs(corner[0]-a)<2||Math.abs(corner[1]-b)<2){text('steps','请把第二点移远些。');return}
+ bounds=[Math.min(a,corner[0]),Math.min(b,corner[1]),Math.max(a,corner[0]),Math.max(b,corner[1])];
+ begin(false)
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selecting)begin(false)});
+function save(open){
+ const reason=g('reason').value.trim();
+ if(!reason){text('msg',open?'请写明还缺什么信息。':'请补一句选择依据。');g('reason').focus();return}
+ const mark=open?null:hits.find(z=>z.id===selected);
+ if(!open&&!mark)return;
+ const result={schema:d.schema,source:d.source,question:q,pdfium_binding:d.pdfium_binding,mark,reason};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='cell-'+d.source.slice(0,9)+'-p'+q.page+'-'+(open?'open':selected)+'.json';
+ a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);text('msg','已请求下载。复查时将 JSON 和同一份 PDF 一同提供。')
+}
+g('fit').onclick=()=>{zoom=1;setZoom(true)};
+g('less').onclick=()=>{zoom=Math.max(1,zoom-.6);setZoom()};
+g('zoom').onclick=()=>{zoom=Math.min(5,zoom+.6);setZoom()};
+g('center').onclick=center;g('keep').onclick=()=>save(false);g('skip').onclick=()=>save(true);
+g('keep').disabled=g('center').disabled=true;
+window.addEventListener('resize',()=>setZoom());window.addEventListener('load',()=>setZoom(true));setZoom(true)
+</script></html>

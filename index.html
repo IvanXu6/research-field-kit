@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Research Field Kit · 科研工具箱</title>
+<link rel="stylesheet" href="docs/site.css"><script defer src="docs/directory.js"></script><script defer src="docs/site.js"></script></head>
+<body>
+<main><div id="cover">
+<header><div class="brand"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M2 5h21l5 6h17v28H2z" fill="#164d43"/><path d="M8 2h25l7 7v24H8z" fill="#df9546"/><path d="M13 7h22v14H13z" fill="#f7f6eb"/><path d="M2 13h17l5 5h21v22H2z" fill="#216552"/><path d="M14 29h18m-9-6v12" stroke="#f7f6eb" stroke-width="2.4"/></svg>Research Field Kit</div>
+<nav><a id="machine" href="catalog.json">JSON</a><a id="skill" href="SKILL.md">Agent Skill</a><button id="language" lang="zh">中文</button></nav></header>
+<section id="feature">
+<div class="intro"><div class="kicker"><i></i><span id="counter"></span></div>
+<h1 id="headline"></h1>
+<p id="lead"></p>
+<div class="row"><a class="primary" id="launch" href="projects/cell-trace/index.html"></a><a id="browse" href="#tools"></a></div>
+</div>
+<div class="stage">
+<div class="sheet">
+<div class="caption"><span id="example"></span><span id="table"></span></div>
+<h2 id="sampleTitle"></h2>
+<table><thead><tr id="head"></tr></thead><tbody id="cells"></tbody></table>
+<div class="annotation"><div class="num" id="reading"></div><div id="explain" aria-live="polite"></div></div>
+<div class="picker" role="group" aria-label="Library / 馆区"><button id="west"></button><button id="east"></button></div>
+</div>
+</div>
+</section>
+</div>
+<section id="tools" aria-labelledby="toolsTitle">
+<div class="bar"><div><h2 id="toolsTitle"></h2><p aria-live="polite" id="total"></p></div><label class="search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="find" type="search" autocomplete="off"></label></div>
+<div class="filters" id="filters"></div>
+<div id="list"></div><button id="reset" hidden>Clear</button>
+</section>
+<footer><span>Research Field Kit / 0.1.0</span><a id="doc" href="README.md">README</a><a href="LICENSE">MIT</a><a id="top" href="#cover"></a></footer>
+</main>
+<dialog id="info" aria-labelledby="label"><div class="dialogHead"><span id="group"></span><button id="close"></button></div><div id="body"></div></dialog>
+<noscript>Enable JavaScript or use the <a href="README.md">English</a> / <a href="README.zh-CN.md">中文</a> directory.</noscript>
+</body></html>

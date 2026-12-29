@@ -1,0 +1,39 @@
+.gitignore
+LICENSE
+README.md
+README.zh-CN.md
+docs/preview.png
+examples/codex.toml
+examples/first/brief.md
+examples/mcp-config.json
+examples/revised/brief.md
+passage_trail/__init__.py
+passage_trail/__main__.py
+passage_trail/cli.py
+passage_trail/core.py
+passage_trail/server.py
+pyproject.toml
+release-files.txt
+skills/passage-trail/SKILL.md
+tests/test_core.py
+tests/test_transport.py
+tools/pack.py
+tools/prepare_semantic.py
+web/app.js
+web/assets/book.js
+web/assets/edition.js
+web/assets/encoder.js
+web/assets/optional.js
+web/assets/vec.js
+web/index.html
+web/licenses/README.md
+web/notebook.js
+web/pages.svg
+web/rank.js
+web/style.css
+web/样例/2025-03-05 街区声音展的第一次碰头.txt
+web/样例/2025-03-08 会议之后的三条语音.txt
+web/样例/2025-03-11 带着地图第一次走完.txt
+web/样例/2025-03-15 第二次试走.txt
+web/样例/2025-03-18 回听开场.txt
+web/样例/2025-03-23 散场后的电话.txt

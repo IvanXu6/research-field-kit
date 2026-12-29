@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>青岚 · 报价台</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f3;color:#1b3330;margin:0;font:17px/1.6 "Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}button,input{font:inherit;cursor:pointer;color:inherit}button{border:1px solid #c9d6d0;background:#fff;border-radius:9px;padding:10px 21px}button:hover{box-shadow:0 2px 8px #163c3819}button:active{transform:translateY(1px)}button.on{color:#fff;background:#116a58;border-color:#116a58}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{background:white;padding:17px 58px;border-bottom:1px solid #dce4df}header b{font-weight:700;font-size:21px;display:flex;gap:13px;align-items:center}header i{background:#136957;width:29px;height:29px;border-radius:50% 50% 6px 50%;display:inline-block;box-shadow:inset -7px -6px #9ad5b1}header span,.muted,small{color:#546d67;font-size:16px}main{margin:34px auto;width:min(1100px,92vw)}h1,h2,h3,p{margin:0}h1{font-size:31px;letter-spacing:-.6px}h2{font-size:21px}header .crumb{margin-right:auto;padding-left:20px;border-left:1px solid #bccfc9}.grid{display:grid;grid-template-columns:1.48fr 1fr;gap:25px;margin-top:24px}article{border-radius:17px;background:#fff;border:1px solid #dde5e1;padding:28px 32px}label{display:block;margin:25px 0 8px;font-weight:600}input{background:#fcfdfd;cursor:text;min-width:0;padding:12px 16px;border:1px solid #b5c9c2;border-radius:8px;width:100%;font-size:19px}input:focus{outline:2px solid #227862;outline-offset:1px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px}.fields div{position:relative}.fields span{position:absolute;right:14px;bottom:14px;color:#647b73}aside{background:#144039;color:#f8feff;border-radius:17px;padding:29px 33px;position:relative;overflow:hidden}aside h2{color:#bbdfcf}aside .row{padding-top:23px;font-size:19px}aside small{color:#bce7d6}hr{border:0;border-top:1px solid #d7e1db;margin:29px 0 23px}aside hr{border-color:#486e65;margin:30px 0 22px}strong{font-size:43px;line-height:1.45;letter-spacing:-.7px;display:block}.status{font-size:17px;color:#80511a;background:#fff1d8;border-radius:50px;padding:7px 16px}.saved{color:#17684b;background:#e1f3e9}.preview{position:relative;margin-top:22px;background:white;border:1px solid #dde5e1;border-radius:14px;padding:17px 28px}.preview b{font-size:19px}#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);padding:10px 23px;color:#fff;background:#1d3934;border-radius:11px;box-shadow:0 4px 15px #173f3522;font-size:18px;z-index:1}#list article{margin-top:20px;padding:24px 31px}#list{margin-top:55px}.stamp{display:block;text-transform:uppercase;letter-spacing:2px;font-size:15px;color:#c6eed9;margin-top:22px}#new{font-size:16px}#sid{margin-top:5px}.row.actions{justify-content:flex-end}svg{width:100%;height:80px}#list h2{margin-bottom:6px}.list-data{margin-right:auto}.dot{width:45px;height:45px;border-radius:12px;background:#d3e6df;margin-right:12px}.row.top{margin-bottom:5px}
+</style>
+<header><b><i></i>青岚报价</b><span class="crumb">团队工作台</span><span>本地练习项目</span></header>
+<div id="toast" hidden></div>
+<main id="editor">
+<div class="row top"><h1>春季工作坊</h1><span id="flag" class="status saved">已归档</span></div>
+<div class="row muted" id="sid"><span>报价单　QT-1024</span><span>人民币</span></div>
+<div class="grid"><article>
+<h2>参与方案</h2><label for="title">客户名称</label><input id="title" value="飞鸟社" maxlength="12">
+<div class="fields"><div><label for="amount">参与人数</label><input id="amount" inputmode="numeric" value="8"><span>人</span></div>
+<div><label for="price">每位费用</label><input id="price" inputmode="numeric" value="120"><span>元</span></div></div>
+<hr><div class="row"><button id="leave">返回列表</button><div class="row actions"><button id="preview">预览</button><button class="on" id="save">保存方案</button></div></div>
+</article><aside><h2>本次报价</h2>
+<div class="row"><span>预留席位</span><b id="seats"></b></div><div class="row"><span>服务费</span><b id="money"></b></div><hr>
+<small>应付总额</small><strong id="total"></strong><span class="stamp" id="account"></span>
+</aside></div>
+<div class="row preview"><span class="muted">现场物料</span><b id="badges"></b><span>会务组核对后领取</span></div>
+</main>
+<main id="list" hidden><h1>项目列表</h1>
+<article class="row"><div class="dot"></div><div class="list-data"><h2>春季工作坊</h2><p class="muted">QT-1024　·　可编辑</p></div><button class="on" id="open">打开方案</button></article>
+<article class="row"><div class="dot" style="background:#f5e2bf"></div><div class="list-data"><h2>插画分享会</h2><p class="muted">QT-1023　·　只读</p></div><span>已结束</span></article>
+<article class="row"><div class="dot" style="background:#e0dced"></div><div class="list-data"><h2>创作交流日</h2><p class="muted">QT-1022　·　只读</p></div><span>已结束</span></article></main>
+<script>
+const $=id=>document.getElementById(id),fields=['title','amount','price'];
+const get=()=>Object.fromEntries(fields.map(k=>[k,$(k).value]));
+let prior=JSON.parse(localStorage.getItem('quote')||'null')||get();
+const say=(s,ms=1450)=>{clearTimeout(say.t);$('toast').textContent=s;$('toast').hidden=false;say.t=setTimeout(()=>$('toast').hidden=true,ms)};
+function draw(){
+ const {title,amount,price}=get(),amt=Number(amount),fee=Number(price);
+ const valid=amt>0&&fee>0&&Number.isFinite(amt*fee)&&Number.isInteger(amt)&&title;
+ const total=valid?amt*fee:0;
+ $('account').textContent=title+'　·　到场结算';$('seats').textContent=(valid?amount:'—')+' 位';
+ $('money').textContent='¥ '+total.toLocaleString('en-US');
+ $('total').textContent='¥ '+total.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ $('badges').textContent='胸牌 '+(valid?amount:'—')+' 张　　资料袋 '+(valid?Math.ceil(amt/2):'—')+' 组';
+ const same=fields.every(k=>prior[k]===$(k).value);
+ $('flag').textContent=same?'已归档':'未保存';$('flag').className='status'+(same?' saved':'');
+ return valid
+}
+for(const k of fields){$(k).value=prior[k];$(k).oninput=draw}draw();
+$('save').onclick=()=>{if(!draw())return say('人数和费用须为正数');prior=get();localStorage.setItem('quote',JSON.stringify(prior));draw();say('方案已保存')};
+$('preview').onclick=()=>say('预览已生成',880);
+$('leave').onclick=()=>{clearTimeout(say.t);$('toast').hidden=$('editor').hidden=true;$('list').hidden=false};
+$('open').onclick=()=>location.reload();
+</script></html>

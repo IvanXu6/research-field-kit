@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paired Replay · 提醒回放"
+  short_description: "Freeze alert lists, then compare hits on the same cases"
+  default_prompt: "Use $paired-replay to freeze two alert lists at the same budget and compare them only after independent labeling."
